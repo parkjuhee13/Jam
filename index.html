@@ -56,6 +56,20 @@
     .btn-3d:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.18) !important; }
     .hide-scroll::-webkit-scrollbar { display: none; }
     .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 거리 식당 건물 스타일 */
+    .shop-card {
+      width: 118px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .shop-card:active { transform: scale(0.95); }
+    .shop-awning {
+      height: 16px;
+      border-radius: 10px 10px 4px 4px;
+      background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.65) 0 12px, transparent 12px 24px);
+    }
   </style>
 </head>
 <body>
@@ -93,28 +107,21 @@
         <span class="text-lg text-pink-600">🎀 <span id="select-nickname">딸기공주</span>님 캐릭터 꾸미기</span>
         <button type="button" onclick="backToStart()" class="text-xs px-2.5 py-1 rounded-full bg-white text-pink-500 border border-pink-300">뒤로</button>
       </div>
-
-      <!-- 미리보기 -->
       <div class="p-3 bg-pink-50/70 border-b border-pink-200 flex items-center gap-3">
         <div id="select-preview" class="w-28 h-32 bg-white rounded-2xl border-2 border-pink-300 flex items-center justify-center shrink-0 shadow-inner"></div>
         <div class="flex-1 min-w-0">
           <div id="select-char-info" class="text-base text-pink-600 font-bold truncate">1. 하윤</div>
-          <div id="select-char-desc" class="text-[11px] text-gray-500 mb-1.5">초롱초롱 양갈래 친구</div>
+          <div id="select-char-desc" class="text-[11px] text-gray-500 mb-1.5">상큼 양갈래</div>
           <div id="select-outfit-info" class="text-xs text-purple-600 truncate">👗 딸기 프릴드레스</div>
-          <div id="select-acc-info" class="text-xs text-amber-600 truncate">🎀 딸기 리본</div>
+          <div id="select-acc-info" class="text-xs text-amber-600 truncate">🎀 핑크 리본</div>
         </div>
       </div>
-
-      <!-- 탭 -->
       <div class="grid grid-cols-3 gap-1.5 p-2.5 bg-white border-b border-pink-100">
         <button type="button" id="stab-char" onclick="setSelectTab('char')" class="py-1.5 rounded-xl bg-pink-500 text-white text-xs">👧 캐릭터 (20)</button>
         <button type="button" id="stab-outfit" onclick="setSelectTab('outfit')" class="py-1.5 rounded-xl bg-pink-50 text-pink-600 border border-pink-200 text-xs">👗 옷 (50)</button>
         <button type="button" id="stab-acc" onclick="setSelectTab('acc')" class="py-1.5 rounded-xl bg-pink-50 text-pink-600 border border-pink-200 text-xs">🎀 소품 (50)</button>
       </div>
-
-      <!-- 목록 -->
       <div id="select-grid" class="flex-1 p-2.5 overflow-y-auto grid grid-cols-4 gap-2"></div>
-
       <div class="p-3 bg-white border-t-2 border-pink-100">
         <button id="btn-launch-game" type="button" class="btn-3d w-full py-3 rounded-2xl bg-emerald-500 text-white text-xl shadow-[0_5px_0_#059669]">
           🚀 이 모습으로 잼타워 출발!
@@ -143,7 +150,6 @@
         <button id="btn-sfx" type="button" class="w-8 h-8 rounded-full bg-purple-100 border-2 border-purple-300 text-sm flex items-center justify-center">🔔</button>
       </div>
     </div>
-
     <div class="flex items-center gap-1 overflow-x-auto hide-scroll pb-0.5">
       <button onclick="openModal('modal-chars')" class="shrink-0 px-2.5 py-1 rounded-full bg-pink-100 border border-pink-300 text-[11px] text-pink-700">👧 캐릭터(20)</button>
       <button onclick="openModal('modal-closet')" class="shrink-0 px-2.5 py-1 rounded-full bg-purple-100 border border-purple-300 text-[11px] text-purple-700">👗 옷장(100)</button>
@@ -180,13 +186,11 @@
       <div id="tower-platforms" class="absolute inset-0 pointer-events-none"></div>
       <div id="flying-bonus" class="hidden absolute z-30 text-3xl cursor-pointer animate-bounce" onclick="claimFlyingBonus()">🌟</div>
       <div id="tower-ghost" class="hidden absolute z-30 text-5xl cursor-pointer" onclick="attackGhost()">👻</div>
-
       <div id="tower-player" class="absolute z-20 transition-all duration-200" style="left:50%; bottom:110px; transform:translateX(-50%);">
         <div id="bubble-tower" class="speech-bubble hidden">와아~ 올라간다!</div>
         <div id="tower-player-svg" class="w-24 h-28"></div>
       </div>
       <div id="tower-pet" class="absolute z-10 text-3xl anim-float" style="left:20%; bottom:135px;">🐱</div>
-
       <div class="relative z-30 bg-white/90 border-t-2 border-pink-200 p-2.5 flex flex-col gap-2">
         <button id="btn-jump" onclick="doJump()" class="btn-3d w-full py-3 rounded-2xl bg-emerald-500 text-white text-xl shadow-[0_5px_0_#059669]">
           🦘 점프! (위로 이동)
@@ -200,7 +204,7 @@
       </div>
     </div>
 
-    <!-- 바다 (물고기 클릭 시 헤엄쳐 가서 잡기!) -->
+    <!-- 바다 -->
     <div id="stage-ocean" class="hidden absolute inset-0" style="background: linear-gradient(180deg,#38bdf8 0%,#0ea5e9 40%,#0284c7 100%);">
       <div class="absolute top-2 left-2 right-2 z-20 flex items-center justify-between bg-white/85 rounded-2xl px-3 py-1.5 text-xs text-sky-700 shadow">
         <span>🐟 물고기를 누르면 헤엄쳐 가서 잡아요!</span>
@@ -219,26 +223,34 @@
       </div>
     </div>
 
-    <!-- 해외 20개국 여행 -->
+    <!-- 해외 20개국 여행 (가로 스크롤 실제 거리 + 20개 식당 건물 걸어다니기!) -->
     <div id="stage-travel" class="hidden absolute inset-0 flex flex-col">
-      <div id="travel-scenery" class="relative flex-1 overflow-hidden">
-        <div class="absolute top-2 left-2 right-2 z-20 flex items-center justify-between bg-white/90 rounded-2xl px-3 py-1.5 text-xs shadow">
-          <span id="travel-country-title" class="text-pink-600 font-bold">🇯🇵 일본 여행 중</span>
-          <button onclick="openModal('modal-airport')" class="px-2 py-0.5 rounded-full bg-indigo-500 text-white text-[11px]">✈️ 다른 나라</button>
-        </div>
-        <div id="travel-landmark" class="absolute top-14 left-1/2 -translate-x-1/2 text-7xl opacity-80 pointer-events-none">🗻</div>
-        <div id="travel-ghost" class="hidden absolute z-30 text-5xl cursor-pointer" onclick="attackGhost()">👻</div>
-        <div id="travel-player" class="absolute z-20 is-walking bottom-4 transition-all duration-300" style="left:50%; transform:translateX(-50%);">
-          <div id="bubble-travel" class="speech-bubble hidden">맛있는 냄새!</div>
-          <div id="travel-player-svg" class="w-20 h-24"></div>
+      <div class="relative z-30 flex items-center justify-between bg-white/95 border-b border-pink-200 px-3 py-2 text-xs shadow-sm">
+        <span id="travel-country-title" class="text-pink-600 font-bold text-sm">🇯🇵 일본 여행 중</span>
+        <div class="flex items-center gap-1.5">
+          <button onclick="attackGhost()" class="px-2.5 py-1 rounded-full bg-purple-500 text-white text-[11px]">⚔️ 귀신공격</button>
+          <button onclick="openModal('modal-airport')" class="px-2.5 py-1 rounded-full bg-indigo-500 text-white text-[11px]">✈️ 다른 나라</button>
         </div>
       </div>
-      <div class="h-[46%] bg-white border-t-4 border-pink-300 flex flex-col">
-        <div class="px-3 py-1.5 bg-pink-50 flex items-center justify-between text-xs text-pink-700 border-b border-pink-200">
-          <span>🍽️ 유명 식당 20곳 (클릭해서 식사)</span>
-          <button onclick="attackGhost()" class="px-2.5 py-0.5 rounded-full bg-purple-500 text-white text-[11px]">⚔️ 귀신공격</button>
+
+      <div id="travel-street-scroll" class="relative flex-1 overflow-x-auto overflow-y-hidden hide-scroll">
+        <div id="travel-street-inner" class="relative h-full" style="width: 2800px;">
+          <div id="travel-landmark-layer" class="absolute inset-x-0 top-0 h-[44%] flex items-end justify-around pb-4 pointer-events-none opacity-80"></div>
+          <div id="travel-shops-row" class="absolute inset-x-0 bottom-[84px] flex items-end gap-4 px-8 z-10"></div>
+          <div class="absolute inset-x-0 bottom-0 h-[84px] bg-gradient-to-b from-amber-100 to-stone-300 border-t-4 border-stone-400">
+            <div class="absolute inset-x-0 top-10 border-t-4 border-dashed border-white/80"></div>
+          </div>
+          <div id="travel-ghost" class="hidden absolute z-30 text-5xl cursor-pointer" style="bottom:130px;" onclick="attackGhost()">👻</div>
+          <div id="travel-player" class="absolute z-20 is-walking" style="left:90px; bottom:30px; transition: left 0.55s cubic-bezier(.22,1,.36,1);">
+            <div id="bubble-travel" class="speech-bubble hidden">길거리 맛집이다!</div>
+            <div id="travel-player-svg" class="w-24 h-28"></div>
+          </div>
         </div>
-        <div id="travel-restaurants" class="flex-1 overflow-y-auto p-2 grid grid-cols-2 gap-1.5"></div>
+      </div>
+
+      <div class="bg-white/95 border-t-2 border-pink-200 px-3 py-2 flex items-center justify-between text-xs text-pink-700">
+        <span>👈👉 옆으로 밀어서 길가 식당 20곳을 클릭해요!</span>
+        <button onclick="walkToRandomShop()" class="shrink-0 px-3 py-1 rounded-full bg-pink-500 text-white text-[11px]">🚶 랜덤산책</button>
       </div>
     </div>
   </div>
@@ -324,18 +336,14 @@
 <script>
 const MAX_STAIRS = 1000, GHOST_TIME_LIMIT = 7.0, MAX_CARDS_PER_SESSION = 20;
 
-// ===== 귀여운 효과음 엔진 (사람 목소리 TTS 완전 제거) =====
-let sfxEnabled = true;
-let audioCtx = null;
+let sfxEnabled = true, audioCtx = null;
 function playTone(freq, dur=0.1, type='sine', endFreq=null, vol=0.12) {
   if (!sfxEnabled) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
     if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + dur);
     gain.gain.setValueAtTime(vol, audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
@@ -355,31 +363,30 @@ const SFX = {
   fail:   () => { [330,277,220].forEach((f,i)=>setTimeout(()=>playTone(f,0.2,'sawtooth',null,0.07), i*140)); }
 };
 
-// ===== 얼굴·헤어·눈매·표정이 모두 다른 개성 만점 캐릭터 20명 =====
+// ===== 소녀틱 & 개성 만점 캐릭터 20명 (수정 반영) =====
 const CHARS = [
-  {n:'하윤',d:'상큼 양갈래',    h:'#2b1e16',s:'#ffe8d8',eye:'#3b82f6',eyeT:'round',  bang:'full',   hair:'twintail',mark:'blush'},
-  {n:'서아',d:'청순 롱웨이브',  h:'#6b3b2a',s:'#fff1e8',eye:'#10b981',eyeT:'gentle', bang:'part',   hair:'wave',    mark:'mole'},
-  {n:'지우',d:'시크 단발머리',  h:'#18181b',s:'#ffdbc4',eye:'#8b5cf6',eyeT:'cat',    bang:'side',   hair:'bob',     mark:'none'},
-  {n:'민서',d:'발랄 포니테일',  h:'#a855f7',s:'#fff2e8',eye:'#ec4899',eyeT:'star',   bang:'see',    hair:'pony',    mark:'blush'},
-  {n:'유나',d:'금발 땋은머리',  h:'#eab308',s:'#ffebd9',eye:'#0ea5e9',eyeT:'round',  bang:'full',   hair:'braid',   mark:'freckle'},
-  {n:'채원',d:'깜찍 만두머리',  h:'#451a03',s:'#ffdfc9',eye:'#f43f5e',eyeT:'happy',  bang:'see',    hair:'bun',     mark:'blush'},
-  {n:'다은',d:'핑크 반묶음',    h:'#f472b6',s:'#fff1e6',eye:'#6366f1',eyeT:'gentle', bang:'part',   hair:'half',    mark:'heart'},
-  {n:'소율',d:'몽글 컬리헤어',  h:'#334155',s:'#ffd4b8',eye:'#14b8a6',eyeT:'big',    bang:'curl',   hair:'curl',    mark:'blush'},
-  {n:'나연',d:'달콤 트윈테일',  h:'#92400e',s:'#ffe4cf',eye:'#d97706',eyeT:'winkR',  bang:'side',   hair:'twintail',mark:'mole'},
-  {n:'아린',d:'하늘빛 여신머리',h:'#38bdf8',s:'#fff3ea',eye:'#2563eb',eyeT:'star',   bang:'see',    hair:'wave',    mark:'heart'},
-  {n:'연우',d:'쿨한 똑단발',    h:'#1e293b',s:'#ffe8d6',eye:'#e11d48',eyeT:'cat',    bang:'full',   hair:'bob',     mark:'none'},
-  {n:'시은',d:'베리 포니테일',  h:'#be185d',s:'#ffd9c4',eye:'#7c3aed',eyeT:'big',    bang:'part',   hair:'pony',    mark:'blush'},
-  {n:'예린',d:'햇살 땋은머리',  h:'#f59e0b',s:'#ffefe0',eye:'#059669',eyeT:'gentle', bang:'full',   hair:'braid',   mark:'freckle'},
-  {n:'수아',d:'민트 뿌까머리',  h:'#0d9488',s:'#ffe3cf',eye:'#db2777',eyeT:'happy',  bang:'curl',   hair:'pukka',   mark:'blush'},
-  {n:'지민',d:'신비 보라긴머리',h:'#5b21b6',s:'#fff0e5',eye:'#f59e0b',eyeT:'cat',    bang:'side',   hair:'half',    mark:'mole'},
-  {n:'혜원',d:'루비 웨이브',    h:'#e11d48',s:'#ffd6bd',eye:'#0284c7',eyeT:'round',  bang:'see',    hair:'curl',    mark:'heart'},
-  {n:'보민',d:'숲속 양갈래',    h:'#15803d',s:'#ffebd9',eye:'#c026d3',eyeT:'winkL',  bang:'full',   hair:'twintail',mark:'freckle'},
-  {n:'가은',d:'밤톨 보브컷',    h:'#7c2d12',s:'#ffd8c2',eye:'#4f46e5',eyeT:'gentle', bang:'part',   hair:'bob',     mark:'blush'},
-  {n:'서현',d:'바다빛 긴머리',  h:'#0369a1',s:'#fff2e8',eye:'#e11d48',eyeT:'star',   bang:'side',   hair:'wave',    mark:'none'},
-  {n:'주아',d:'오렌지 포니테일',h:'#ea580c',s:'#ffe2ce',eye:'#0891b2',eyeT:'big',    bang:'see',    hair:'pony',    mark:'blush'}
+  {n:'하윤',d:'딸기리본 양갈래',   h:'#3b2318',hl:'#7a4b35',s:'#ffede2',eye:'#e11d48',eye2:'#fb7185',eyeT:'round',  bang:'see',  hair:'twintail', rib:'#ff5c93',mark:'blush'},
+  {n:'서아',d:'로즈골드 웨이브',   h:'#6d3b2e',hl:'#b5705c',s:'#fff2ea',eye:'#059669',eye2:'#6ee7b7',eyeT:'gentle', bang:'part', hair:'wave',     rib:'#fbbf24',mark:'mole'},
+  {n:'지우',d:'시크 히메컷 단발',  h:'#1f1e2e',hl:'#565378',s:'#ffece0',eye:'#6d28d9',eye2:'#c4b5fd',eyeT:'cat',    bang:'full', hair:'hime',     rib:'#a855f7',mark:'none'},
+  {n:'민서',d:'라벤더 포니테일',   h:'#7e22ce',hl:'#c084fc',s:'#fff4ec',eye:'#db2777',eye2:'#f9a8d4',eyeT:'star',   bang:'side', hair:'pony',     rib:'#f472b6',mark:'blush'},
+  {n:'유나',d:'허니블론드 땋은머리',h:'#d97706',hl:'#fcd34d',s:'#ffefe2',eye:'#0284c7',eye2:'#7dd3fc',eyeT:'round', bang:'see',  hair:'braid',    rib:'#38bdf8',mark:'freckle'},
+  {n:'채원',d:'복숭아 만두머리',   h:'#582f1e',hl:'#9c5d41',s:'#ffeae0',eye:'#e11d48',eye2:'#fda4af',eyeT:'happy',  bang:'see',  hair:'bun',      rib:'#fb7185',mark:'blush'},
+  {n:'다은',d:'사쿠라 반묶음',     h:'#ec4899',hl:'#fbcfe8',s:'#fff2ea',eye:'#4f46e5',eye2:'#a5b4fc',eyeT:'gentle', bang:'part', hair:'half',     rib:'#f43f5e',mark:'heart'},
+  {n:'소율',d:'애쉬그레이 몽글컬', h:'#475569',hl:'#94a3b8',s:'#ffeadc',eye:'#0d9488',eye2:'#5eead4',eyeT:'big',    bang:'curl', hair:'curl',     rib:'#2dd4bf',mark:'blush'},
+  {n:'나연',d:'체리브라운 트윈',   h:'#7c2d12',hl:'#c2410c',s:'#ffede0',eye:'#d97706',eye2:'#fde047',eyeT:'winkR',  bang:'side', hair:'twintail', rib:'#fb923c',mark:'mole'},
+  {n:'아린',d:'소다빛 여신웨이브', h:'#0284c7',hl:'#7dd3fc',s:'#fff4ec',eye:'#2563eb',eye2:'#93c5fd',eyeT:'star',   bang:'see',  hair:'wave',     rib:'#38bdf8',mark:'heart'},
+  {n:'연우',d:'다크네이비 똑단발', h:'#1e293b',hl:'#475569',s:'#ffefe4',eye:'#be123c',eye2:'#fda4af',eyeT:'cat',    bang:'full', hair:'bob',      rib:'#e11d48',mark:'none'},
+  {n:'시은',d:'베리핑크 사이드포니',h:'#be185d',hl:'#f472b6',s:'#ffece2',eye:'#7c3aed',eye2:'#d8b4fe',eyeT:'big',   bang:'part', hair:'pony',     rib:'#f472b6',mark:'blush'},
+  {n:'예린',d:'살구빛 땋은양갈래', h:'#ea580c',hl:'#fdba74',s:'#fff1e6',eye:'#15803d',eye2:'#86efac',eyeT:'gentle', bang:'full', hair:'braid',    rib:'#4ade80',mark:'freckle'},
+  {n:'수아',d:'민트초코 뿌까머리', h:'#0f766e',hl:'#5eead4',s:'#ffece0',eye:'#db2777',eye2:'#f9a8d4',eyeT:'happy',  bang:'curl', hair:'pukka',    rib:'#2dd4bf',mark:'blush'},
+  {n:'지민',d:'바이올렛 히메롱',   h:'#4c1d95',hl:'#a78bfa',s:'#fff2eb',eye:'#f59e0b',eye2:'#fde047',eyeT:'cat',    bang:'side', hair:'hime',     rib:'#c084fc',mark:'mole'},
+  {n:'혜원',d:'루비레드 글램컬',   h:'#9f1239',hl:'#fb7185',s:'#ffebe0',eye:'#0369a1',eye2:'#7dd3fc',eyeT:'round',  bang:'see',  hair:'curl',     rib:'#fb7185',mark:'heart'},
+  {n:'보민',d:'말차그린 트윈테일', h:'#166534',hl:'#4ade80',s:'#fff0e5',eye:'#a21caf',eye2:'#f0abfc',eyeT:'winkL',  bang:'full', hair:'twintail', rib:'#86efac',mark:'freckle'},
+  {n:'가은',d:'코코아 보브컷',     h:'#5c3a21',hl:'#a16207',s:'#ffede2',eye:'#4338ca',eye2:'#a5b4fc',eyeT:'gentle', bang:'part', hair:'bob',      rib:'#fbbf24',mark:'blush'},
+  {n:'서현',d:'딥오션 롱스트레이트',h:'#0c4a6e',hl:'#38bdf8',s:'#fff3ec',eye:'#e11d48',eye2:'#fda4af',eyeT:'star', bang:'side', hair:'half',     rib:'#38bdf8',mark:'none'},
+  {n:'주아',d:'선셋오렌지 포니',   h:'#c2410c',hl:'#fb923c',s:'#ffece0',eye:'#0891b2',eye2:'#67e8f9',eyeT:'big',    bang:'see',  hair:'pony',     rib:'#fbbf24',mark:'blush'}
 ];
 
-// ===== 알짜배기 옷 50종 + 소품 50종 =====
 const OUTFIT_STYLES = ['frill','sailor','hood','overall','hanbok','fairy','apron','skirt','cape','knit'];
 const OUTFIT_TYPE_NAMES = ['프릴드레스','세일러복','후드티','멜빵치마','한복','요정옷','앞치마','치마','망토','니트'];
 const OUTFIT_PALETTES = [
@@ -442,6 +449,7 @@ const COUNTRIES = [
   {n:'그리스',f:'🇬🇷',l:'🏛️',bg:'#e0f2fe',t:26000,foods:['수블라키','기로스','무사카','그릭샐러드','그릭요거트','차지키','바클라바','스파나코피타','돌마데스','칼라마리','문어구이','레몬치킨','치즈파이','피타빵','올리브','꿀도넛','갈락토부레코','프레페','오렌지파이','그릴새우']}
 ];
 
+const SHOP_COLORS = ['#ff6b9d','#a855f7','#38bdf8','#34d399','#fbbf24','#fb7185','#6366f1','#f97316'];
 const defaultState = {
   name:'딸기공주', coins:500, stairs:0, jamVal:50, jamCost:300,
   charIdx:0, outfitIdx:0, accIdx:0, weaponIdx:0, petIdx:0,
@@ -451,10 +459,9 @@ const defaultState = {
 let S = { ...defaultState };
 let currentStage='tower', activeGhost=null, ghostTimeLeft=0, ghostInterval=null, fishTimer=null, currentExpr='happy';
 
-function saveGame(){ try{ localStorage.setItem('jamTowerV3', JSON.stringify(S)); }catch(e){} }
-function loadGame(){ try{ const r=localStorage.getItem('jamTowerV3'); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function saveGame(){ try{ localStorage.setItem('jamTowerV4', JSON.stringify(S)); }catch(e){} }
+function loadGame(){ try{ const r=localStorage.getItem('jamTowerV4'); return r?JSON.parse(r):null; }catch(e){ return null; } }
 
-// 말풍선 + 표정 변화 (사람 목소리 없음!)
 function say(text, expr='happy'){
   currentExpr=expr; renderAllPlayers();
   const bId = currentStage==='tower'?'bubble-tower':(currentStage==='ocean'?'bubble-ocean':'bubble-travel');
@@ -462,73 +469,86 @@ function say(text, expr='happy'){
   if(b){ b.textContent=text; b.classList.remove('hidden'); clearTimeout(b._t); b._t=setTimeout(()=>b.classList.add('hidden'),2200); }
 }
 
-// 20명이 얼굴/눈매/앞머리/헤어/특징이 모두 다른 SVG
+// ===== 소녀 만화풍 인형 SVG 렌더러 (수정 반영) =====
 function getCharSVG(charIdx, outfitIdx, accIdx, expr='happy'){
-  const c = CHARS[charIdx] || CHARS[0];
-  const o = OUTFITS[outfitIdx] || OUTFITS[0];
-  const a = ACCS[accIdx] || ACCS[0];
+  const c = CHARS[charIdx] || CHARS[0], o = OUTFITS[outfitIdx] || OUTFITS[0], a = ACCS[accIdx] || ACCS[0];
+  const uid = `ch_${charIdx}_${Math.floor(Math.random()*9999)}`;
 
-  // 뒷머리
-  let backHair = `<circle cx="50" cy="37" r="23" fill="${c.h}"/>`;
-  if(c.hair==='twintail') backHair += `<ellipse cx="20" cy="48" rx="9" ry="18" transform="rotate(14 20 48)" fill="${c.h}"/><ellipse cx="80" cy="48" rx="9" ry="18" transform="rotate(-14 80 48)" fill="${c.h}"/>`;
-  else if(c.hair==='wave') backHair += `<path d="M26 36 Q16 62 28 90 Q50 86 72 90 Q84 62 74 36 Z" fill="${c.h}"/>`;
-  else if(c.hair==='bob') backHair += `<path d="M28 36 Q26 68 50 70 Q74 68 72 36 Z" fill="${c.h}"/>`;
-  else if(c.hair==='pony') backHair += `<path d="M62 24 Q90 20 84 62 Q72 48 64 36 Z" fill="${c.h}"/>`;
-  else if(c.hair==='braid') backHair += `<path d="M23 42 Q20 62 26 84" stroke="${c.h}" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M77 42 Q80 62 74 84" stroke="${c.h}" stroke-width="10" stroke-linecap="round" fill="none"/>`;
-  else if(c.hair==='bun') backHair += `<circle cx="50" cy="13" r="11" fill="${c.h}"/>`;
-  else if(c.hair==='pukka') backHair += `<circle cx="28" cy="18" r="10" fill="${c.h}"/><circle cx="72" cy="18" r="10" fill="${c.h}"/>`;
-  else if(c.hair==='half') backHair += `<path d="M27 38 L24 85 L76 85 L73 38 Z" fill="${c.h}"/>`;
-  else backHair += `<circle cx="25" cy="44" r="10" fill="${c.h}"/><circle cx="75" cy="44" r="10" fill="${c.h}"/><circle cx="29" cy="64" r="9" fill="${c.h}"/><circle cx="71" cy="64" r="9" fill="${c.h}"/>`;
+  let backHair = `<path d="M25 38 C25 14, 75 14, 75 38 C75 56, 68 62, 50 62 C32 62, 25 56, 25 38 Z" fill="${c.h}"/>`;
+  if(c.hair==='twintail') backHair += `<path d="M27 32 C10 38, 12 68, 22 88 C26 78, 30 62, 29 44 Z" fill="${c.h}"/><path d="M73 32 C90 38, 88 68, 78 88 C74 78, 70 62, 71 44 Z" fill="${c.h}"/><ellipse cx="26" cy="36" rx="5" ry="3.5" fill="${c.rib}"/><ellipse cx="74" cy="36" rx="5" ry="3.5" fill="${c.rib}"/>`;
+  else if(c.hair==='wave') backHair += `<path d="M25 34 C14 54, 24 72, 18 94 L82 94 C76 72, 86 54, 75 34 Z" fill="${c.h}"/>`;
+  else if(c.hair==='hime') backHair += `<path d="M24 34 L20 92 L80 92 L76 34 Z" fill="${c.h}"/>`;
+  else if(c.hair==='bob') backHair += `<path d="M25 34 C22 58, 28 70, 50 70 C72 70, 78 58, 75 34 Z" fill="${c.h}"/>`;
+  else if(c.hair==='pony') backHair += `<path d="M62 22 C88 18, 92 48, 80 76 C74 62, 72 44, 62 34 Z" fill="${c.h}"/><circle cx="66" cy="26" r="4.5" fill="${c.rib}"/>`;
+  else if(c.hair==='braid') backHair += `<ellipse cx="23" cy="52" rx="5.5" ry="7" fill="${c.h}"/><ellipse cx="22" cy="64" rx="5.5" ry="7" fill="${c.h}"/><ellipse cx="23" cy="76" rx="5" ry="6" fill="${c.h}"/><ellipse cx="77" cy="52" rx="5.5" ry="7" fill="${c.h}"/><ellipse cx="78" cy="64" rx="5.5" ry="7" fill="${c.h}"/><ellipse cx="77" cy="76" rx="5" ry="6" fill="${c.h}"/><circle cx="23" cy="82" r="3" fill="${c.rib}"/><circle cx="77" cy="82" r="3" fill="${c.rib}"/>`;
+  else if(c.hair==='bun') backHair += `<circle cx="50" cy="14" r="11" fill="${c.h}"/><ellipse cx="50" cy="21" rx="8" ry="2.5" fill="${c.rib}"/>`;
+  else if(c.hair==='pukka') backHair += `<circle cx="28" cy="18" r="9.5" fill="${c.h}"/><circle cx="72" cy="18" r="9.5" fill="${c.h}"/><circle cx="31" cy="24" r="3" fill="${c.rib}"/><circle cx="69" cy="24" r="3" fill="${c.rib}"/>`;
+  else if(c.hair==='half') backHair += `<path d="M25 36 C20 62, 22 86, 26 94 L74 94 C78 86, 80 62, 75 36 Z" fill="${c.h}"/>`;
+  else backHair += `<circle cx="24" cy="48" r="10" fill="${c.h}"/><circle cx="76" cy="48" r="10" fill="${c.h}"/><circle cx="26" cy="66" r="9" fill="${c.h}"/><circle cx="74" cy="66" r="9" fill="${c.h}"/><circle cx="32" cy="78" r="8" fill="${c.h}"/><circle cx="68" cy="78" r="8" fill="${c.h}"/>`;
 
-  // 앞머리 5종
-  let bangs = `<path d="M30 37 Q50 13 70 37 Q58 29 50 34 Q42 29 30 37 Z" fill="${c.h}"/>`;
-  if(c.bang==='part') bangs = `<path d="M30 38 Q36 16 50 28 Q64 16 70 38 Q62 28 50 31 Q38 28 30 38 Z" fill="${c.h}"/>`;
-  else if(c.bang==='side') bangs = `<path d="M30 39 Q46 12 70 34 Q55 24 30 39 Z" fill="${c.h}"/>`;
-  else if(c.bang==='see') bangs = `<path d="M30 36 Q50 14 70 36 Q63 26 57 34 Q50 25 43 34 Q37 26 30 36 Z" fill="${c.h}"/>`;
-  else if(c.bang==='curl') bangs = `<path d="M30 36 Q50 14 70 36 Q64 31 58 35 Q50 29 42 35 Q36 31 30 36 Z" fill="${c.h}"/>`;
+  let outfitSVG = `<path d="M35 60 L65 60 L77 88 Q50 93 23 88 Z" fill="${o.color}" stroke="#fff" stroke-width="1.8"/><path d="M27 84 Q34 90 42 84 Q50 90 58 84 Q66 90 73 84" stroke="#fff" stroke-width="2" fill="none"/>`;
+  if(o.style==='sailor') outfitSVG = `<path d="M35 60 L65 60 L73 88 L27 88 Z" fill="#fff" stroke="${o.color}" stroke-width="2.2"/><polygon points="35,60 65,60 50,74" fill="${o.color}"/><path d="M47 70 L53 70 L50 78 Z" fill="#f43f5e"/>`;
+  else if(o.style==='hood') outfitSVG = `<rect x="31" y="60" width="38" height="28" rx="12" fill="${o.color}" stroke="#fff" stroke-width="1.8"/><rect x="40" y="73" width="20" height="9" rx="4" fill="${o.sub}"/>`;
+  else if(o.style==='overall') outfitSVG = `<path d="M33 65 L67 65 L74 89 L26 89 Z" fill="${o.color}" stroke="#fff" stroke-width="1.8"/><rect x="37" y="59" width="5.5" height="12" fill="${o.color}"/><rect x="57.5" y="59" width="5.5" height="12" fill="${o.color}"/>`;
+  else if(o.style==='hanbok') outfitSVG = `<path d="M35 60 L65 60 L84 94 Q50 98 16 94 Z" fill="${o.sub}" stroke="#fff" stroke-width="1.8"/><rect x="33" y="60" width="34" height="12" rx="4" fill="${o.color}"/>`;
+  else if(o.style==='fairy') outfitSVG = `<ellipse cx="20" cy="69" rx="14" ry="7" transform="rotate(-22 20 69)" fill="#e0f2fe" opacity="0.9"/><ellipse cx="80" cy="69" rx="14" ry="7" transform="rotate(22 80 69)" fill="#e0f2fe" opacity="0.9"/><path d="M35 60 L65 60 L79 88 Q50 93 21 88 Z" fill="${o.color}"/>`;
+  else if(o.style==='apron') outfitSVG = `<path d="M35 60 L65 60 L71 87 L29 87 Z" fill="#fff" stroke="${o.color}" stroke-width="1.8"/><path d="M39 67 L61 67 L65 88 L35 88 Z" fill="${o.color}"/>`;
+  else if(o.style==='cape') outfitSVG = `<path d="M30 60 L70 60 L85 92 Q50 96 15 92 Z" fill="${o.color}" stroke="${o.sub}" stroke-width="2"/>`;
 
-  // 옷 10가지 실루엣
-  let outfitSVG = `<path d="M33 58 L67 58 L77 88 L23 88 Z" fill="${o.color}" stroke="#fff" stroke-width="2"/><path d="M27 84 Q34 90 40 84 Q50 90 60 84 Q66 90 73 84" stroke="#fff" stroke-width="2" fill="none"/>`;
-  if(o.style==='sailor') outfitSVG = `<path d="M33 58 L67 58 L73 87 L27 87 Z" fill="#fff" stroke="${o.color}" stroke-width="2.5"/><polygon points="35,58 65,58 50,74" fill="${o.color}"/><path d="M48 70 L52 70 L50 77 Z" fill="#ef4444"/>`;
-  else if(o.style==='hood') outfitSVG = `<rect x="30" y="58" width="40" height="30" rx="12" fill="${o.color}" stroke="#fff" stroke-width="2"/><rect x="40" y="72" width="20" height="10" rx="4" fill="${o.sub}"/>`;
-  else if(o.style==='overall') outfitSVG = `<path d="M32 64 L68 64 L75 89 L25 89 Z" fill="${o.color}" stroke="#fff" stroke-width="2"/><rect x="36" y="57" width="6" height="14" fill="${o.color}"/><rect x="58" y="57" width="6" height="14" fill="${o.color}"/>`;
-  else if(o.style==='hanbok') outfitSVG = `<path d="M34 58 L66 58 L84 94 L16 94 Z" fill="${o.sub}" stroke="#fff" stroke-width="2"/><rect x="32" y="58" width="36" height="13" rx="4" fill="${o.color}"/>`;
-  else if(o.style==='fairy') outfitSVG = `<ellipse cx="21" cy="69" rx="13" ry="7" transform="rotate(-20 21 69)" fill="#e0f2fe" opacity="0.9"/><ellipse cx="79" cy="69" rx="13" ry="7" transform="rotate(20 79 69)" fill="#e0f2fe" opacity="0.9"/><path d="M34 58 L66 58 L79 88 L21 88 Z" fill="${o.color}"/>`;
-  else if(o.style==='apron') outfitSVG = `<path d="M33 58 L67 58 L71 87 L29 87 Z" fill="#fff" stroke="${o.color}" stroke-width="2"/><path d="M38 66 L62 66 L66 88 L34 88 Z" fill="${o.color}"/>`;
-  else if(o.style==='cape') outfitSVG = `<path d="M29 58 L71 58 L86 92 L14 92 Z" fill="${o.color}" stroke="${o.sub}" stroke-width="2.5"/>`;
+  const renderGemEye = (cx, cy, ry=4.6) => `
+    <ellipse cx="${cx}" cy="${cy}" rx="4.2" ry="${ry}" fill="url(#${uid})"/>
+    <ellipse cx="${cx}" cy="${cy+1.2}" rx="2.6" ry="2.4" fill="${c.eye2}" opacity="0.8"/>
+    <ellipse cx="${cx}" cy="${cy-0.5}" rx="1.9" ry="2.1" fill="#1e1b4b"/>
+    <path d="M${cx-4.6} ${cy-2.2} Q${cx} ${cy-6} ${cx+4.6} ${cy-2.2}" stroke="#1f1e2e" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="${cx-1.6}" cy="${cy-2.1}" r="1.5" fill="#fff"/>
+    <circle cx="${cx+1.6}" cy="${cy+1.4}" r="0.85" fill="#fff"/>`;
 
-  // 개성 눈매 & 표정
-  let eyes = `<circle cx="41" cy="42" r="3.6" fill="${c.eye}"/><circle cx="59" cy="42" r="3.6" fill="${c.eye}"/><circle cx="40" cy="40.8" r="1.3" fill="#fff"/><circle cx="58" cy="40.8" r="1.3" fill="#fff"/>`;
-  if(expr==='surprised') eyes=`<circle cx="41" cy="42" r="4.5" fill="${c.eye}"/><circle cx="59" cy="42" r="4.5" fill="${c.eye}"/><circle cx="40" cy="40.5" r="1.4" fill="#fff"/><circle cx="58" cy="40.5" r="1.4" fill="#fff"/>`;
-  else if(expr==='love') eyes=`<text x="34" y="45" font-size="11">💖</text><text x="53" y="45" font-size="11">💖</text>`;
-  else if(expr==='angry') eyes=`<path d="M36 37 L46 40" stroke="#222" stroke-width="2.2"/><path d="M64 37 L54 40" stroke="#222" stroke-width="2.2"/><circle cx="41" cy="43" r="3" fill="${c.eye}"/><circle cx="59" cy="43" r="3" fill="${c.eye}"/>`;
-  else if(expr==='wink' || c.eyeT==='winkR') eyes=`<circle cx="41" cy="42" r="3.5" fill="${c.eye}"/><path d="M54 42 Q59 38 64 42" stroke="#222" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
-  else if(c.eyeT==='winkL') eyes=`<path d="M36 42 Q41 38 46 42" stroke="#222" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="59" cy="42" r="3.5" fill="${c.eye}"/>`;
-  else if(c.eyeT==='cat') eyes=`<ellipse cx="41" cy="42" rx="4.2" ry="3" fill="${c.eye}"/><ellipse cx="59" cy="42" rx="4.2" ry="3" fill="${c.eye}"/><path d="M36 40 L39 41 M64 40 L61 41" stroke="#111" stroke-width="1.8"/>`;
-  else if(c.eyeT==='gentle') eyes=`<path d="M36 41 Q41 38 46 41" stroke="#333" stroke-width="1.5" fill="none"/><path d="M54 41 Q59 38 64 41" stroke="#333" stroke-width="1.5" fill="none"/><circle cx="41" cy="43" r="3.2" fill="${c.eye}"/><circle cx="59" cy="43" r="3.2" fill="${c.eye}"/>`;
-  else if(c.eyeT==='star') eyes=`<circle cx="41" cy="42" r="3.9" fill="${c.eye}"/><circle cx="59" cy="42" r="3.9" fill="${c.eye}"/><text x="38" y="44" font-size="6" fill="#fff">★</text><text x="56" y="44" font-size="6" fill="#fff">★</text>`;
-  else if(c.eyeT==='happy') eyes=`<path d="M37 43 Q41 38 45 43" stroke="#222" stroke-width="2.3" fill="none" stroke-linecap="round"/><path d="M55 43 Q59 38 63 43" stroke="#222" stroke-width="2.3" fill="none" stroke-linecap="round"/>`;
-  else if(c.eyeT==='big') eyes=`<circle cx="41" cy="42" r="4.4" fill="${c.eye}"/><circle cx="59" cy="42" r="4.4" fill="${c.eye}"/><circle cx="39.5" cy="40.5" r="1.7" fill="#fff"/><circle cx="57.5" cy="40.5" r="1.7" fill="#fff"/>`;
+  let eyes = renderGemEye(41, 43) + renderGemEye(59, 43);
+  if(expr==='surprised') eyes = renderGemEye(41, 43, 5.2) + renderGemEye(59, 43, 5.2);
+  else if(expr==='love') eyes = `<text x="34" y="46" font-size="11">💖</text><text x="53" y="46" font-size="11">💖</text>`;
+  else if(expr==='angry') eyes = `<path d="M35 37 L46 40.5" stroke="#1f1e2e" stroke-width="2.1" stroke-linecap="round"/><path d="M65 37 L54 40.5" stroke="#1f1e2e" stroke-width="2.1" stroke-linecap="round"/>` + renderGemEye(41, 44, 3.8) + renderGemEye(59, 44, 3.8);
+  else if(expr==='wink' || c.eyeT==='winkR') eyes = renderGemEye(41, 43) + `<path d="M54.5 43.5 Q59 39.5 63.5 43.5" stroke="#1f1e2e" stroke-width="2.1" fill="none" stroke-linecap="round"/>`;
+  else if(c.eyeT==='winkL') eyes = `<path d="M36.5 43.5 Q41 39.5 45.5 43.5" stroke="#1f1e2e" stroke-width="2.1" fill="none" stroke-linecap="round"/>` + renderGemEye(59, 43);
+  else if(c.eyeT==='happy') eyes = `<path d="M36.5 44 Q41 39.2 45.5 44" stroke="#1f1e2e" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M54.5 44 Q59 39.2 63.5 44" stroke="#1f1e2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  else if(c.eyeT==='star') eyes = renderGemEye(41, 43) + renderGemEye(59, 43) + `<text x="38.2" y="45.2" font-size="6.2" fill="#fff">★</text><text x="56.2" y="45.2" font-size="6.2" fill="#fff">★</text>`;
+  else if(c.eyeT==='cat') eyes = renderGemEye(41, 43, 4.1) + renderGemEye(59, 43, 4.1) + `<path d="M35.5 40.5 L38 41.8 M64.5 40.5 L62 41.8" stroke="#1f1e2e" stroke-width="1.8" stroke-linecap="round"/>`;
 
-  let mouth = `<path d="M46 50 Q50 54 54 50" stroke="#e11d48" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
-  if(expr==='surprised') mouth=`<circle cx="50" cy="51" r="3.5" fill="#e11d48"/>`;
-  else if(expr==='angry') mouth=`<path d="M45 52 Q50 48 55 52" stroke="#e11d48" stroke-width="2" fill="none"/>`;
+  let mouth = `<path d="M46.5 51.5 Q50 54.8 53.5 51.5" stroke="#e11d48" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+  if(expr==='surprised') mouth = `<ellipse cx="50" cy="52" rx="2.6" ry="3.2" fill="#fb7185"/>`;
+  else if(expr==='angry') mouth = `<path d="M46 53 Q50 49.5 54 53" stroke="#e11d48" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+
+  let bangs = `<path d="M30 39 Q50 13 70 39 Q61 28 53 35 Q50 26 47 35 Q39 28 30 39 Z" fill="${c.h}"/>`;
+  if(c.bang==='part') bangs = `<path d="M30 40 Q36 16 50 28 Q64 16 70 40 Q62 29 50 32 Q38 29 30 40 Z" fill="${c.h}"/>`;
+  else if(c.bang==='side') bangs = `<path d="M30 41 Q45 12 70 36 Q55 24 30 41 Z" fill="${c.h}"/>`;
+  else if(c.bang==='curl') bangs = `<path d="M30 38 Q50 13 70 38 Q64 31 58 36 Q50 29 42 36 Q36 31 30 38 Z" fill="${c.h}"/>`;
+
+  const angelRing = `<path d="M35 28 Q50 22 65 28" stroke="${c.hl}" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.72"/>`;
 
   let mark = '';
-  if(c.mark==='blush') mark=`<circle cx="35" cy="47" r="3.5" fill="#fda4af" opacity="0.7"/><circle cx="65" cy="47" r="3.5" fill="#fda4af" opacity="0.7"/>`;
-  else if(c.mark==='mole') mark=`<circle cx="35" cy="47" r="3" fill="#fda4af" opacity="0.55"/><circle cx="65" cy="47" r="3" fill="#fda4af" opacity="0.55"/><circle cx="61" cy="48" r="1.1" fill="#333"/>`;
-  else if(c.mark==='freckle') mark=`<circle cx="36" cy="47" r="1" fill="#c2410c"/><circle cx="39" cy="48" r="1" fill="#c2410c"/><circle cx="61" cy="48" r="1" fill="#c2410c"/><circle cx="64" cy="47" r="1" fill="#c2410c"/>`;
-  else if(c.mark==='heart') mark=`<text x="31" y="50" font-size="7">💕</text><text x="61" y="50" font-size="7">💕</text>`;
+  if(c.mark==='blush') mark = `<ellipse cx="34.5" cy="48.5" rx="4" ry="2.2" fill="#fda4af" opacity="0.7"/><ellipse cx="65.5" cy="48.5" rx="4" ry="2.2" fill="#fda4af" opacity="0.7"/>`;
+  else if(c.mark==='mole') mark = `<ellipse cx="34.5" cy="48.5" rx="3.4" ry="1.9" fill="#fda4af" opacity="0.55"/><ellipse cx="65.5" cy="48.5" rx="3.4" ry="1.9" fill="#fda4af" opacity="0.55"/><circle cx="62" cy="49.5" r="1" fill="#3f2e2b"/>`;
+  else if(c.mark==='freckle') mark = `<circle cx="35" cy="48" r="0.9" fill="#b45309"/><circle cx="38" cy="49" r="0.9" fill="#b45309"/><circle cx="62" cy="49" r="0.9" fill="#b45309"/><circle cx="65" cy="48" r="0.9" fill="#b45309"/>`;
+  else if(c.mark==='heart') mark = `<text x="31" y="51" font-size="6.8">💕</text><text x="61" y="51" font-size="6.8">💕</text>`;
 
   return `<svg viewBox="0 0 100 115" class="w-full h-full overflow-visible">
-    <g class="leg-l"><rect x="38" y="80" width="9" height="22" rx="4.5" fill="${c.s}"/><rect x="35" y="97" width="13" height="7" rx="3.5" fill="${o.color}"/></g>
-    <g class="leg-r"><rect x="53" y="80" width="9" height="22" rx="4.5" fill="${c.s}"/><rect x="52" y="97" width="13" height="7" rx="3.5" fill="${o.color}"/></g>
+    <defs>
+      <linearGradient id="${uid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${c.eye}"/>
+        <stop offset="100%" stop-color="${c.eye2}"/>
+      </linearGradient>
+    </defs>
+    <g class="leg-l"><rect x="39" y="80" width="8.5" height="22" rx="4.2" fill="${c.s}"/><rect x="36" y="96" width="12.5" height="7" rx="3.5" fill="${o.color}"/></g>
+    <g class="leg-r"><rect x="52.5" y="80" width="8.5" height="22" rx="4.2" fill="${c.s}"/><rect x="51.5" y="96" width="12.5" height="7" rx="3.5" fill="${o.color}"/></g>
     ${backHair}
+    <rect x="45.5" y="55" width="9" height="8" rx="3" fill="${c.s}"/>
     ${outfitSVG}
-    <circle cx="50" cy="42" r="19" fill="${c.s}"/>
+    <path d="M31 41 C31 27, 69 27, 69 41 C69 54, 60 61, 50 61 C40 61, 31 54, 31 41 Z" fill="${c.s}"/>
     ${bangs}
+    <path d="M30 38 Q27 50 32 60" stroke="${c.h}" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+    <path d="M70 38 Q73 50 68 60" stroke="${c.h}" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+    ${angelRing}
     ${mark}${eyes}${mouth}
-    <text x="50" y="18" font-size="21" text-anchor="middle">${a.emoji}</text>
+    <text x="50" y="17" font-size="20" text-anchor="middle">${a.emoji}</text>
   </svg>`;
 }
 
@@ -543,7 +563,6 @@ function renderAllPlayers(){
   document.getElementById('select-acc-info').textContent = `${ACCS[S.accIdx].emoji} ${ACCS[S.accIdx].name}`;
 }
 
-// 2단계 선택 화면 탭
 let selectTab='char';
 function setSelectTab(t){
   selectTab=t; SFX.click();
@@ -642,7 +661,14 @@ function spawnGhost(){
   document.getElementById('ghost-hp').textContent=`(HP ${maxHp}/${maxHp})`;
   const gElId=currentStage==='tower'?'tower-ghost':(currentStage==='ocean'?'ocean-ghost':'travel-ghost');
   const gEl=document.getElementById(gElId);
-  gEl.textContent=g.e; gEl.style.left=(25+Math.random()*50)+'%'; gEl.style.top=(30+Math.random()*30)+'%'; gEl.classList.remove('hidden');
+  gEl.textContent=g.e;
+  if(currentStage==='travel'){
+    const sc=document.getElementById('travel-street-scroll');
+    gEl.style.left=(sc.scrollLeft+160)+'px';
+  } else {
+    gEl.style.left=(25+Math.random()*50)+'%'; gEl.style.top=(30+Math.random()*30)+'%';
+  }
+  gEl.classList.remove('hidden');
   SFX.alert(); say('으악! 귀신이다! 7초 안에 공격!','surprised');
   clearInterval(ghostInterval);
   ghostInterval=setInterval(()=>{
@@ -682,9 +708,8 @@ function reviveGame(){
   document.getElementById('modal-gameover').classList.add('hidden');
   say('부활 완료! 조심조심 가요!','happy'); updateHUD();
 }
-function restartFromZero(){ localStorage.removeItem('jamTowerV3'); location.reload(); }
+function restartFromZero(){ localStorage.removeItem('jamTowerV4'); location.reload(); }
 
-// 바다: 물고기 클릭 시 캐릭터가 헤엄쳐 가서 잡기
 function startOcean(){
   clearInterval(fishTimer);
   fishTimer=setInterval(()=>{
@@ -724,29 +749,60 @@ function sellAllFish(){
 }
 
 function renderCountry(){
-  const c=COUNTRIES[S.countryIdx];
-  document.getElementById('travel-scenery').style.background=`linear-gradient(180deg, ${c.bg} 0%, #ffffff 100%)`;
-  document.getElementById('travel-country-title').textContent=`${c.f} ${c.n} 여행 중`;
-  document.getElementById('travel-landmark').textContent=c.l;
-  document.getElementById('travel-restaurants').innerHTML=c.foods.map((food,i)=>{
-    const price=1200+(i%5)*800;
-    return `<button onclick="eatFood('${food}',${price})" class="text-left p-2 rounded-xl bg-pink-50 border border-pink-200 hover:bg-pink-100"><div class="text-xs text-pink-700 font-bold truncate">🍽️ ${i+1}. ${food}</div><div class="text-[11px] text-amber-600">💰 ${price.toLocaleString()}</div></button>`;
+  const c = COUNTRIES[S.countryIdx];
+  document.getElementById('travel-street-inner').style.background = `linear-gradient(180deg, ${c.bg} 0%, #fffaf5 72%)`;
+  document.getElementById('travel-country-title').textContent = `${c.f} ${c.n} 여행 중`;
+
+  const lm = document.getElementById('travel-landmark-layer');
+  lm.innerHTML = Array.from({length:7}).map(()=>`<div class="text-7xl select-none">${c.l}</div>`).join('');
+
+  const row = document.getElementById('travel-shops-row');
+  row.innerHTML = c.foods.map((food, i) => {
+    const price = 1200 + (i % 5) * 800;
+    const col = SHOP_COLORS[i % SHOP_COLORS.length];
+    return `<div id="shop-${i}" onclick="visitShop(${i}, '${food}', ${price})" class="shop-card">
+      <div class="shop-awning border-2 border-white shadow" style="background-color:${col}"></div>
+      <div class="bg-white border-2 border-t-0 rounded-b-xl p-2 text-center shadow-md" style="border-color:${col}">
+        <div class="text-[11px] font-bold text-gray-800 truncate">${i+1}. ${food}</div>
+        <div class="my-1.5 h-11 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl">🍽️</div>
+        <div class="text-[11px] text-amber-600 font-bold">💰 ${price.toLocaleString()}</div>
+      </div>
+    </div>`;
   }).join('');
+
+  document.getElementById('travel-player').style.left = '80px';
+  document.getElementById('travel-street-scroll').scrollLeft = 0;
 }
-function eatFood(food,price){
-  if(S.coins<price){ say('코인이 부족해요!','surprised'); return; }
-  S.coins-=price; SFX.coin();
-  document.getElementById('travel-player').style.left=(20+Math.random()*60)+'%';
-  say(`우와! ${food} 정말 맛있다!`,'love');
-  if(Math.random()<0.16) spawnGhost();
-  if(Math.random()<0.25) giveCard(`${COUNTRIES[S.countryIdx].n} ${food} 카드`);
-  updateHUD();
+
+function visitShop(idx, food, price){
+  const shop = document.getElementById(`shop-${idx}`);
+  const player = document.getElementById('travel-player');
+  const targetX = shop ? shop.offsetLeft + 12 : 80 + idx * 134;
+  player.style.left = targetX + 'px';
+  document.getElementById('travel-street-scroll').scrollTo({ left: Math.max(0, targetX - 150), behavior: 'smooth' });
+
+  SFX.click();
+  setTimeout(()=>{
+    if(S.coins < price){ say('코인이 부족해요!','surprised'); return; }
+    S.coins -= price; SFX.coin();
+    say(`우와! ${food} 정말 맛있다!`,'love');
+    if(Math.random() < 0.16) spawnGhost();
+    if(Math.random() < 0.25) giveCard(`${COUNTRIES[S.countryIdx].n} ${food} 카드`);
+    updateHUD();
+  }, 480);
 }
+
+function walkToRandomShop(){
+  const idx = Math.floor(Math.random() * 20);
+  const c = COUNTRIES[S.countryIdx];
+  visitShop(idx, c.foods[idx], 1200 + (idx % 5) * 800);
+}
+
 function flyToCountry(idx){
   const c=COUNTRIES[idx];
   if(S.coins<c.t){ say(`비행기표 ${c.t.toLocaleString()}코인이 필요해요!`,'surprised'); return; }
   S.coins-=c.t; S.countryIdx=idx; SFX.win(); closeModal('modal-airport'); goStage('travel');
-  say(`${c.n} 도착! 맛집 20곳 다 가볼래요!`,'love'); giveCard(`${c.n} 여행 티켓 카드`);
+  say(`${c.n} 도착! 길가 식당 20곳 구경해요!`,'love'); giveCard(`${c.n} 여행 티켓 카드`);
 }
 function giveCard(title){
   if(S.sessionCards.length>=MAX_CARDS_PER_SESSION || S.sessionCards.includes(title)) return;
@@ -791,7 +847,6 @@ function closeModal(id){ SFX.click(); document.getElementById(id).classList.add(
 function buyWeapon(id){ const w=WEAPONS[id]; if(S.coins<w.cost) return say('코인이 부족해요!','surprised'); S.coins-=w.cost; S.ownedWeapons.push(id); S.weaponIdx=id; SFX.win(); say(`${w.n} 획득!`,'love'); }
 function buyPet(id){ const p=PETS[id]; if(S.coins<p.cost) return say('코인이 부족해요!','surprised'); S.coins-=p.cost; S.ownedPets.push(id); S.petIdx=id; SFX.win(); say(`${p.n} 친구가 생겼어요!`,'love'); }
 
-// ===== 화면 전환 (1단계 아이디 → 2단계 캐릭터/옷 선택 → 3단계 게임 시작) =====
 document.getElementById('btn-sfx').addEventListener('click',()=>{
   sfxEnabled=!sfxEnabled;
   document.getElementById('btn-sfx').textContent=sfxEnabled?'🔔':'🔕';
