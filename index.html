@@ -16,15 +16,15 @@
       min-height: 100vh; overflow: hidden;
     }
     #app {
-      width: 100%; max-width: 430px; height: 100vh; max-height: 900px;
+      width: 100%; max-width: 430px; height: 100dvh; max-height: 900px;
       position: relative; overflow: hidden;
       background: #fff8fa;
       box-shadow: 0 20px 60px rgba(255, 105, 180, 0.25);
       display: flex; flex-direction: column;
     }
-    @keyframes jumpBounce { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-28px) scale(1.06); } 100% { transform: translateY(0) scale(1); } }
-    @keyframes floatSoft { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
-    @keyframes popIn { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes jumpBounce { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-24px) scale(1.05); } 100% { transform: translateY(0) scale(1); } }
+    @keyframes floatSoft { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+    @keyframes popIn { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 
     .anim-jump { animation: jumpBounce 0.28s ease-out; }
     .anim-float { animation: floatSoft 2.8s ease-in-out infinite; }
@@ -33,7 +33,7 @@
     .speech-bubble {
       position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
       background: #ffffff; border: 2.5px solid #ff6b9d; color: #4a2c38;
-      padding: 5px 10px; border-radius: 16px; font-size: 12px; white-space: nowrap;
+      padding: 4px 9px; border-radius: 16px; font-size: 11px; white-space: nowrap;
       box-shadow: 0 4px 12px rgba(255,107,157,0.28); z-index: 40;
       pointer-events: none;
     }
@@ -43,14 +43,14 @@
       border-color: #ff6b9d transparent transparent transparent;
     }
     .btn-3d { transition: transform 0.08s ease, box-shadow 0.08s ease; }
-    .btn-3d:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.18) !important; }
+    .btn-3d:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,0.18) !important; }
     .hide-scroll::-webkit-scrollbar { display: none; }
     .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .shop-card { width: 118px; flex-shrink: 0; cursor: pointer; transition: transform 0.15s ease; }
+    .shop-card { width: 112px; flex-shrink: 0; cursor: pointer; transition: transform 0.15s ease; }
     .shop-card:active { transform: scale(0.95); }
     .shop-awning {
-      height: 16px; border-radius: 10px 10px 4px 4px;
+      height: 14px; border-radius: 10px 10px 4px 4px;
       background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.65) 0 12px, transparent 12px 24px);
     }
     .char-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
@@ -85,70 +85,71 @@
   </div>
 
   <!-- 2단계: 캐릭터(20) & 옷(50) & 소품(50) 선택 화면 -->
-  <div id="screen-select" class="hidden absolute inset-0 z-50 flex flex-col p-3.5" style="background: linear-gradient(180deg,#fce7f3 0%,#e0f2fe 100%);">
-    <div class="bg-white/95 rounded-3xl border-4 border-pink-300 flex-1 flex flex-col overflow-hidden shadow-xl">
-      <div class="p-3 bg-pink-50 border-b-2 border-pink-200 flex items-center justify-between">
-        <span class="text-base text-pink-600 font-bold">🎀 <span id="select-nickname">딸기공주</span>님 캐릭터 꾸미기</span>
-        <button type="button" onclick="backToStart()" class="text-xs px-3 py-1 rounded-full bg-white text-pink-500 border border-pink-300 shadow-sm">뒤로</button>
+  <div id="screen-select" class="hidden absolute inset-0 z-50 flex flex-col p-3" style="background: linear-gradient(180deg,#fce7f3 0%,#e0f2fe 100%);">
+    <div class="bg-white/95 rounded-3xl border-4 border-pink-300 flex-1 flex flex-col overflow-hidden shadow-xl min-h-0">
+      <div class="p-2.5 bg-pink-50 border-b-2 border-pink-200 flex items-center justify-between shrink-0">
+        <span class="text-sm sm:text-base text-pink-600 font-bold truncate">🎀 <span id="select-nickname">딸기공주</span>님 캐릭터 꾸미기</span>
+        <button type="button" onclick="backToStart()" class="text-xs px-2.5 py-1 rounded-full bg-white text-pink-500 border border-pink-300 shadow-sm shrink-0">뒤로</button>
       </div>
-      <div class="p-3 bg-white border-b border-pink-100 flex items-center gap-3">
-        <div id="select-preview" class="char-canvas-wrap w-28 h-32 bg-pink-50/60 rounded-2xl border-2 border-pink-300 flex items-center justify-center shrink-0 overflow-hidden"></div>
+      <div class="p-2.5 bg-white border-b border-pink-100 flex items-center gap-3 shrink-0">
+        <div id="select-preview" class="char-canvas-wrap w-24 h-28 bg-pink-50/60 rounded-2xl border-2 border-pink-300 flex items-center justify-center shrink-0 overflow-hidden"></div>
         <div class="flex-1 min-w-0">
-          <div id="select-char-info" class="text-lg text-slate-800 font-bold truncate">8. 소율</div>
-          <div id="select-char-desc" class="text-xs text-slate-500 mb-1.5">애쉬그레이 몽글컬</div>
+          <div id="select-char-info" class="text-base text-slate-800 font-bold truncate">8. 소율</div>
+          <div id="select-char-desc" class="text-xs text-slate-500 mb-1 truncate">애쉬그레이 몽글컬</div>
           <div id="select-outfit-info" class="text-xs text-sky-600 font-bold truncate">👗 딸기 프릴드레스</div>
           <div id="select-acc-info" class="text-xs text-pink-600 font-bold truncate">🎀 핑크 리본</div>
         </div>
       </div>
-      <div class="grid grid-cols-3 gap-1.5 p-2 bg-pink-50/60 border-b border-pink-100">
-        <button type="button" id="stab-char" onclick="setSelectTab('char')" class="py-2 rounded-xl bg-pink-500 text-white text-xs shadow font-bold">👧 캐릭터 (20)</button>
-        <button type="button" id="stab-outfit" onclick="setSelectTab('outfit')" class="py-2 rounded-xl bg-white text-pink-600 border border-pink-200 text-xs">👗 옷 (50)</button>
-        <button type="button" id="stab-acc" onclick="setSelectTab('acc')" class="py-2 rounded-xl bg-white text-pink-600 border border-pink-200 text-xs">🎀 소품 (50)</button>
+      <div class="grid grid-cols-3 gap-1.5 p-2 bg-pink-50/60 border-b border-pink-100 shrink-0">
+        <button type="button" id="stab-char" onclick="setSelectTab('char')" class="py-1.5 rounded-xl bg-pink-500 text-white text-xs shadow font-bold">👧 캐릭터(20)</button>
+        <button type="button" id="stab-outfit" onclick="setSelectTab('outfit')" class="py-1.5 rounded-xl bg-white text-pink-600 border border-pink-200 text-xs">👗 옷(50)</button>
+        <button type="button" id="stab-acc" onclick="setSelectTab('acc')" class="py-1.5 rounded-xl bg-white text-pink-600 border border-pink-200 text-xs">🎀 소품(50)</button>
       </div>
-      <div id="select-grid" class="flex-1 p-2.5 overflow-y-auto grid grid-cols-4 gap-2 bg-slate-50/40"></div>
-      <div class="p-3 bg-white border-t-2 border-pink-100">
-        <button id="btn-launch-game" type="button" class="btn-3d w-full py-3 rounded-2xl bg-emerald-500 text-white text-xl shadow-[0_5px_0_#059669]">
+      <div id="select-grid" class="flex-1 p-2 overflow-y-auto grid grid-cols-4 gap-1.5 bg-slate-50/40 min-h-0"></div>
+      <div class="p-2.5 bg-white border-t-2 border-pink-100 shrink-0">
+        <button id="btn-launch-game" type="button" class="btn-3d w-full py-2.5 rounded-2xl bg-emerald-500 text-white text-lg shadow-[0_4px_0_#059669]">
           🚀 이 모습으로 잼타워 출발!
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 3단계: 상단 HUD -->
-  <div id="hud" class="hidden relative z-30 bg-white/95 border-b-2 border-pink-200 px-3 py-2 flex flex-col gap-1.5">
-    <div class="flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <div id="hud-avatar" class="char-canvas-wrap w-10 h-10 rounded-2xl bg-pink-100 border-2 border-pink-300 flex items-center justify-center overflow-hidden shrink-0"></div>
+  <!-- 3단계: 상단 HUD (모든 버튼 한 화면에 보이도록 배치) -->
+  <div id="hud" class="hidden relative z-30 bg-white/95 border-b-2 border-pink-200 px-2.5 py-1.5 flex flex-col gap-1 shrink-0">
+    <div class="flex items-center justify-between gap-1.5">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <div id="hud-avatar" class="char-canvas-wrap w-9 h-9 rounded-xl bg-pink-100 border-2 border-pink-300 flex items-center justify-center overflow-hidden shrink-0"></div>
         <div class="min-w-0 leading-tight">
           <div class="flex items-center gap-1">
-            <span id="hud-name" class="text-sm text-pink-600 truncate">딸기공주</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-600">☀️맑음</span>
+            <span id="hud-name" class="text-xs sm:text-sm text-pink-600 truncate">딸기공주</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-600 shrink-0">☀️맑음</span>
           </div>
-          <div id="hud-progress" class="text-xs text-purple-600">🗼 0 / 1,000계단</div>
+          <div id="hud-progress" class="text-[11px] text-purple-600 truncate">🗼 0 / 1,000계단</div>
         </div>
       </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <div class="bg-amber-100 border-2 border-amber-300 rounded-full px-2.5 py-1 text-sm text-amber-700 flex items-center gap-1">
+      <div class="flex items-center gap-1 shrink-0">
+        <div class="bg-amber-100 border-2 border-amber-300 rounded-full px-2 py-0.5 text-xs text-amber-700 flex items-center gap-1">
           <span>💰</span><span id="hud-coins">500</span>
         </div>
-        <button id="btn-sfx" type="button" class="w-8 h-8 rounded-full bg-purple-100 border-2 border-purple-300 text-sm flex items-center justify-center">🔔</button>
+        <button id="btn-sfx" type="button" class="w-7 h-7 rounded-full bg-purple-100 border-2 border-purple-300 text-xs flex items-center justify-center">🔔</button>
       </div>
     </div>
-    <div class="flex items-center gap-1 overflow-x-auto hide-scroll pb-0.5">
-      <button type="button" onclick="openModal('modal-chars')" class="shrink-0 px-2.5 py-1 rounded-full bg-pink-100 border border-pink-300 text-[11px] text-pink-700">👧 캐릭터(20)</button>
-      <button type="button" onclick="openModal('modal-closet')" class="shrink-0 px-2.5 py-1 rounded-full bg-purple-100 border border-purple-300 text-[11px] text-purple-700">👗 옷장(100)</button>
-      <button type="button" onclick="openModal('modal-weapons')" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-[11px] text-amber-700">🪄 무기</button>
-      <button type="button" onclick="openModal('modal-pets')" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-[11px] text-emerald-700">🐱 펫</button>
-      <button type="button" onclick="openModal('modal-ghosts')" class="shrink-0 px-2.5 py-1 rounded-full bg-indigo-100 border border-indigo-300 text-[11px] text-indigo-700">👻 도감(<span id="hud-ghost-cnt">0</span>/20)</button>
-      <button type="button" onclick="openModal('modal-cards')" class="shrink-0 px-2.5 py-1 rounded-full bg-rose-100 border border-rose-300 text-[11px] text-rose-700">🃏 재료(<span id="hud-card-cnt">0</span>/20)</button>
-      <button type="button" onclick="openModal('modal-menu')" class="shrink-0 px-2.5 py-1 rounded-full bg-orange-100 border border-orange-300 text-[11px] text-orange-700">📖 메뉴판(<span id="hud-dish-cnt">0</span>)</button>
-      <button type="button" onclick="goStage('ocean')" class="shrink-0 px-2.5 py-1 rounded-full bg-sky-500 text-white text-[11px] shadow">🌊 바다</button>
-      <button type="button" onclick="goStage('cook')" class="shrink-0 px-2.5 py-1 rounded-full bg-orange-500 text-white text-[11px] shadow">🍳 요리하기</button>
+    <div class="grid grid-cols-5 gap-1">
+      <button type="button" onclick="openModal('modal-chars')" class="py-1 rounded-lg bg-pink-100 border border-pink-300 text-[10px] text-pink-700 font-bold truncate">👧캐릭터</button>
+      <button type="button" onclick="openModal('modal-closet')" class="py-1 rounded-lg bg-purple-100 border border-purple-300 text-[10px] text-purple-700 font-bold truncate">👗옷장</button>
+      <button type="button" onclick="openModal('modal-weapons')" class="py-1 rounded-lg bg-amber-100 border border-amber-300 text-[10px] text-amber-700 font-bold truncate">🪄무기</button>
+      <button type="button" onclick="openModal('modal-pets')" class="py-1 rounded-lg bg-emerald-100 border border-emerald-300 text-[10px] text-emerald-700 font-bold truncate">🐱펫</button>
+      <button type="button" onclick="openModal('modal-ghosts')" class="py-1 rounded-lg bg-indigo-100 border border-indigo-300 text-[10px] text-indigo-700 font-bold truncate">👻<span id="hud-ghost-cnt">0</span>/20</button>
+      <button type="button" onclick="openModal('modal-cards')" class="py-1 rounded-lg bg-rose-100 border border-rose-300 text-[10px] text-rose-700 font-bold truncate">🃏<span id="hud-card-cnt">0</span>/20</button>
+      <button type="button" onclick="openModal('modal-menu')" class="py-1 rounded-lg bg-orange-100 border border-orange-300 text-[10px] text-orange-700 font-bold truncate">📖메뉴(<span id="hud-dish-cnt">0</span>)</button>
+      <button type="button" onclick="goStage('tower')" class="py-1 rounded-lg bg-pink-500 text-white text-[10px] font-bold truncate">🗼타워</button>
+      <button type="button" onclick="goStage('ocean')" class="py-1 rounded-lg bg-sky-500 text-white text-[10px] font-bold truncate">🌊바다</button>
+      <button type="button" onclick="goStage('cook')" class="py-1 rounded-lg bg-orange-500 text-white text-[10px] font-bold truncate">🍳요리</button>
     </div>
   </div>
 
   <!-- 귀신 7초 경고 바 -->
-  <div id="ghost-bar" class="hidden absolute top-[92px] left-2 right-2 z-40 bg-purple-900/95 text-white rounded-2xl border-2 border-yellow-300 p-2 shadow-xl">
+  <div id="ghost-bar" class="hidden absolute top-[96px] left-2 right-2 z-40 bg-purple-900/95 text-white rounded-2xl border-2 border-yellow-300 p-2 shadow-xl">
     <div class="flex items-center justify-between text-xs mb-1">
       <div class="flex items-center gap-1.5">
         <span id="ghost-emoji" class="text-xl">👻</span>
@@ -163,7 +164,7 @@
   </div>
 
   <!-- 메인 스테이지 -->
-  <div id="stage-area" class="relative flex-1 overflow-hidden">
+  <div id="stage-area" class="relative flex-1 overflow-hidden min-h-0">
     <!-- 타워 -->
     <div id="stage-tower" class="absolute inset-0 flex flex-col justify-end" style="background: linear-gradient(180deg,#bae6fd 0%,#fce7f3 55%,#fef3c7 100%);">
       <div class="absolute top-2 left-1/2 -translate-x-1/2 z-20 bg-white/90 px-3 py-1 rounded-full text-xs text-pink-600 shadow whitespace-nowrap">
@@ -172,20 +173,20 @@
       <div id="tower-platforms" class="absolute inset-0 pointer-events-none"></div>
       <div id="flying-bonus" class="hidden absolute z-30 text-3xl cursor-pointer animate-bounce" onclick="claimFlyingBonus()">🌟</div>
       <div id="tower-ghost" class="hidden absolute z-30 text-5xl cursor-pointer" onclick="attackGhost()">👻</div>
-      <div id="tower-player" class="absolute z-20 transition-all duration-200" style="left:50%; bottom:128px; transform:translateX(-50%);">
+      <div id="tower-player" class="absolute z-20 transition-all duration-200" style="left:50%; bottom:124px; transform:translateX(-50%);">
         <div id="bubble-tower" class="speech-bubble hidden">와아~ 올라간다!</div>
         <div id="tower-player-svg" class="char-canvas-wrap w-24 h-28"></div>
       </div>
-      <div id="tower-pet" class="absolute z-10 text-3xl anim-float" style="left:18%; bottom:152px;">🐱</div>
-      <div class="relative z-30 bg-white/95 border-t-2 border-pink-200 p-2.5 flex flex-col gap-2">
-        <button id="btn-jump" type="button" onclick="doJump()" class="btn-3d w-full py-3 rounded-2xl bg-emerald-500 text-white text-xl shadow-[0_5px_0_#059669]">
+      <div id="tower-pet" class="absolute z-10 text-3xl anim-float" style="left:18%; bottom:148px;">🐱</div>
+      <div class="relative z-30 bg-white/95 border-t-2 border-pink-200 p-2 flex flex-col gap-1.5 shrink-0">
+        <button id="btn-jump" type="button" onclick="doJump()" class="btn-3d w-full py-2.5 rounded-2xl bg-emerald-500 text-white text-lg shadow-[0_4px_0_#059669]">
           🦘 점프! (위로 이동)
         </button>
         <div class="grid grid-cols-4 gap-1.5">
-          <button type="button" onclick="sellJam()" class="btn-3d py-2 rounded-xl bg-pink-500 text-white text-xs shadow-[0_3px_0_#db2777]">🍓 잼 +<span id="jam-val">50</span></button>
-          <button type="button" onclick="upgradeJam()" class="btn-3d py-2 rounded-xl bg-amber-400 text-amber-950 text-xs shadow-[0_3px_0_#d97706]">업글(<span id="jam-up-cost">300</span>)</button>
-          <button type="button" onclick="hideToggle()" class="btn-3d py-2 rounded-xl bg-sky-400 text-white text-xs shadow-[0_3px_0_#0284c7]">📦 숨기</button>
-          <button type="button" onclick="attackGhost()" class="btn-3d py-2 rounded-xl bg-purple-500 text-white text-xs shadow-[0_3px_0_#7e22ce]">⚔️ 귀신공격</button>
+          <button type="button" onclick="sellJam()" class="btn-3d py-2 rounded-xl bg-pink-500 text-white text-[11px] shadow-[0_3px_0_#db2777]">🍓잼+<span id="jam-val">50</span></button>
+          <button type="button" onclick="upgradeJam()" class="btn-3d py-2 rounded-xl bg-amber-400 text-amber-950 text-[11px] shadow-[0_3px_0_#d97706]">업글(<span id="jam-up-cost">300</span>)</button>
+          <button type="button" onclick="hideToggle()" class="btn-3d py-2 rounded-xl bg-sky-400 text-white text-[11px] shadow-[0_3px_0_#0284c7]">📦숨기</button>
+          <button type="button" onclick="attackGhost()" class="btn-3d py-2 rounded-xl bg-purple-500 text-white text-[11px] shadow-[0_3px_0_#7e22ce]">⚔️공격</button>
         </div>
       </div>
     </div>
@@ -194,82 +195,80 @@
     <div id="stage-ocean" class="hidden absolute inset-0" style="background: linear-gradient(180deg,#38bdf8 0%,#0ea5e9 40%,#0284c7 100%);">
       <div class="absolute top-2 left-2 right-2 z-20 flex items-center justify-between bg-white/85 rounded-2xl px-3 py-1.5 text-xs text-sky-700 shadow">
         <span>🐟 물고기를 누르면 헤엄쳐 가서 잡아요!</span>
-        <span class="text-amber-600 font-bold">잡은 물고기: <span id="ocean-fish-cnt">0</span></span>
+        <span class="text-amber-600 font-bold">어획: <span id="ocean-fish-cnt">0</span></span>
       </div>
       <div id="ocean-fishes" class="absolute inset-0"></div>
       <div id="ocean-ghost" class="hidden absolute z-30 text-5xl cursor-pointer" onclick="attackGhost()">👻</div>
-      <div id="ocean-player" class="absolute z-20 pointer-events-none" style="left:50%; top:55%; transform:translate(-50%,-50%); transition: left 0.42s cubic-bezier(.22,1,.36,1), top 0.42s cubic-bezier(.22,1,.36,1);">
+      <div id="ocean-player" class="absolute z-20 pointer-events-none" style="left:50%; top:54%; transform:translate(-50%,-50%); transition: left 0.42s cubic-bezier(.22,1,.36,1), top 0.42s cubic-bezier(.22,1,.36,1);">
         <div id="bubble-ocean" class="speech-bubble hidden">잡으러 간다!</div>
         <div id="ocean-player-svg" class="char-canvas-wrap w-24 h-28"></div>
       </div>
       <div class="absolute bottom-2 left-2 right-2 z-30 grid grid-cols-4 gap-1.5">
-        <button type="button" onclick="goStage('tower')" class="btn-3d py-2.5 rounded-xl bg-pink-500 text-white text-xs shadow-[0_3px_0_#db2777]">🗼 타워</button>
-        <button type="button" onclick="openModal('modal-market')" class="btn-3d py-2.5 rounded-xl bg-amber-400 text-amber-950 text-xs shadow-[0_3px_0_#d97706]">🏪 시장</button>
-        <button type="button" onclick="openModal('modal-airport')" class="btn-3d py-2.5 rounded-xl bg-indigo-500 text-white text-xs shadow-[0_3px_0_#4338ca]">✈️ 공항</button>
-        <button type="button" onclick="goStage('cook')" class="btn-3d py-2.5 rounded-xl bg-orange-500 text-white text-xs shadow-[0_3px_0_#c2410c]">🍳 요리</button>
+        <button type="button" onclick="goStage('tower')" class="btn-3d py-2 rounded-xl bg-pink-500 text-white text-xs shadow-[0_3px_0_#db2777]">🗼타워</button>
+        <button type="button" onclick="openModal('modal-market')" class="btn-3d py-2 rounded-xl bg-amber-400 text-amber-950 text-xs shadow-[0_3px_0_#d97706]">🏪시장</button>
+        <button type="button" onclick="openModal('modal-airport')" class="btn-3d py-2 rounded-xl bg-indigo-500 text-white text-xs shadow-[0_3px_0_#4338ca]">✈️공항</button>
+        <button type="button" onclick="attackGhost()" class="btn-3d py-2 rounded-xl bg-purple-600 text-white text-xs shadow-[0_3px_0_#6b21a8]">⚔️공격</button>
       </div>
     </div>
 
     <!-- 해외 20개국 여행 -->
     <div id="stage-travel" class="hidden absolute inset-0 flex flex-col">
-      <div class="relative z-30 flex items-center justify-between bg-white/95 border-b border-pink-200 px-3 py-2 text-xs shadow-sm">
-        <span id="travel-country-title" class="text-pink-600 font-bold text-sm">🇯🇵 일본 여행 중</span>
-        <div class="flex items-center gap-1.5">
-          <button type="button" onclick="goStage('cook')" class="px-2 py-1 rounded-full bg-orange-500 text-white text-[11px]">🍳 요리</button>
-          <button type="button" onclick="attackGhost()" class="px-2 py-1 rounded-full bg-purple-500 text-white text-[11px]">⚔️ 공격</button>
-          <button type="button" onclick="openModal('modal-airport')" class="px-2 py-1 rounded-full bg-indigo-500 text-white text-[11px]">✈️ 다른 나라</button>
+      <div class="relative z-30 flex items-center justify-between gap-1 bg-white/95 border-b border-pink-200 px-2.5 py-1.5 text-xs shadow-sm shrink-0">
+        <span id="travel-country-title" class="text-pink-600 font-bold text-xs sm:text-sm truncate">🇯🇵 일본 여행 중</span>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" onclick="goStage('cook')" class="px-2 py-1 rounded-full bg-orange-500 text-white text-[10px]">🍳요리</button>
+          <button type="button" onclick="attackGhost()" class="px-2 py-1 rounded-full bg-purple-500 text-white text-[10px]">⚔️공격</button>
+          <button type="button" onclick="openModal('modal-airport')" class="px-2 py-1 rounded-full bg-indigo-500 text-white text-[10px]">✈️나라</button>
         </div>
       </div>
-      <div id="travel-street-scroll" class="relative flex-1 overflow-x-auto overflow-y-hidden hide-scroll">
+      <div id="travel-street-scroll" class="relative flex-1 overflow-x-auto overflow-y-hidden hide-scroll min-h-0">
         <div id="travel-street-inner" class="relative h-full" style="width: 2800px;">
           <div id="travel-landmark-layer" class="absolute inset-x-0 top-0 h-[44%] flex items-end justify-around pb-4 pointer-events-none opacity-80"></div>
-          <div id="travel-shops-row" class="absolute inset-x-0 bottom-[84px] flex items-end gap-4 px-8 z-10"></div>
-          <div class="absolute inset-x-0 bottom-0 h-[84px] bg-gradient-to-b from-amber-100 to-stone-300 border-t-4 border-stone-400">
-            <div class="absolute inset-x-0 top-10 border-t-4 border-dashed border-white/80"></div>
+          <div id="travel-shops-row" class="absolute inset-x-0 bottom-[78px] flex items-end gap-3.5 px-6 z-10"></div>
+          <div class="absolute inset-x-0 bottom-0 h-[78px] bg-gradient-to-b from-amber-100 to-stone-300 border-t-4 border-stone-400">
+            <div class="absolute inset-x-0 top-9 border-t-4 border-dashed border-white/80"></div>
           </div>
-          <div id="travel-ghost" class="hidden absolute z-30 text-5xl cursor-pointer" style="bottom:130px;" onclick="attackGhost()">👻</div>
-          <div id="travel-player" class="absolute z-20" style="left:90px; bottom:30px; transition: left 0.55s cubic-bezier(.22,1,.36,1);">
+          <div id="travel-ghost" class="hidden absolute z-30 text-5xl cursor-pointer" style="bottom:124px;" onclick="attackGhost()">👻</div>
+          <div id="travel-player" class="absolute z-20" style="left:80px; bottom:26px; transition: left 0.55s cubic-bezier(.22,1,.36,1);">
             <div id="bubble-travel" class="speech-bubble hidden">길거리 맛집이다!</div>
             <div id="travel-player-svg" class="char-canvas-wrap w-24 h-28"></div>
           </div>
         </div>
       </div>
-      <div class="bg-white/95 border-t-2 border-pink-200 px-3 py-2 flex items-center justify-between text-xs text-pink-700">
-        <span>👈👉 옆으로 밀어서 길가 식당 20곳을 클릭해요!</span>
-        <button type="button" onclick="walkToRandomShop()" class="shrink-0 px-3 py-1 rounded-full bg-pink-500 text-white text-[11px]">🚶 랜덤산책</button>
+      <div class="bg-white/95 border-t-2 border-pink-200 px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px] text-pink-700 shrink-0">
+        <span class="truncate">👈👉 옆으로 밀어 식당 20곳 클릭!</span>
+        <button type="button" onclick="walkToRandomShop()" class="shrink-0 px-2.5 py-1 rounded-full bg-pink-500 text-white text-[11px]">🚶랜덤산책</button>
       </div>
     </div>
 
     <!-- 마지막 스테이지: 나만의 요리하기 -->
-    <div id="stage-cook" class="hidden absolute inset-0 flex flex-col p-3 overflow-y-auto" style="background: linear-gradient(180deg,#ffedd5 0%,#fef9c3 65%,#fce7f3 100%);">
-      <div class="bg-white/95 rounded-3xl border-4 border-orange-300 p-3.5 shadow-xl flex-1 flex flex-col">
-        <div class="flex items-center justify-between mb-2">
-          <h2 class="text-lg text-orange-600 font-bold">🍳 나만의 요리하기</h2>
-          <button type="button" onclick="goStage('tower')" class="text-xs px-2.5 py-1 rounded-full bg-pink-100 text-pink-600">🗼 타워로</button>
+    <div id="stage-cook" class="hidden absolute inset-0 flex flex-col p-2.5 overflow-y-auto" style="background: linear-gradient(180deg,#ffedd5 0%,#fef9c3 65%,#fce7f3 100%);">
+      <div class="bg-white/95 rounded-3xl border-4 border-orange-300 p-3 shadow-xl flex-1 flex flex-col min-h-0">
+        <div class="flex items-center justify-between mb-1.5 shrink-0">
+          <h2 class="text-base text-orange-600 font-bold">🍳 나만의 요리하기</h2>
+          <button type="button" onclick="goStage('tower')" class="text-xs px-2.5 py-1 rounded-full bg-pink-100 text-pink-600">🗼타워로</button>
         </div>
 
-        <div class="flex items-center gap-3 bg-orange-50 rounded-2xl p-2.5 border border-orange-200 mb-3">
+        <div class="flex items-center gap-2.5 bg-orange-50 rounded-2xl p-2 border border-orange-200 mb-2 shrink-0">
           <div class="relative shrink-0">
             <div id="bubble-cook" class="speech-bubble hidden">맛있게 볶자!</div>
             <div id="cook-player-svg" class="char-canvas-wrap w-20 h-24"></div>
           </div>
-          <div class="flex-1 text-xs text-slate-600 leading-relaxed">
-            모은 <b>재료 카드 2장</b>을 선택하고 휘저어서 나만의 요리를 만들어 보세요!
-            <div id="cook-selected" class="mt-1 text-orange-600 font-bold">선택: 없음 (0 / 2)</div>
+          <div class="flex-1 text-xs text-slate-600 leading-snug min-w-0">
+            <b>재료 카드 2장</b>을 고르고 휘저어 보세요!
+            <div id="cook-selected" class="mt-1 text-orange-600 font-bold truncate">선택: 없음 (0 / 2)</div>
           </div>
         </div>
 
-        <!-- 프라이팬 휘젓기 영역 -->
-        <div id="cook-pan" onclick="stirPan()" class="relative h-28 rounded-3xl bg-gradient-to-b from-slate-700 to-slate-900 border-4 border-amber-400 flex flex-col items-center justify-center text-white cursor-pointer mb-3 shadow-inner">
-          <div id="cook-pan-items" class="text-3xl mb-1">🍳</div>
-          <div id="cook-pan-status" class="text-xs text-amber-200">재료 2장을 고른 뒤 여기를 눌러 휘저으세요! (0 / 5)</div>
+        <div id="cook-pan" onclick="stirPan()" class="relative h-24 rounded-3xl bg-gradient-to-b from-slate-700 to-slate-900 border-4 border-amber-400 flex flex-col items-center justify-center text-white cursor-pointer mb-2 shadow-inner shrink-0">
+          <div id="cook-pan-items" class="text-3xl mb-0.5">🍳</div>
+          <div id="cook-pan-status" class="text-[11px] text-amber-200">재료 2장 선택 후 클릭해 휘저으세요! (0/5)</div>
         </div>
 
-        <!-- 보유 재료 카드 목록 -->
-        <div class="text-xs text-rose-700 font-bold mb-1">🃏 내 재료 카드 (클릭해서 선택, 기본 치즈/딸기 무제한)</div>
-        <div id="cook-card-list" class="grid grid-cols-3 gap-1.5 overflow-y-auto flex-1 mb-3"></div>
+        <div class="text-[11px] text-rose-700 font-bold mb-1 shrink-0">🃏 내 재료 카드 (치즈/딸기 무제한)</div>
+        <div id="cook-card-list" class="grid grid-cols-3 gap-1.5 overflow-y-auto flex-1 mb-2 min-h-0"></div>
 
-        <button id="btn-finish-dish" type="button" onclick="finishDish()" class="btn-3d w-full py-3 rounded-2xl bg-orange-500 text-white text-lg shadow-[0_5px_0_#c2410c]">
+        <button id="btn-finish-dish" type="button" onclick="finishDish()" class="btn-3d w-full py-2.5 rounded-2xl bg-orange-500 text-white text-base shadow-[0_4px_0_#c2410c] shrink-0">
           🍽️ 요리 완성 & 메뉴판 저장!
         </button>
       </div>
@@ -290,8 +289,8 @@
       <div class="flex items-center gap-3 p-2.5 bg-purple-50 border-b border-purple-200">
         <div id="closet-preview" class="char-canvas-wrap w-20 h-24 bg-white rounded-2xl border-2 border-purple-200 flex items-center justify-center shrink-0 overflow-hidden"></div>
         <div class="flex-1 flex gap-1.5">
-          <button type="button" id="tab-outfit" onclick="setClosetTab('outfit')" class="flex-1 py-2 rounded-xl bg-purple-500 text-white text-xs">👗 옷 (50)</button>
-          <button type="button" id="tab-acc" onclick="setClosetTab('acc')" class="flex-1 py-2 rounded-xl bg-white border border-purple-300 text-purple-700 text-xs">🎀 소품 (50)</button>
+          <button type="button" id="tab-outfit" onclick="setClosetTab('outfit')" class="flex-1 py-2 rounded-xl bg-purple-500 text-white text-xs">👗 옷(50)</button>
+          <button type="button" id="tab-acc" onclick="setClosetTab('acc')" class="flex-1 py-2 rounded-xl bg-white border border-purple-300 text-purple-700 text-xs">🎀 소품(50)</button>
         </div>
       </div>
       <div id="list-closet" class="flex-1 p-2.5 overflow-y-auto grid grid-cols-3 gap-2"></div>
@@ -493,8 +492,8 @@ let S = { ...defaultState };
 let currentStage='tower', activeGhost=null, ghostTimeLeft=0, ghostInterval=null, fishTimer=null, currentExpr='happy';
 let selectedIngredients = [], panStirCount = 0;
 
-function saveGame(){ try{ localStorage.setItem('jamTowerV7', JSON.stringify(S)); }catch(e){} }
-function loadGame(){ try{ const r=localStorage.getItem('jamTowerV7'); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function saveGame(){ try{ localStorage.setItem('jamTowerV8', JSON.stringify(S)); }catch(e){} }
+function loadGame(){ try{ const r=localStorage.getItem('jamTowerV8'); return r?JSON.parse(r):null; }catch(e){ return null; } }
 
 function say(text, expr='happy'){
   currentExpr=expr; renderAllPlayers();
@@ -503,6 +502,7 @@ function say(text, expr='happy'){
   if(b){ b.textContent=text; b.classList.remove('hidden'); clearTimeout(b._t); b._t=setTimeout(()=>b.classList.add('hidden'),2200); }
 }
 
+// ===== 스크린샷 통일 글로시 스티커 옷 카드 아이콘 =====
 function getOutfitIconSVG(outfit) {
   const o = outfit || OUTFITS[0];
   const uid = `oi_${o.id}`;
@@ -528,12 +528,13 @@ function getOutfitIconSVG(outfit) {
   else if (o.style === 'fairy') trim = `<ellipse cx="10" cy="28" rx="7" ry="4" fill="#e0f2fe" opacity="0.9"/><ellipse cx="54" cy="28" rx="7" ry="4" fill="#e0f2fe" opacity="0.9"/>`;
 
   return `<svg viewBox="0 0 64 56" class="w-12 h-11 mx-auto overflow-visible">
-    <defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.75"/><stop offset="22%" stop-color="${o.sub}"/><stop offset="68%" stop-color="${o.color}"/><stop offset="100%" stop-color="#6b21a8" stop-opacity="0.85"/></linearGradient></defs>
+    <defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/><stop offset="24%" stop-color="${o.sub}"/><stop offset="68%" stop-color="${o.color}"/><stop offset="100%" stop-color="#6b21a8" stop-opacity="0.85"/></linearGradient></defs>
     <path d="${skirtPath}" fill="url(#${uid})" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
     ${trim}
   </svg>`;
 }
 
+// ===== 스크린샷 통일 글로시 스티커 인형 렌더러 =====
 function drawDollCanvas(canvas, charIdx, outfitIdx, accIdx, expr='happy', mode='idle', tick=0) {
   const c = CHARS[charIdx] || CHARS[0], o = OUTFITS[outfitIdx] || OUTFITS[0], a = ACCS[accIdx] || ACCS[0];
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -645,7 +646,7 @@ function setSelectTab(t){
   selectTab=t; SFX.click();
   ['char','outfit','acc'].forEach(k=>{
     const b=document.getElementById(`stab-${k}`);
-    b.className = k===t ? 'py-2 rounded-xl bg-pink-500 text-white text-xs shadow font-bold' : 'py-2 rounded-xl bg-white text-pink-600 border border-pink-200 text-xs';
+    b.className = k===t ? 'py-1.5 rounded-xl bg-pink-500 text-white text-xs shadow font-bold' : 'py-1.5 rounded-xl bg-white text-pink-600 border border-pink-200 text-xs';
   });
   const grid=document.getElementById('select-grid');
   if(t==='char'){
@@ -687,7 +688,7 @@ function renderPlatforms(){
   let html='';
   for(let i=0;i<6;i++){
     const fl=S.stairs+i; if(fl>MAX_STAIRS) break;
-    const left=i%2===0?18:54, bottom=115+i*72;
+    const left=i%2===0?18:54, bottom=115+i*68;
     const sp=(fl>0&&fl%13===0)?'🌈피버':(fl>0&&fl%7===0?'🦘스프링':'');
     html+=`<div class="absolute px-3 py-1.5 rounded-2xl bg-white/95 border-2 border-pink-300 shadow text-xs text-purple-700" style="left:${left}%; bottom:${bottom}px;">${fl}층 ${sp}</div>`;
   }
@@ -766,7 +767,7 @@ function reviveGame(){
   document.getElementById('modal-gameover').classList.add('hidden');
   say('부활 완료! 조심조심 가요!','happy'); updateHUD();
 }
-function restartFromZero(){ localStorage.removeItem('jamTowerV7'); location.reload(); }
+function restartFromZero(){ localStorage.removeItem('jamTowerV8'); location.reload(); }
 
 function startOcean(){
   clearInterval(fishTimer);
@@ -805,7 +806,7 @@ function renderCountry(){
   document.getElementById('travel-landmark-layer').innerHTML = Array.from({length:7}).map(()=>`<div class="text-7xl select-none">${c.l}</div>`).join('');
   document.getElementById('travel-shops-row').innerHTML = c.foods.map((food, i) => {
     const price = 1200 + (i % 5) * 800, col = SHOP_COLORS[i % SHOP_COLORS.length];
-    return `<div id="shop-${i}" onclick="visitShop(${i}, '${food}', ${price})" class="shop-card"><div class="shop-awning border-2 border-white shadow" style="background-color:${col}"></div><div class="bg-white border-2 border-t-0 rounded-b-xl p-2 text-center shadow-md" style="border-color:${col}"><div class="text-[11px] font-bold text-gray-800 truncate">${i+1}. ${food}</div><div class="my-1.5 h-11 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl">🍽️</div><div class="text-[11px] text-amber-600 font-bold">💰 ${price.toLocaleString()}</div></div></div>`;
+    return `<div id="shop-${i}" onclick="visitShop(${i}, '${food}', ${price})" class="shop-card"><div class="shop-awning border-2 border-white shadow" style="background-color:${col}"></div><div class="bg-white border-2 border-t-0 rounded-b-xl p-2 text-center shadow-md" style="border-color:${col}"><div class="text-[11px] font-bold text-gray-800 truncate">${i+1}. ${food}</div><div class="my-1.5 h-10 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl">🍽️</div><div class="text-[11px] text-amber-600 font-bold">💰 ${price.toLocaleString()}</div></div></div>`;
   }).join('');
   document.getElementById('travel-player').style.left = '80px';
   document.getElementById('travel-street-scroll').scrollLeft = 0;
@@ -813,7 +814,7 @@ function renderCountry(){
 
 function visitShop(idx, food, price){
   const shop = document.getElementById(`shop-${idx}`), player = document.getElementById('travel-player');
-  const targetX = shop ? shop.offsetLeft + 12 : 80 + idx * 134;
+  const targetX = shop ? shop.offsetLeft + 12 : 80 + idx * 128;
   player.style.left = targetX + 'px';
   document.getElementById('travel-street-scroll').scrollTo({ left: Math.max(0, targetX - 150), behavior: 'smooth' });
   SFX.click();
@@ -838,7 +839,6 @@ function flyToCountry(idx){
   say(`${c.n} 도착! 길가 식당 20곳 구경해요!`,'love'); giveIngredientCard(`${c.n} 특산품`);
 }
 
-// ===== 랜덤 카드 = 나만의 요리 재료 (한 판 최대 20장) =====
 function giveIngredientCard(extraName=null){
   if(S.sessionCards.length >= MAX_CARDS_PER_SESSION) return;
   const pick = INGREDIENT_POOL[Math.floor(Math.random() * INGREDIENT_POOL.length)];
@@ -859,7 +859,7 @@ function renderCookStage() {
   const cards = getAvailableCookCards();
   document.getElementById('cook-selected').textContent = `선택: ${selectedIngredients.map(x=>x.name).join(', ') || '없음'} (${selectedIngredients.length} / 2)`;
   document.getElementById('cook-pan-items').textContent = selectedIngredients.length ? selectedIngredients.map(x=>x.emoji).join(' + ') : '🍳';
-  document.getElementById('cook-pan-status').textContent = `재료 2장을 고른 뒤 여기를 눌러 휘저으세요! (${panStirCount} / 5)`;
+  document.getElementById('cook-pan-status').textContent = `재료 2장 선택 후 클릭해 휘저으세요! (${panStirCount}/5)`;
 
   document.getElementById('cook-card-list').innerHTML = cards.map(item => {
     const isSel = selectedIngredients.some(x => x.id === item.id);
@@ -900,7 +900,6 @@ function finishDish() {
   S.coins += reward;
   S.menuDishes.unshift({ name: dishName, emoji: `${a.emoji}${b.emoji}`, reward, country: COUNTRIES[S.countryIdx].n });
 
-  // 기본 재료가 아닌 카드만 소모
   selectedIngredients.forEach(sel => {
     if (!sel.isBase) {
       const idx = S.sessionCards.findIndex(c => c.id === sel.id);
