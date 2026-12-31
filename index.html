@@ -11,7 +11,7 @@
     body {
       margin: 0; padding: 0;
       font-family: 'Jua', 'Noto Sans KR', sans-serif;
-      background: linear-gradient(180deg, #ffe4ec 0%, #e0f2fe 100%);
+      background: radial-gradient(circle at top, #ffd6e7 0%, #e0f2fe 55%, #fef3c7 100%);
       display: flex; justify-content: center; align-items: center;
       min-height: 100vh; overflow: hidden;
     }
@@ -19,16 +19,22 @@
       width: 100%; max-width: 430px; height: 100dvh; max-height: 900px;
       position: relative; overflow: hidden;
       background: #fff8fa;
-      box-shadow: 0 20px 60px rgba(255, 105, 180, 0.25);
+      box-shadow: 0 24px 70px rgba(236, 72, 153, 0.28);
       display: flex; flex-direction: column;
     }
-    @keyframes jumpBounce { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-24px) scale(1.05); } 100% { transform: translateY(0) scale(1); } }
+    @keyframes jumpBounce {
+      0% { transform: translateX(-50%) translateY(0) scale(1); }
+      40% { transform: translateX(-50%) translateY(-28px) scale(1.06); }
+      100% { transform: translateX(-50%) translateY(0) scale(1); }
+    }
     @keyframes floatSoft { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
     @keyframes popIn { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes cloudDrift { 0%,100% { transform: translateX(0); } 50% { transform: translateX(14px); } }
 
-    .anim-jump { animation: jumpBounce 0.28s ease-out; }
+    .anim-jump { animation: jumpBounce 0.3s ease-out; }
     .anim-float { animation: floatSoft 2.8s ease-in-out infinite; }
     .anim-pop { animation: popIn 0.25s ease-out forwards; }
+    .anim-cloud { animation: cloudDrift 6s ease-in-out infinite; }
 
     .speech-bubble {
       position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
@@ -47,24 +53,45 @@
     .hide-scroll::-webkit-scrollbar { display: none; }
     .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .shop-card { width: 112px; flex-shrink: 0; cursor: pointer; transition: transform 0.15s ease; }
+    .shop-card { width: 116px; flex-shrink: 0; cursor: pointer; transition: transform 0.15s ease; }
     .shop-card:active { transform: scale(0.95); }
     .shop-awning {
-      height: 14px; border-radius: 10px 10px 4px 4px;
-      background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.65) 0 12px, transparent 12px 24px);
+      height: 15px; border-radius: 12px 12px 4px 4px;
+      background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.72) 0 12px, transparent 12px 24px);
     }
-    .char-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
+    .char-canvas-wrap canvas { width: 100%; height: 100%; display: block; filter: drop-shadow(0 8px 10px rgba(131, 24, 67, 0.22)); }
+
+    .bg-tower-3d {
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255,255,255,0.85) 0 90px, transparent 91px),
+        radial-gradient(circle at 82% 24%, rgba(254,240,138,0.65) 0 70px, transparent 71px),
+        linear-gradient(180deg, #a5f3fc 0%, #fbcfe8 48%, #fde68a 100%);
+    }
+    .bg-ocean-3d {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,0.55) 0 55%, transparent 72%),
+        linear-gradient(180deg, #38bdf8 0%, #0284c7 52%, #0369a1 100%);
+    }
+    .bg-cook-3d {
+      background:
+        radial-gradient(circle at 80% 15%, rgba(254,240,138,0.7) 0 110px, transparent 111px),
+        linear-gradient(180deg, #ffedd5 0%, #fef3c7 58%, #fce7f3 100%);
+    }
+    .sticker-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fff5f8 100%);
+      box-shadow: 0 4px 10px rgba(244, 114, 182, 0.14);
+    }
   </style>
 </head>
 <body>
 <div id="app">
 
   <!-- 1단계: 아이디 입력 화면 -->
-  <div id="screen-start" class="absolute inset-0 z-50 flex flex-col items-center justify-center p-6" style="background: linear-gradient(180deg,#bae6fd 0%,#fce7f3 60%,#fef9c3 100%);">
-    <div class="pointer-events-none absolute top-10 left-8 text-5xl anim-float">☁️</div>
-    <div class="pointer-events-none absolute top-20 right-8 text-4xl anim-float" style="animation-delay:0.8s">🌈</div>
-    <div class="pointer-events-none absolute bottom-12 left-8 text-5xl anim-float" style="animation-delay:0.4s">🍓</div>
-    <div class="pointer-events-none absolute bottom-14 right-8 text-5xl anim-float" style="animation-delay:1.1s">🏰</div>
+  <div id="screen-start" class="absolute inset-0 z-50 flex flex-col items-center justify-center p-6 bg-tower-3d">
+    <div class="pointer-events-none absolute top-10 left-6 text-5xl anim-cloud">☁️</div>
+    <div class="pointer-events-none absolute top-20 right-7 text-4xl anim-float" style="animation-delay:0.8s">🌈</div>
+    <div class="pointer-events-none absolute bottom-12 left-7 text-5xl anim-float" style="animation-delay:0.4s">🫙</div>
+    <div class="pointer-events-none absolute bottom-14 right-7 text-5xl anim-float" style="animation-delay:1.1s">🏰</div>
 
     <div class="relative z-10 w-full bg-white/95 rounded-[2rem] border-4 border-pink-300 p-7 text-center shadow-2xl">
       <div class="text-5xl mb-2">🍓🏰</div>
@@ -85,14 +112,14 @@
   </div>
 
   <!-- 2단계: 캐릭터(20) & 옷(50) & 소품(50) 선택 화면 -->
-  <div id="screen-select" class="hidden absolute inset-0 z-50 flex flex-col p-3" style="background: linear-gradient(180deg,#fce7f3 0%,#e0f2fe 100%);">
+  <div id="screen-select" class="hidden absolute inset-0 z-50 flex flex-col p-3" style="background: linear-gradient(180deg,#fce7f3 0%,#e0f2fe 55%,#fef9c3 100%);">
     <div class="bg-white/95 rounded-3xl border-4 border-pink-300 flex-1 flex flex-col overflow-hidden shadow-xl min-h-0">
       <div class="p-2.5 bg-pink-50 border-b-2 border-pink-200 flex items-center justify-between shrink-0">
         <span class="text-sm sm:text-base text-pink-600 font-bold truncate">🎀 <span id="select-nickname">딸기공주</span>님 캐릭터 꾸미기</span>
         <button type="button" onclick="backToStart()" class="text-xs px-2.5 py-1 rounded-full bg-white text-pink-500 border border-pink-300 shadow-sm shrink-0">뒤로</button>
       </div>
-      <div class="p-2.5 bg-white border-b border-pink-100 flex items-center gap-3 shrink-0">
-        <div id="select-preview" class="char-canvas-wrap w-24 h-28 bg-pink-50/60 rounded-2xl border-2 border-pink-300 flex items-center justify-center shrink-0 overflow-hidden"></div>
+      <div class="p-2.5 bg-gradient-to-r from-pink-50 via-white to-sky-50 border-b border-pink-100 flex items-center gap-3 shrink-0">
+        <div id="select-preview" class="char-canvas-wrap w-24 h-28 rounded-2xl border-2 border-pink-300 flex items-center justify-center shrink-0 overflow-hidden bg-white/80"></div>
         <div class="flex-1 min-w-0">
           <div id="select-char-info" class="text-base text-slate-800 font-bold truncate">1. 루아</div>
           <div id="select-char-desc" class="text-xs text-slate-500 mb-1 truncate">캔디 트윈테일</div>
@@ -165,7 +192,11 @@
   <!-- 메인 스테이지 -->
   <div id="stage-area" class="relative flex-1 overflow-hidden min-h-0">
     <!-- 타워 -->
-    <div id="stage-tower" class="absolute inset-0 flex flex-col justify-end" style="background: linear-gradient(180deg,#bae6fd 0%,#fce7f3 55%,#fef3c7 100%);">
+    <div id="stage-tower" class="absolute inset-0 flex flex-col justify-end bg-tower-3d">
+      <div class="pointer-events-none absolute top-10 left-4 text-4xl opacity-80 anim-cloud">☁️</div>
+      <div class="pointer-events-none absolute top-24 right-5 text-3xl opacity-80 anim-float">✨</div>
+      <div class="pointer-events-none absolute bottom-32 left-4 text-3xl opacity-90">🫙</div>
+      <div class="pointer-events-none absolute bottom-32 right-4 text-3xl opacity-90">🧁</div>
       <div class="absolute top-2 left-1/2 -translate-x-1/2 z-20 bg-white/90 px-3 py-1 rounded-full text-xs text-pink-600 shadow whitespace-nowrap">
         🍓 점프해서 1,000계단 하늘 바다로 가요!
       </div>
@@ -191,7 +222,10 @@
     </div>
 
     <!-- 바다 -->
-    <div id="stage-ocean" class="hidden absolute inset-0" style="background: linear-gradient(180deg,#38bdf8 0%,#0ea5e9 40%,#0284c7 100%);">
+    <div id="stage-ocean" class="hidden absolute inset-0 bg-ocean-3d">
+      <div class="pointer-events-none absolute bottom-14 inset-x-0 flex justify-around text-3xl opacity-85">
+        <span>🪸</span><span>🐚</span><span>⭐</span><span>🪸</span>
+      </div>
       <div class="absolute top-2 left-2 right-2 z-20 flex items-center justify-between bg-white/85 rounded-2xl px-3 py-1.5 text-xs text-sky-700 shadow">
         <span>🐟 물고기를 누르면 헤엄쳐 가서 잡아요!</span>
         <span class="text-amber-600 font-bold">어획: <span id="ocean-fish-cnt">0</span></span>
@@ -236,16 +270,22 @@
       </div>
       <div class="bg-white/95 border-t-2 border-pink-200 px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px] text-pink-700 shrink-0">
         <span class="truncate">👈👉 옆으로 밀어 식당 20곳 클릭!</span>
-        <button type="button" onclick="walkToRandomShop()" class="shrink-0 px-2.5 py-1 rounded-full bg-pink-500 text-white text-[11px]">🚶랜덤산책</button>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" onclick="openModal('modal-airport')" class="px-2 py-1 rounded-full bg-indigo-500 text-white text-[11px]">✈️공항</button>
+          <button type="button" onclick="walkToRandomShop()" class="px-2.5 py-1 rounded-full bg-pink-500 text-white text-[11px]">🚶랜덤산책</button>
+        </div>
       </div>
     </div>
 
     <!-- 마지막 스테이지: 나만의 요리하기 -->
-    <div id="stage-cook" class="hidden absolute inset-0 flex flex-col p-2.5 overflow-y-auto" style="background: linear-gradient(180deg,#ffedd5 0%,#fef9c3 65%,#fce7f3 100%);">
+    <div id="stage-cook" class="hidden absolute inset-0 flex flex-col p-2.5 overflow-y-auto bg-cook-3d">
       <div class="bg-white/95 rounded-3xl border-4 border-orange-300 p-3 shadow-xl flex-1 flex flex-col min-h-0">
         <div class="flex items-center justify-between mb-1.5 shrink-0">
           <h2 class="text-base text-orange-600 font-bold">🍳 나만의 요리하기</h2>
-          <button type="button" onclick="goStage('tower')" class="text-xs px-2.5 py-1 rounded-full bg-pink-100 text-pink-600">🗼타워로</button>
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="openModal('modal-airport')" class="text-xs px-2 py-1 rounded-full bg-indigo-100 text-indigo-700">✈️공항</button>
+            <button type="button" onclick="goStage('tower')" class="text-xs px-2.5 py-1 rounded-full bg-pink-100 text-pink-600">🗼타워로</button>
+          </div>
         </div>
 
         <div class="flex items-center gap-2.5 bg-orange-50 rounded-2xl p-2 border border-orange-200 mb-2 shrink-0">
@@ -480,8 +520,8 @@ let S = { ...defaultState };
 let currentStage='tower', activeGhost=null, ghostTimeLeft=0, ghostInterval=null, fishTimer=null, currentExpr='happy';
 let selectedIngredients = [], panStirCount = 0;
 
-function saveGame(){ try{ localStorage.setItem('jamTowerV10', JSON.stringify(S)); }catch(e){} }
-function loadGame(){ try{ const r=localStorage.getItem('jamTowerV10'); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function saveGame(){ try{ localStorage.setItem('jamTowerV11', JSON.stringify(S)); }catch(e){} }
+function loadGame(){ try{ const r=localStorage.getItem('jamTowerV11'); return r?JSON.parse(r):null; }catch(e){ return null; } }
 
 function say(text, expr='happy'){
   currentExpr=expr; renderAllPlayers();
@@ -490,7 +530,6 @@ function say(text, expr='happy'){
   if(b){ b.textContent=text; b.classList.remove('hidden'); clearTimeout(b._t); b._t=setTimeout(()=>b.classList.add('hidden'),2200); }
 }
 
-// ===== 스크린샷 스타일 글로시 스티커 옷 카드 아이콘 =====
 function getOutfitIconSVG(outfit) {
   const o = outfit || OUTFITS[0];
   const uid = `sticker_oi_${o.id}`;
@@ -509,38 +548,23 @@ function getOutfitIconSVG(outfit) {
   const d = paths[o.style] || paths.frill;
 
   let detail = `<path d="M15 44 Q23.5 50 32 44 Q40.5 50 49 44" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-  if (o.style === 'sailor') {
-    detail = `<polygon points="24,14 40,14 32,30" fill="#ffffff"/><circle cx="32" cy="34" r="3.4" fill="#ff3b8d"/>`;
-  } else if (o.style === 'hanbok') {
-    detail = `<rect x="18" y="14" width="28" height="9" rx="4.5" fill="#ffffff"/><path d="M32 23 L32 34" stroke="${o.color}" stroke-width="2.5" stroke-linecap="round"/>`;
-  } else if (o.style === 'hood') {
-    detail = `<path d="M23 14 Q32 25 41 14" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="28" cy="31" r="2.2" fill="#ffffff"/><circle cx="36" cy="31" r="2.2" fill="#ffffff"/>`;
-  } else if (o.style === 'overall') {
-    detail = `<rect x="22" y="25" width="20" height="14" rx="5" fill="#ffffff" opacity="0.82"/>`;
-  } else if (o.style === 'apron') {
-    detail = `<path d="M21 26 L43 26 L46 47 L18 47 Z" fill="#ffffff" opacity="0.9"/>`;
-  } else if (o.style === 'fairy') {
-    detail = `<ellipse cx="11" cy="27" rx="7.5" ry="4.5" fill="#ffffff" opacity="0.9"/><ellipse cx="53" cy="27" rx="7.5" ry="4.5" fill="#ffffff" opacity="0.9"/>`;
-  } else if (o.style === 'cape') {
-    detail = `<circle cx="32" cy="22" r="4" fill="#ffffff"/>`;
-  }
+  if (o.style === 'sailor') detail = `<polygon points="24,14 40,14 32,30" fill="#ffffff"/><circle cx="32" cy="34" r="3.4" fill="#ff3b8d"/>`;
+  else if (o.style === 'hanbok') detail = `<rect x="18" y="14" width="28" height="9" rx="4.5" fill="#ffffff"/><path d="M32 23 L32 34" stroke="${o.color}" stroke-width="2.5" stroke-linecap="round"/>`;
+  else if (o.style === 'hood') detail = `<path d="M23 14 Q32 25 41 14" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="28" cy="31" r="2.2" fill="#ffffff"/><circle cx="36" cy="31" r="2.2" fill="#ffffff"/>`;
+  else if (o.style === 'overall') detail = `<rect x="22" y="25" width="20" height="14" rx="5" fill="#ffffff" opacity="0.82"/>`;
+  else if (o.style === 'apron') detail = `<path d="M21 26 L43 26 L46 47 L18 47 Z" fill="#ffffff" opacity="0.9"/>`;
+  else if (o.style === 'fairy') detail = `<ellipse cx="11" cy="27" rx="7.5" ry="4.5" fill="#ffffff" opacity="0.9"/><ellipse cx="53" cy="27" rx="7.5" ry="4.5" fill="#ffffff" opacity="0.9"/>`;
+  else if (o.style === 'cape') detail = `<circle cx="32" cy="22" r="4" fill="#ffffff"/>`;
 
   return `<svg viewBox="0 0 64 56" class="w-12 h-11 mx-auto overflow-visible drop-shadow-sm">
-    <defs>
-      <radialGradient id="${uid}" cx="35%" cy="22%" r="78%">
-        <stop offset="0%" stop-color="#ffffff"/>
-        <stop offset="28%" stop-color="${o.sub}"/>
-        <stop offset="72%" stop-color="${o.color}"/>
-        <stop offset="100%" stop-color="#581c87"/>
-      </radialGradient>
-    </defs>
+    <defs><radialGradient id="${uid}" cx="35%" cy="22%" r="78%"><stop offset="0%" stop-color="#ffffff"/><stop offset="28%" stop-color="${o.sub}"/><stop offset="72%" stop-color="${o.color}"/><stop offset="100%" stop-color="#581c87"/></radialGradient></defs>
     <path d="${d}" fill="url(#${uid})" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
     ${detail}
     <ellipse cx="24" cy="20" rx="6.5" ry="3" transform="rotate(-18 24 20)" fill="rgba(255,255,255,0.68)"/>
   </svg>`;
 }
 
-// ===== 스크린샷 스타일 글로시 스티커 캐릭터 + 옷 + 소품 렌더러 =====
+// ===== 손·발 관절 애니메이션이 들어간 글로시 스티커 캐릭터 렌더러 =====
 function drawDollCanvas(canvas, charIdx, outfitIdx, accIdx, expr='happy', mode='idle', tick=0) {
   const c = CHARS[charIdx] || CHARS[0], o = OUTFITS[outfitIdx] || OUTFITS[0], a = ACCS[accIdx] || ACCS[0];
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -550,28 +574,40 @@ function drawDollCanvas(canvas, charIdx, outfitIdx, accIdx, expr='happy', mode='
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
 
-  const swing = mode === 'swim' ? Math.sin(tick * 0.25) * 0.55 : (mode === 'walk' ? Math.sin(tick * 0.22) * 0.35 : Math.sin(tick * 0.08) * 0.12);
-  const bob = mode === 'swim' ? Math.sin(tick * 0.18) * 3.5 : Math.sin(tick * 0.08) * 1.5;
+  const isSwim = mode === 'swim';
+  const isWalk = mode === 'walk';
+  const legSwing = isSwim ? Math.sin(tick * 0.34) * 0.68 : (isWalk ? Math.sin(tick * 0.28) * 0.52 : Math.sin(tick * 0.12) * 0.18);
+  const armSwing = isSwim ? Math.cos(tick * 0.34) * 0.72 : (isWalk ? Math.cos(tick * 0.28) * 0.55 : Math.sin(tick * 0.12 + 0.7) * 0.28);
+  const bob = isSwim ? Math.sin(tick * 0.24) * 4.5 : (isWalk ? Math.abs(Math.sin(tick * 0.28)) * -4 : Math.sin(tick * 0.12) * 2);
 
-  // 다리 + 스티커 슈즈
-  const drawLeg = (x, angle) => {
-    ctx.save(); ctx.translate(x, 102 + bob * 0.4); ctx.rotate(angle);
+  // 다리 + 발목 + 글로시 슈즈
+  const drawLeg = (x, angle, footWave) => {
+    ctx.save();
+    ctx.translate(x, 100 + bob * 0.35);
+    ctx.rotate(angle);
     const lg = ctx.createLinearGradient(-4.5, 0, 4.5, 0);
     lg.addColorStop(0, '#ffffff'); lg.addColorStop(0.4, c.s); lg.addColorStop(1, '#e7b3a4');
-    ctx.fillStyle = lg; ctx.beginPath(); ctx.roundRect(-4.5, 0, 9, 19, 4.5); ctx.fill();
-    const sg = ctx.createRadialGradient(-2, 18, 1, 0, 21, 10);
+    ctx.fillStyle = lg;
+    ctx.beginPath(); ctx.roundRect(-4.5, 0, 9, 19, 4.5); ctx.fill();
+
+    ctx.save();
+    ctx.translate(0, 19);
+    ctx.rotate(footWave);
+    const sg = ctx.createRadialGradient(-2, 0, 1, 0, 2, 10);
     sg.addColorStop(0, '#ffffff'); sg.addColorStop(0.45, o.sub); sg.addColorStop(1, o.color);
     ctx.fillStyle = sg; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.ellipse(0, 21, 9, 5.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, 2.5, 9.2, 5.6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
     ctx.restore();
   };
-  drawLeg(48, swing); drawLeg(72, -swing);
+  drawLeg(48, legSwing, legSwing * 0.45);
+  drawLeg(72, -legSwing, -legSwing * 0.45);
 
   // 뒷머리
   const hg = ctx.createLinearGradient(20, 16, 100, 112);
   hg.addColorStop(0, '#ffffff'); hg.addColorStop(0.2, c.hl); hg.addColorStop(0.68, c.h); hg.addColorStop(1, '#111827');
   ctx.fillStyle = hg; ctx.beginPath();
-  if (c.hair === 'twintail') { ctx.ellipse(26, 68 + bob, 13.5, 33, 0.22, 0, Math.PI * 2); ctx.ellipse(94, 68 + bob, 13.5, 33, -0.22, 0, Math.PI * 2); }
+  if (c.hair === 'twintail') { ctx.ellipse(26, 68 + bob, 13.5, 33, 0.22 + armSwing * 0.12, 0, Math.PI * 2); ctx.ellipse(94, 68 + bob, 13.5, 33, -0.22 - armSwing * 0.12, 0, Math.PI * 2); }
   else if (c.hair === 'wave') ctx.roundRect(23, 34 + bob, 74, 75, 32);
   else if (c.hair === 'hime') ctx.roundRect(25, 34 + bob, 70, 74, 18);
   else if (c.hair === 'bob') ctx.roundRect(27, 34 + bob, 66, 52, 24);
@@ -581,7 +617,7 @@ function drawDollCanvas(canvas, charIdx, outfitIdx, accIdx, expr='happy', mode='
   else ctx.roundRect(27, 34 + bob, 66, 68, 28);
   ctx.fill();
 
-  // 옷 (스크린샷 통일 글로시 실루엣 + 디테일)
+  // 옷
   const dg = ctx.createRadialGradient(50, 76 + bob, 6, 60, 92 + bob, 42);
   dg.addColorStop(0, '#ffffff'); dg.addColorStop(0.26, o.sub); dg.addColorStop(0.72, o.color); dg.addColorStop(1, '#581c87');
   ctx.fillStyle = dg; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.6; ctx.beginPath();
@@ -611,12 +647,27 @@ function drawDollCanvas(canvas, charIdx, outfitIdx, accIdx, expr='happy', mode='
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.4;
     ctx.beginPath(); ctx.moveTo(34, 104 + bob); ctx.quadraticCurveTo(47, 112 + bob, 60, 104 + bob); ctx.quadraticCurveTo(73, 112 + bob, 86, 104 + bob); ctx.stroke();
   }
-  ctx.fillStyle = 'rgba(255,255,255,0.58)';
-  ctx.beginPath(); ctx.ellipse(51, 81 + bob, 8, 3.5, -0.25, 0, Math.PI * 2); ctx.fill();
 
-  // 팔
-  const drawArm = (x, angle) => { ctx.save(); ctx.translate(x, 85 + bob); ctx.rotate(angle); const ag = ctx.createRadialGradient(-2, -3, 1, 0, 0, 11); ag.addColorStop(0, '#fff'); ag.addColorStop(0.55, c.s); ag.addColorStop(1, '#e7b3a4'); ctx.fillStyle = ag; ctx.beginPath(); ctx.ellipse(0, 0, 7, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); };
-  drawArm(33, 0.35); drawArm(87, -0.35);
+  // 팔 + 손가락 움직임
+  const drawArm = (x, angle, side) => {
+    ctx.save();
+    ctx.translate(x, 78 + bob);
+    ctx.rotate(angle);
+    const ag = ctx.createLinearGradient(0, 0, 0, 18);
+    ag.addColorStop(0, '#ffffff'); ag.addColorStop(0.45, c.s); ag.addColorStop(1, '#e7b3a4');
+    ctx.fillStyle = ag;
+    ctx.beginPath(); ctx.roundRect(-4.5, 0, 9, 17, 4.5); ctx.fill();
+
+    ctx.save();
+    ctx.translate(0, 16);
+    ctx.rotate(side * (0.25 + Math.sin(tick * 0.25) * 0.22));
+    ctx.fillStyle = c.s; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.ellipse(0, 3.5, 6.2, 5.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+    ctx.restore();
+  };
+  drawArm(33, 0.55 + armSwing, -1);
+  drawArm(87, -0.55 - armSwing, 1);
 
   // 얼굴
   const fg = ctx.createRadialGradient(52, 41 + bob, 5, 60, 52 + bob, 33);
@@ -679,11 +730,11 @@ function setSelectTab(t){
   });
   const grid=document.getElementById('select-grid');
   if(t==='char'){
-    grid.innerHTML = CHARS.map((c,i)=>`<button type="button" onclick="S.charIdx=${i};renderAllPlayers();setSelectTab('char')" class="p-1.5 rounded-2xl border-2 ${S.charIdx===i?'border-amber-400 bg-amber-50/60 shadow':'border-slate-200 bg-white'} text-center"><div class="w-11 h-12 mx-auto rounded-xl bg-pink-50 flex items-center justify-center text-base font-bold text-pink-500">${i+1}</div><div class="text-[11px] text-slate-700 mt-0.5 truncate">${c.n}</div></button>`).join('');
+    grid.innerHTML = CHARS.map((c,i)=>`<button type="button" onclick="S.charIdx=${i};renderAllPlayers();setSelectTab('char')" class="sticker-card p-1.5 rounded-2xl border-2 ${S.charIdx===i?'border-amber-400 bg-amber-50/60 shadow':'border-slate-200 bg-white'} text-center"><div class="w-11 h-12 mx-auto rounded-xl bg-pink-50 flex items-center justify-center text-base font-bold text-pink-500">${i+1}</div><div class="text-[11px] text-slate-700 mt-0.5 truncate">${c.n}</div></button>`).join('');
   } else if(t==='outfit'){
-    grid.innerHTML = OUTFITS.map(o=>`<button type="button" onclick="S.outfitIdx=${o.id};renderAllPlayers();setSelectTab('outfit')" class="p-2 rounded-2xl border-2 ${S.outfitIdx===o.id?'border-amber-400 bg-amber-50/60 shadow':'border-slate-200 bg-white'} text-center">${getOutfitIconSVG(o)}<div class="text-[10px] leading-tight text-slate-700 truncate mt-0.5">${o.name}</div></button>`).join('');
+    grid.innerHTML = OUTFITS.map(o=>`<button type="button" onclick="S.outfitIdx=${o.id};renderAllPlayers();setSelectTab('outfit')" class="sticker-card p-2 rounded-2xl border-2 ${S.outfitIdx===o.id?'border-amber-400 bg-amber-50/60 shadow':'border-slate-200 bg-white'} text-center">${getOutfitIconSVG(o)}<div class="text-[10px] leading-tight text-slate-700 truncate mt-0.5">${o.name}</div></button>`).join('');
   } else {
-    grid.innerHTML = ACCS.map(a=>`<button type="button" onclick="S.accIdx=${a.id};renderAllPlayers();setSelectTab('acc')" class="p-2 rounded-2xl border-2 ${S.accIdx===a.id?'border-amber-400 bg-amber-50/60 shadow':'border-slate-200 bg-white'} text-center"><div class="text-2xl leading-none mb-1">${a.emoji}</div><div class="text-[10px] leading-tight text-slate-700 truncate">${a.name}</div></button>`).join('');
+    grid.innerHTML = ACCS.map(a=>`<button type="button" onclick="S.accIdx=${a.id};renderAllPlayers();setSelectTab('acc')" class="sticker-card p-2 rounded-2xl border-2 ${S.accIdx===a.id?'border-amber-400 bg-amber-50/60 shadow':'border-slate-200 bg-white'} text-center"><div class="text-2xl leading-none mb-1">${a.emoji}</div><div class="text-[10px] leading-tight text-slate-700 truncate">${a.name}</div></button>`).join('');
   }
 }
 
@@ -795,7 +846,7 @@ function reviveGame(){
   document.getElementById('modal-gameover').classList.add('hidden');
   say('부활 완료! 조심조심 가요!','happy'); updateHUD();
 }
-function restartFromZero(){ localStorage.removeItem('jamTowerV10'); location.reload(); }
+function restartFromZero(){ localStorage.removeItem('jamTowerV11'); location.reload(); }
 
 function startOcean(){
   clearInterval(fishTimer);
@@ -829,9 +880,9 @@ function sellAllFish(){
 
 function renderCountry(){
   const c = COUNTRIES[S.countryIdx];
-  document.getElementById('travel-street-inner').style.background = `linear-gradient(180deg, ${c.bg} 0%, #fffaf5 72%)`;
+  document.getElementById('travel-street-inner').style.background = `radial-gradient(circle at 50% 18%, rgba(255,255,255,0.85) 0 38%, transparent 65%), linear-gradient(180deg, ${c.bg} 0%, #fffaf5 72%)`;
   document.getElementById('travel-country-title').textContent = `${c.f} ${c.n} 여행 중`;
-  document.getElementById('travel-landmark-layer').innerHTML = Array.from({length:7}).map(()=>`<div class="text-7xl select-none">${c.l}</div>`).join('');
+  document.getElementById('travel-landmark-layer').innerHTML = Array.from({length:7}).map(()=>`<div class="text-7xl select-none drop-shadow">${c.l}</div>`).join('');
   document.getElementById('travel-shops-row').innerHTML = c.foods.map((food, i) => {
     const price = 1200 + (i % 5) * 800, col = SHOP_COLORS[i % SHOP_COLORS.length];
     return `<div id="shop-${i}" onclick="visitShop(${i}, '${food}', ${price})" class="shop-card"><div class="shop-awning border-2 border-white shadow" style="background-color:${col}"></div><div class="bg-white border-2 border-t-0 rounded-b-xl p-2 text-center shadow-md" style="border-color:${col}"><div class="text-[11px] font-bold text-gray-800 truncate">${i+1}. ${food}</div><div class="my-1.5 h-10 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl">🍽️</div><div class="text-[11px] text-amber-600 font-bold">💰 ${price.toLocaleString()}</div></div></div>`;
@@ -891,7 +942,7 @@ function renderCookStage() {
 
   document.getElementById('cook-card-list').innerHTML = cards.map(item => {
     const isSel = selectedIngredients.some(x => x.id === item.id);
-    return `<button type="button" onclick="toggleCookIngredient('${item.id}')" class="p-2 rounded-xl border-2 text-center ${isSel ? 'border-orange-500 bg-orange-100' : 'border-orange-200 bg-white'}">
+    return `<button type="button" onclick="toggleCookIngredient('${item.id}')" class="sticker-card p-2 rounded-xl border-2 text-center ${isSel ? 'border-orange-500 bg-orange-100' : 'border-orange-200 bg-white'}">
       <div class="text-2xl">${item.emoji}</div>
       <div class="text-[10px] font-bold truncate">${item.name}</div>
     </button>`;
@@ -952,14 +1003,14 @@ function renderCloset(){
   const src=closetTab==='outfit'?OUTFITS:ACCS;
   document.getElementById('list-closet').innerHTML=src.map(item=>{
     const active=closetTab==='outfit'?S.outfitIdx===item.id:S.accIdx===item.id;
-    return `<button type="button" onclick="${closetTab==='outfit'?`S.outfitIdx=${item.id}`:`S.accIdx=${item.id}`};SFX.click();renderAllPlayers();renderCloset();updateHUD();" class="p-2 rounded-xl border-2 text-center ${active?'border-purple-500 bg-purple-100':'border-gray-200 bg-gray-50'}">${closetTab==='outfit'?getOutfitIconSVG(item):`<div class="text-2xl">${item.emoji}</div>`}<div class="text-[10px] leading-tight truncate mt-0.5">${item.name}</div></button>`;
+    return `<button type="button" onclick="${closetTab==='outfit'?`S.outfitIdx=${item.id}`:`S.accIdx=${item.id}`};SFX.click();renderAllPlayers();renderCloset();updateHUD();" class="sticker-card p-2 rounded-xl border-2 text-center ${active?'border-purple-500 bg-purple-100':'border-gray-200 bg-gray-50'}">${closetTab==='outfit'?getOutfitIconSVG(item):`<div class="text-2xl">${item.emoji}</div>`}<div class="text-[10px] leading-tight truncate mt-0.5">${item.name}</div></button>`;
   }).join('');
 }
 
 function openModal(id){
   SFX.click(); document.getElementById(id).classList.remove('hidden');
   if(id==='modal-chars'){
-    document.getElementById('list-chars').innerHTML=CHARS.map((c,i)=>`<button type="button" onclick="S.charIdx=${i};SFX.click();renderAllPlayers();updateHUD();closeModal('modal-chars');say('안녕! 나는 ${c.n}이야!','happy');" class="p-1.5 rounded-2xl border-2 ${S.charIdx===i?'border-pink-500 bg-pink-50':'border-gray-200'}"><div class="w-12 h-14 mx-auto rounded-xl bg-pink-50 flex items-center justify-center text-lg font-bold text-pink-500">${i+1}</div><div class="text-xs text-pink-700">${c.n}</div></button>`).join('');
+    document.getElementById('list-chars').innerHTML=CHARS.map((c,i)=>`<button type="button" onclick="S.charIdx=${i};SFX.click();renderAllPlayers();updateHUD();closeModal('modal-chars');say('안녕! 나는 ${c.n}이야!','happy');" class="sticker-card p-1.5 rounded-2xl border-2 ${S.charIdx===i?'border-pink-500 bg-pink-50':'border-gray-200'}"><div class="w-12 h-14 mx-auto rounded-xl bg-pink-50 flex items-center justify-center text-lg font-bold text-pink-500">${i+1}</div><div class="text-xs text-pink-700">${c.n}</div></button>`).join('');
   } else if(id==='modal-closet'){ renderCloset(); renderAllPlayers(); }
   else if(id==='modal-weapons'){
     document.getElementById('list-weapons').innerHTML=WEAPONS.map(w=>{ const own=S.ownedWeapons.includes(w.id); return `<button type="button" onclick="${own?`S.weaponIdx=${w.id};SFX.click()`:`buyWeapon(${w.id})`};openModal('modal-weapons');updateHUD();" class="p-3 rounded-2xl border-2 flex justify-between ${S.weaponIdx===w.id?'border-amber-500 bg-amber-50':'border-gray-200'}"><span>${w.e} <b>${w.n}</b> (공격력 ${w.pow})</span><span class="text-xs">${own?(S.weaponIdx===w.id?'착용중':'장착하기'):`💰${w.cost.toLocaleString()}`}</span></button>`; }).join('');
