@@ -78,15 +78,16 @@
     .hide-scroll::-webkit-scrollbar { display: none; }
     .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .shop-card { width: 114px; flex-shrink: 0; cursor: pointer; transition: transform 0.15s ease; }
-    .shop-card:active { transform: scale(0.95); }
+    .shop-card { width: 114px; flex-shrink: 0; position: relative; }
+    .shop-card-btn { cursor: pointer; transition: transform 0.15s ease; }
+    .shop-card-btn:active { transform: scale(0.95); }
     .shop-awning {
       height: 14px; border-radius: 10px 10px 4px 4px;
       background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.65) 0 12px, transparent 12px 24px);
     }
     .char-canvas-wrap canvas {
       width: 100%; height: 100%; display: block;
-      filter: drop-shadow(0 1px 0 rgba(90, 56, 48, 0.35)) drop-shadow(0 4px 8px rgba(15, 23, 42, 0.16));
+      filter: drop-shadow(0 1px 0 rgba(122, 82, 72, 0.25)) drop-shadow(0 4px 8px rgba(15, 23, 42, 0.14));
     }
     .safe-bottom { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
     .ocean-bg {
@@ -189,7 +190,7 @@
     </div>
   </div>
 
-  <!-- 3단계: 상단 HUD (무기 탭 제거 · 음식 사진첩 버튼 추가) -->
+  <!-- 3단계: 상단 HUD (무기 탭·메뉴판 삭제, 📸사진첩 배치) -->
   <div id="hud" class="hidden relative z-30 bg-white/95 border-b-2 border-pink-200 px-2.5 py-1.5 flex flex-col gap-1 shrink-0">
     <div class="flex items-center justify-between gap-1.5">
       <div class="flex items-center gap-1.5 min-w-0">
@@ -209,12 +210,11 @@
         <button id="btn-sfx" type="button" class="w-7 h-7 rounded-full bg-purple-100 border-2 border-purple-300 text-xs flex items-center justify-center">🔔</button>
       </div>
     </div>
-    <div class="grid grid-cols-6 gap-1">
+    <div class="grid grid-cols-5 gap-1">
       <button type="button" onclick="openModal('modal-chars')" class="py-1 rounded-lg bg-pink-100 border border-pink-300 text-[10px] text-pink-700 font-bold truncate">👧코디</button>
       <button type="button" onclick="openModal('modal-album')" class="py-1 rounded-lg bg-emerald-100 border border-emerald-300 text-[10px] text-emerald-700 font-bold truncate">📸사진첩(<span id="hud-album-cnt">0</span>)</button>
       <button type="button" onclick="openModal('modal-ghosts')" class="py-1 rounded-lg bg-indigo-100 border border-indigo-300 text-[10px] text-indigo-700 font-bold truncate">👻<span id="hud-ghost-cnt">0</span>/20</button>
-      <button type="button" onclick="openModal('modal-cards')" class="py-1 rounded-lg bg-rose-100 border border-rose-300 text-[10px] text-rose-700 font-bold truncate">🧊<span id="hud-card-cnt">0</span>/20</button>
-      <button type="button" onclick="openModal('modal-menu')" class="py-1 rounded-lg bg-orange-100 border border-orange-300 text-[10px] text-orange-700 font-bold truncate">📖<span id="hud-dish-cnt">0</span></button>
+      <button type="button" onclick="openModal('modal-cards')" class="py-1 rounded-lg bg-rose-100 border border-rose-300 text-[10px] text-rose-700 font-bold truncate">🧊<span id="hud-card-cnt">0</span>/50</button>
       <button type="button" onclick="openModal('modal-airport')" class="py-1 rounded-lg bg-sky-500 text-white text-[10px] font-bold truncate">✈️공항</button>
     </div>
     <div class="grid grid-cols-4 gap-1">
@@ -225,13 +225,13 @@
     </div>
   </div>
 
-  <!-- 귀신 처치 경고 바 (터치하면 랜덤 음식 재료 드롭) -->
+  <!-- 귀신 연타 전투 경고 바 (처치 시 음식 랜덤 드롭 · 돈 벌이 아님) -->
   <div id="ghost-bar" class="hidden absolute top-[116px] left-2 right-2 z-40 bg-purple-900/95 text-white rounded-2xl border-2 border-yellow-300 p-2 shadow-xl">
     <div class="flex items-center justify-between text-xs mb-1">
       <div class="flex items-center gap-1.5">
         <span id="ghost-emoji" class="text-xl">👻</span>
         <span id="ghost-name" class="text-yellow-300">꼬마 유령</span>
-        <span id="ghost-hp" class="text-[11px] text-pink-200">(터치 1/1)</span>
+        <span id="ghost-hp" class="text-[11px] text-pink-200">(연타 3/3)</span>
       </div>
       <span id="ghost-timer-text" class="text-sm text-yellow-300 font-bold">⏰ 7.0초</span>
     </div>
@@ -244,7 +244,7 @@
   <div id="stage-area" class="relative flex-1 overflow-hidden min-h-0">
     <!-- 타워 -->
     <div id="stage-tower" class="absolute inset-0 flex flex-col justify-end" style="background: linear-gradient(180deg,#bae6fd 0%,#fce7f3 55%,#fef3c7 100%);">
-      <div class="absolute top-2 left-1/2 -translate-x-1/2 z-20 bg-white/90 px-3 py-1 rounded-full text-xs text-pink-600 shadow whitespace-nowrap">🍓 귀신 터치 시 랜덤 음식 재료 획득!</div>
+      <div class="absolute top-2 left-1/2 -translate-x-1/2 z-20 bg-white/90 px-3 py-1 rounded-full text-xs text-pink-600 shadow whitespace-nowrap">🍓 유령 연타 격파 → 랜덤 음식 획득!</div>
       <div id="tower-platforms" class="absolute inset-0 pointer-events-none"></div>
       <div id="flying-bonus" class="hidden absolute z-30 text-3xl cursor-pointer animate-bounce" onclick="claimFlyingBonus()">🌟</div>
       <div id="tower-ghost" class="hidden absolute z-30 text-5xl cursor-pointer" onclick="attackGhost(event)">👻</div>
@@ -272,7 +272,7 @@
         <span>🪸</span><span>🐚</span><span>🌿</span><span>🪸</span><span>⭐</span>
       </div>
       <div class="absolute top-2 left-2 right-2 z-20 flex items-center justify-between bg-white/85 rounded-2xl px-3 py-1.5 text-xs text-sky-700 shadow">
-        <span>🐟 물고기를 누르면 헤엄쳐 가서 잡아요!</span>
+        <span>🐟 물고기 탭 포획 · 👻 연타 음식 드롭</span>
         <span class="text-amber-600 font-bold">어획: <span id="ocean-fish-cnt">0</span></span>
       </div>
       <div id="ocean-fishes" class="absolute inset-0"></div>
@@ -288,7 +288,7 @@
       </div>
     </div>
 
-    <!-- 여행 -->
+    <!-- 여행 (식당 위 겹침 방지 유령 슬롯) -->
     <div id="stage-travel" class="hidden absolute inset-0 flex flex-col">
       <div class="relative z-30 flex items-center justify-between gap-1 bg-white/95 border-b border-pink-200 px-2.5 py-1.5 text-xs shadow-sm shrink-0">
         <span id="travel-country-title" class="text-pink-600 font-bold text-xs sm:text-sm truncate">🇯🇵 일본 여행 중</span>
@@ -302,7 +302,7 @@
           <div id="travel-landmark-layer" class="absolute inset-x-0 top-0 h-[44%] flex items-end justify-around pb-4 pointer-events-none opacity-85"></div>
           <div id="travel-shops-row" class="absolute inset-x-0 bottom-[78px] flex items-end gap-3.5 px-6 z-10"></div>
           <div class="absolute inset-x-0 bottom-0 h-[78px] bg-gradient-to-b from-amber-100 to-stone-300 border-t-4 border-stone-400"></div>
-          <div id="travel-ghost" class="hidden absolute z-30 text-5xl cursor-pointer" style="bottom:124px;" onclick="attackGhost(event)">👻</div>
+          <div id="travel-ghost" class="hidden absolute z-30 text-4xl cursor-pointer bg-white/90 rounded-full px-1.5 py-0.5 border-2 border-purple-400 shadow" style="bottom:236px;" onclick="attackGhost(event)">👻</div>
           <div id="travel-player" class="absolute z-20" style="left:80px; bottom:26px; transition: left 0.55s cubic-bezier(.22,1,.36,1);">
             <div id="bubble-travel" class="speech-bubble hidden">길거리 맛집이다!</div>
             <div id="travel-player-svg" class="char-canvas-wrap w-24 h-28" data-use-custom="1"></div>
@@ -310,12 +310,12 @@
         </div>
       </div>
       <div class="bg-white/95 border-t-2 border-pink-200 px-2.5 py-1.5 safe-bottom flex items-center justify-between gap-2 text-[11px] text-pink-700 shrink-0">
-        <span class="truncate">👈👉 옆으로 밀어 식당 20곳 클릭!</span>
+        <span class="truncate">👈👉 식당 20곳 클릭 · 위 유령 연타!</span>
         <button type="button" onclick="walkToRandomShop()" class="shrink-0 px-2.5 py-1 rounded-full bg-pink-500 text-white text-[11px]">🚶랜덤산책</button>
       </div>
     </div>
 
-    <!-- 요리 스테이지 (상단 캐릭터 제거 · 멘트 축소 · 냄비 크게 확대 · 흰 접시 완성) -->
+    <!-- 요리 스테이지 (냄비 확대 · 흰 접시 완성 · 인앱 사진첩 전용 저장) -->
     <div id="stage-cook" class="hidden absolute inset-0 flex flex-col p-2 safe-bottom overflow-y-auto" style="background: linear-gradient(180deg,#ffedd5 0%,#fef9c3 65%,#fce7f3 100%);">
       <div class="bg-white/95 rounded-3xl border-4 border-orange-300 p-2.5 shadow-xl flex-1 flex flex-col min-h-0">
         <div class="flex items-center justify-between mb-1 shrink-0">
@@ -325,25 +325,25 @@
 
         <div class="bg-orange-50 rounded-xl px-2 py-0.5 border border-orange-200 mb-1.5 shrink-0 text-[10px] text-slate-600 flex items-center justify-between gap-2">
           <span id="cook-selected" class="text-orange-700 font-bold truncate">선택: 없음 (0/7)</span>
-          <span id="cook-fridge-cnt" class="text-sky-700 shrink-0">🧊냉장고 0/20</span>
+          <span id="cook-fridge-cnt" class="text-sky-700 shrink-0">🧊냉장고 0/50</span>
         </div>
 
-        <div id="cook-pan" onclick="stirPan()" class="relative flex-1 min-h-[195px] rounded-3xl bg-gradient-to-b from-slate-700 to-slate-900 border-4 border-amber-400 flex flex-col items-center justify-center text-white cursor-pointer mb-1.5 shadow-inner overflow-hidden">
+        <div id="cook-pan" onclick="stirPan()" class="relative flex-1 min-h-[210px] rounded-3xl bg-gradient-to-b from-slate-700 to-slate-900 border-4 border-amber-400 flex flex-col items-center justify-center text-white cursor-pointer mb-1.5 shadow-inner overflow-hidden">
           <div id="cook-steam" class="text-lg h-6 tracking-widest"></div>
-          <div id="cook-plate-wrap" class="relative flex items-center justify-center w-full h-32">
-            <div id="cook-pan-base" class="text-[92px] leading-none select-none">🥘</div>
+          <div id="cook-plate-wrap" class="relative flex items-center justify-center w-full h-36">
+            <div id="cook-pan-base" class="text-[104px] leading-none select-none">🥘</div>
             <div id="cook-pan-items" class="absolute inset-0 flex flex-wrap items-center justify-center gap-1 text-3xl pointer-events-none px-8"></div>
           </div>
           <div id="cook-dish-name" class="text-sm font-bold text-amber-300 mt-0.5"></div>
           <div id="cook-pan-status" class="text-[11px] text-amber-100">재료 1~7장 선택 후 냄비를 눌러 휘저으세요! (0/5)</div>
         </div>
 
-        <div class="text-[10px] text-rose-700 font-bold mb-1 shrink-0">🧊 내 냉장고 (50종 풀 · 세션 최대 20종 + 치즈/딸기 무제한)</div>
+        <div class="text-[10px] text-rose-700 font-bold mb-1 shrink-0">🧊 내 냉장고 (최대 50개 · 치즈/딸기 무제한)</div>
         <div id="cook-card-list" class="grid grid-cols-4 gap-1 overflow-y-auto max-h-28 mb-1.5 min-h-0"></div>
 
         <div class="grid grid-cols-2 gap-1.5 shrink-0">
           <button type="button" onclick="finishDish()" class="btn-3d py-2 rounded-2xl bg-orange-500 text-white text-sm shadow-[0_3px_0_#c2410c]">🍽️ 흰 접시 완성</button>
-          <button type="button" onclick="saveDishCardToAlbumAndDownload()" class="btn-3d py-2 rounded-2xl bg-emerald-500 text-white text-sm shadow-[0_3px_0_#059669]">📸 사진첩 & 저장</button>
+          <button type="button" onclick="saveDishCardToAlbum()" class="btn-3d py-2 rounded-2xl bg-emerald-500 text-white text-sm shadow-[0_3px_0_#059669]">📸 사진첩에 저장</button>
         </div>
       </div>
     </div>
@@ -399,7 +399,7 @@
   <div id="modal-album" class="hidden absolute inset-0 z-50 bg-black/50 flex items-center justify-center p-3">
     <div class="bg-white w-full max-h-[84%] rounded-3xl border-4 border-emerald-300 flex flex-col overflow-hidden">
       <div class="p-3 bg-emerald-100 flex justify-between items-center">
-        <span class="text-lg text-emerald-700">📸 음식 사진 보관함</span>
+        <span class="text-lg text-emerald-700">📸 인앱 음식 사진첩</span>
         <button type="button" onclick="closeModal('modal-album')" class="text-xl px-2">✖</button>
       </div>
       <div id="list-album" class="p-3 overflow-y-auto grid grid-cols-2 gap-2.5"></div>
@@ -425,15 +425,8 @@
 
   <div id="modal-cards" class="hidden absolute inset-0 z-50 bg-black/50 flex items-center justify-center p-3">
     <div class="bg-white w-full max-h-[82%] rounded-3xl border-4 border-rose-300 flex flex-col overflow-hidden">
-      <div class="p-3 bg-rose-100 flex justify-between items-center"><span class="text-lg text-rose-700">🧊 내 냉장고 (최대 20종)</span><button type="button" onclick="closeModal('modal-cards')" class="text-xl px-2">✖</button></div>
+      <div class="p-3 bg-rose-100 flex justify-between items-center"><span class="text-lg text-rose-700">🧊 내 냉장고 (최대 50개)</span><button type="button" onclick="closeModal('modal-cards')" class="text-xl px-2">✖</button></div>
       <div id="list-cards" class="p-3 overflow-y-auto grid grid-cols-2 gap-2"></div>
-    </div>
-  </div>
-
-  <div id="modal-menu" class="hidden absolute inset-0 z-50 bg-black/50 flex items-center justify-center p-3">
-    <div class="bg-white w-full max-h-[82%] rounded-3xl border-4 border-orange-300 flex flex-col overflow-hidden">
-      <div class="p-3 bg-orange-100 flex justify-between items-center"><span class="text-lg text-orange-700">📖 내 맛집 메뉴판</span><button type="button" onclick="closeModal('modal-menu')" class="text-xl px-2">✖</button></div>
-      <div id="list-menu" class="p-3 overflow-y-auto flex flex-col gap-2"></div>
     </div>
   </div>
 
@@ -476,7 +469,7 @@
 </div>
 
 <script>
-const MAX_STAIRS = 1000, GHOST_TIME_LIMIT = 7.0, MAX_FRIDGE_KINDS = 20, MAX_COOK_INGREDIENTS = 7;
+const MAX_STAIRS = 1000, GHOST_TIME_LIMIT = 7.0, MAX_FRIDGE_TOTAL = 50, MAX_COOK_INGREDIENTS = 7;
 const OUTLINE = '#7a5248';
 
 let sfxEnabled = true, audioCtx = null;
@@ -501,7 +494,7 @@ const SFX = {
   coin: () => playSong([[880,0.08,0],[1174,0.14,0.08]]),
   catch: () => playSong([[523,0.08,0],[659,0.08,0.07],[784,0.14,0.14]]),
   alert: () => playSong([[260,0.14,0],[220,0.18,0.15]]),
-  hit: () => playTone(260,0.08,'triangle',520,0.08),
+  hit: () => playTone(280,0.08,'triangle',560,0.085),
   win: () => playSong([[523,0.11,0],[659,0.11,0.09],[784,0.11,0.18],[1046,0.24,0.27]]),
   stageSong: (st) => {
     const m = {
@@ -516,7 +509,6 @@ const SFX = {
   fail: () => playSong([[330,0.16,0],[277,0.16,0.15],[220,0.26,0.30]])
 };
 
-// ===== 다은 20종 꾸미기 세트 =====
 const OUTFIT_SETS_20 = [
   {n:'딸기 프릴', dress:'#f9a8d4', hair:'#ff6b9d', ribbon:'#ec4899', eye:'#ec4899', hairStyle:'twintail', hat:'beret', glasses:'none', prop:'wand', bg:'#fce7f3'},
   {n:'허니 웨이브', dress:'#fef08a', hair:'#f59e0b', ribbon:'#f97316', eye:'#d97706', hairStyle:'wave', hat:'none', glasses:'round', prop:'bag', bg:'#fef3c7'},
@@ -540,7 +532,6 @@ const OUTFIT_SETS_20 = [
   {n:'차콜 모던', dress:'#cbd5e1', hair:'#334155', ribbon:'#f43f5e', eye:'#0f766e', hairStyle:'bob', hat:'beret', glasses:'round', prop:'bag', bg:'#e2e8f0'}
 ];
 
-// ===== 음식재료 50종 풀 =====
 const INGREDIENTS_50 = [
   ['딸기','🍓'],['체리','🍒'],['복숭아','🍑'],['망고','🥭'],['파인애플','🍍'],['레몬','🍋'],['오렌지','🍊'],['청사과','🍏'],['블루베리','🫐'],['바나나','🍌'],
   ['치즈','🧀'],['우유','🥛'],['버터','🧈'],['계란','🥚'],['꿀','🍯'],['커스터드','🍮'],['초콜릿','🍫'],['사탕','🍬'],['크림','🧁'],['밀가루','🌾'],
@@ -549,26 +540,13 @@ const INGREDIENTS_50 = [
   ['쌀밥','🍚'],['바게트','🥖'],['파스타','🍝'],['만두피','🥟'],['별빛소금','🧂'],['잼베이스','🫙'],['무지개설탕','🌈'],['말차가루','🍵'],['에스프레소','☕'],['매콤소스','🌶️']
 ];
 
-// ===== 펫 상점 목록 (🧸는 방꾸미기 일반 고정 인형으로 분리) =====
 const PET_SHOP = [
-  {id:'dog',n:'강아지',e:'🐕',cost:600},
-  {id:'cat',n:'고양이',e:'🐈',cost:600},
-  {id:'rabbit',n:'토끼',e:'🐇',cost:750},
-  {id:'hamster',n:'햄스터',e:'🐹',cost:750},
-  {id:'fox',n:'여우',e:'🦊',cost:1100},
-  {id:'panda',n:'판다',e:'🐼',cost:1300},
-  {id:'koala',n:'코알라',e:'🐨',cost:1200},
-  {id:'chick',n:'병아리',e:'🐥',cost:500},
-  {id:'penguin',n:'펭귄',e:'🐧',cost:1400},
-  {id:'duck',n:'오리',e:'🦆',cost:850},
-  {id:'squirrel',n:'다람쥐',e:'🐿️',cost:900},
-  {id:'hedgehog',n:'고슴도치',e:'🦔',cost:1250},
-  {id:'turtle',n:'거북이',e:'🐢',cost:950},
-  {id:'frog',n:'개구리',e:'🐸',cost:800},
-  {id:'butterfly',n:'나비',e:'🦋',cost:1000},
-  {id:'owl',n:'부엉이',e:'🦉',cost:1500},
-  {id:'dolphin',n:'돌고래',e:'🐬',cost:2000},
-  {id:'unicorn',n:'유니콘',e:'🦄',cost:3000}
+  {id:'dog',n:'강아지',e:'🐕',cost:600},{id:'cat',n:'고양이',e:'🐈',cost:600},{id:'rabbit',n:'토끼',e:'🐇',cost:750},
+  {id:'hamster',n:'햄스터',e:'🐹',cost:750},{id:'fox',n:'여우',e:'🦊',cost:1100},{id:'panda',n:'판다',e:'🐼',cost:1300},
+  {id:'koala',n:'코알라',e:'🐨',cost:1200},{id:'chick',n:'병아리',e:'🐥',cost:500},{id:'penguin',n:'펭귄',e:'🐧',cost:1400},
+  {id:'duck',n:'오리',e:'🦆',cost:850},{id:'squirrel',n:'다람쥐',e:'🐿️',cost:900},{id:'hedgehog',n:'고슴도치',e:'🦔',cost:1250},
+  {id:'turtle',n:'거북이',e:'🐢',cost:950},{id:'frog',n:'개구리',e:'🐸',cost:800},{id:'butterfly',n:'나비',e:'🦋',cost:1000},
+  {id:'owl',n:'부엉이',e:'🦉',cost:1500},{id:'dolphin',n:'돌고래',e:'🐬',cost:2000},{id:'unicorn',n:'유니콘',e:'🦄',cost:3000}
 ];
 
 const GHOSTS = [
@@ -629,7 +607,7 @@ const SHOP_COLORS = ['#ff6b9d','#a855f7','#38bdf8','#34d399','#fbbf24','#fb7185'
 const defaultState = {
   name:'다은', coins:500, stairs:0, jamVal:50, jamCost:300,
   setIdx:0, custom:{ dress:'#f9a8d4', hair:'#ff6b9d', ribbon:'#ec4899', eye:'#ec4899', hairStyle:'twintail', hat:'beret', glasses:'none', prop:'wand' },
-  caughtGhosts:[], fishCnt:0, fridge:[], menuDishes:[], photoAlbum:[],
+  caughtGhosts:[], fishCnt:0, fridge:[], photoAlbum:[],
   ownedPets:['chick'], activePets:[{id:'chick',emoji:'🐥',name:'병아리',x:26,y:76,dir:1}],
   countryIdx:0, hiding:false, roomTheme:'princess',
   roomItems:[{emoji:'🛏️',x:22,y:68,scale:1.25},{emoji:'🧸',x:64,y:76,scale:1.15},{emoji:'🪟',x:76,y:28,scale:1.3}]
@@ -640,8 +618,9 @@ let currentStage='tower', activeGhost=null, ghostTimeLeft=0, ghostInterval=null,
 let currentExpr='happy', selectedIngredients=[], panStirCount=0, dishReady=false, lastDishCard=null;
 let marketSellQty=0, openModalCount=0, isFlying=false, roomNextScale=1.0, selectedRoomItemIdx=-1, draggingRoomItemIdx=-1;
 
-function saveGame(){ try{ localStorage.setItem('jamTowerV18', JSON.stringify(S)); }catch(e){} }
-function loadGame(){ try{ const r=localStorage.getItem('jamTowerV18'); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function saveGame(){ try{ localStorage.setItem('jamTowerV19', JSON.stringify(S)); }catch(e){} }
+function loadGame(){ try{ const r=localStorage.getItem('jamTowerV19'); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function getTotalFridgeCount(){ return (S.fridge||[]).reduce((sum,x)=>sum+(x.cnt||1),0); }
 
 function canSpawnGhostNow(){ return openModalCount===0 && !isFlying && currentStage!=='room'; }
 function syncGhostVisibility(){
@@ -691,7 +670,7 @@ function syncCustomInputs(){
 function updateCustomColor(k,v){ S.custom[k]=v; renderAllPlayers(); saveGame(); }
 function updateCustomOpt(k,v){ S.custom[k]=v; renderAllPlayers(); saveGame(); }
 
-// ===== 다은 플랫 벡터 캔버스 렌더러 (얇고 부드러운 선 + 컬러 눈) =====
+// ===== 다은 플랫 벡터 캔버스 렌더러 (얇고 부드러운 선 + 아기자기 디테일) =====
 function drawDaeunCanvas(canvas, cfg, expr='happy', mode='idle', tick=0){
   const dpr = Math.min(window.devicePixelRatio||1, 2);
   const w=120, h=140;
@@ -704,28 +683,29 @@ function drawDaeunCanvas(canvas, cfg, expr='happy', mode='idle', tick=0){
   const bob = mode==='swim'?Math.sin(tick*0.2)*3.2:Math.sin(tick*0.1)*1.3;
   const skin='#ffe5d9', hair=cfg.hair||'#ff6b9d', dress=cfg.dress||'#f9a8d4', ribbon=cfg.ribbon||'#ec4899', eyeCol=cfg.eye||'#ec4899';
 
-  ctx.lineWidth=1.85; ctx.strokeStyle=OUTLINE; ctx.lineJoin='round'; ctx.lineCap='round';
+  ctx.lineWidth=1.65; ctx.strokeStyle=OUTLINE; ctx.lineJoin='round'; ctx.lineCap='round';
 
   if(cfg.prop==='wing'){
-    ctx.fillStyle='rgba(255,255,255,0.88)';
+    ctx.fillStyle='rgba(255,255,255,0.9)';
     ctx.beginPath(); ctx.ellipse(26,82+bob,18,11,-0.35,0,Math.PI*2); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(94,82+bob,18,11,0.35,0,Math.PI*2); ctx.fill(); ctx.stroke();
   }
 
   [48,72].forEach((x,i)=>{
     ctx.save(); ctx.translate(x,98+bob*0.4); ctx.rotate(i===0?swing:-swing);
-    ctx.fillStyle=skin; ctx.beginPath(); ctx.roundRect(-6,0,12,24,6); ctx.fill(); ctx.stroke();
-    ctx.fillStyle=dress; ctx.beginPath(); ctx.ellipse(0,24,9.5,6.2,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle=skin; ctx.beginPath(); ctx.roundRect(-5.5,0,11,23,5.5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.roundRect(-6.2,12,12.4,5,2.5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle=dress; ctx.beginPath(); ctx.ellipse(0,24,9,5.8,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
     ctx.restore();
   });
 
   ctx.fillStyle=hair;
   const hs = cfg.hairStyle||'twintail';
   if(hs==='twintail'){
-    ctx.beginPath(); ctx.ellipse(27,68+bob,15,31,0.18,0,Math.PI*2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(93,68+bob,15,31,-0.18,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(27,68+bob,14.5,30,0.18,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(93,68+bob,14.5,30,-0.18,0,Math.PI*2); ctx.fill(); ctx.stroke();
     ctx.fillStyle=ribbon;
-    ctx.beginPath(); ctx.arc(38,39+bob,7.5,0,Math.PI*2); ctx.arc(82,39+bob,7.5,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(35,38+bob,8,5.5,-0.3,0,Math.PI*2); ctx.ellipse(85,38+bob,8,5.5,0.3,0,Math.PI*2); ctx.fill(); ctx.stroke();
   } else if(hs==='wave'){
     ctx.beginPath(); ctx.roundRect(27,36+bob,66,70,30); ctx.fill(); ctx.stroke();
   } else if(hs==='pony'){
@@ -746,46 +726,52 @@ function drawDaeunCanvas(canvas, cfg, expr='happy', mode='idle', tick=0){
     ctx.fillStyle=ribbon; ctx.beginPath(); ctx.roundRect(41,82+bob,38,24,8); ctx.fill(); ctx.stroke();
   }
 
+  // 원피스 A라인 + 프릴 밑단 + 미니 잼병 참
   ctx.fillStyle=dress;
   ctx.beginPath();
-  ctx.moveTo(42,74+bob); ctx.lineTo(78,74+bob); ctx.lineTo(92,108+bob); ctx.lineTo(28,108+bob);
+  ctx.moveTo(43,74+bob); ctx.lineTo(77,74+bob); ctx.lineTo(94,108+bob); ctx.lineTo(26,108+bob);
   ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#fffaf5';
+  ctx.beginPath(); ctx.roundRect(28,103+bob,64,6.5,3); ctx.fill(); ctx.stroke();
   ctx.fillStyle='#ffffff';
   ctx.beginPath(); ctx.ellipse(52,77+bob,9,5.5,-0.25,0,Math.PI*2); ctx.ellipse(68,77+bob,9,5.5,0.25,0,Math.PI*2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle='#ef4444'; ctx.beginPath(); ctx.arc(60,86+bob,4.5,0,Math.PI*2); ctx.fill();
+  // 미니 잼병 참
+  ctx.fillStyle='#fff1f2'; ctx.beginPath(); ctx.roundRect(56,82+bob,8,10,2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#fb7185'; ctx.fillRect(57.5,86+bob,5,4.5);
 
   ctx.fillStyle=skin;
-  ctx.beginPath(); ctx.ellipse(34,88+bob,7.5,13,0.32,0,Math.PI*2); ctx.ellipse(86,88+bob,7.5,13,-0.32,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(33,88+bob,7.5,13,0.32,0,Math.PI*2); ctx.ellipse(87,88+bob,7.5,13,-0.32,0,Math.PI*2); ctx.fill(); ctx.stroke();
 
   ctx.fillStyle=skin;
-  ctx.beginPath(); ctx.ellipse(60,55+bob,27,23.5,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(60,55+bob,27.5,24,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
 
-  ctx.fillStyle='#fda4af'; ctx.globalAlpha=0.55;
-  ctx.beginPath(); ctx.ellipse(42,62+bob,6,3.5,0,0,Math.PI*2); ctx.ellipse(78,62+bob,6,3.5,0,0,Math.PI*2); ctx.fill();
+  // 하트 볼터치
+  ctx.fillStyle='#fb7185'; ctx.globalAlpha=0.55;
+  ctx.font='9px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('♥',42,64+bob); ctx.fillText('♥',78,64+bob);
   ctx.globalAlpha=1;
 
-  // 눈: 컬러 홍채 + 반짝이 하이라이트 (검정 단색 지양)
   if(expr==='love'){
     ctx.font='13px sans-serif'; ctx.textAlign='center';
     ctx.fillText('💖',48,59+bob); ctx.fillText('💖',72,59+bob);
   } else {
     ctx.fillStyle=eyeCol;
-    ctx.beginPath(); ctx.arc(48,55+bob,5.2,0,Math.PI*2); ctx.arc(72,55+bob,5.2,0,Math.PI*2); ctx.fill();
-    ctx.strokeStyle=OUTLINE; ctx.lineWidth=1.2;
-    ctx.beginPath(); ctx.arc(48,55+bob,5.2,0,Math.PI*2); ctx.stroke();
-    ctx.beginPath(); ctx.arc(72,55+bob,5.2,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(48,55+bob,5.4,0,Math.PI*2); ctx.arc(72,55+bob,5.4,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle=OUTLINE; ctx.lineWidth=1.1;
+    ctx.beginPath(); ctx.arc(48,55+bob,5.4,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(72,55+bob,5.4,0,Math.PI*2); ctx.stroke();
     ctx.fillStyle='#ffffff';
-    ctx.beginPath(); ctx.arc(46.2,53.1+bob,2.1,0,Math.PI*2); ctx.arc(70.2,53.1+bob,2.1,0,Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(49.7,57.0+bob,1.1,0,Math.PI*2); ctx.arc(73.7,57.0+bob,1.1,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(46.1,53.0+bob,2.2,0,Math.PI*2); ctx.arc(70.1,53.0+bob,2.2,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(49.8,57.1+bob,1.15,0,Math.PI*2); ctx.arc(73.8,57.1+bob,1.15,0,Math.PI*2); ctx.fill();
   }
-  ctx.strokeStyle=OUTLINE; ctx.lineWidth=1.7;
+  ctx.strokeStyle=OUTLINE; ctx.lineWidth=1.6;
   ctx.beginPath();
   if(expr==='surprised') ctx.arc(60,66+bob,3.6,0,Math.PI*2);
   else ctx.arc(60,63+bob,5.2,0.15*Math.PI,0.85*Math.PI);
   ctx.stroke();
 
   if(cfg.glasses==='round'){
-    ctx.lineWidth=1.8; ctx.strokeStyle=OUTLINE;
+    ctx.lineWidth=1.65; ctx.strokeStyle=OUTLINE;
     ctx.beginPath(); ctx.arc(48,55+bob,8.5,0,Math.PI*2); ctx.stroke();
     ctx.beginPath(); ctx.arc(72,55+bob,8.5,0,Math.PI*2); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(56.5,55+bob); ctx.lineTo(63.5,55+bob); ctx.stroke();
@@ -794,11 +780,14 @@ function drawDaeunCanvas(canvas, cfg, expr='happy', mode='idle', tick=0){
     ctx.fillText('🩷',48,60+bob); ctx.fillText('🩷',72,60+bob);
   }
 
-  ctx.fillStyle=hair; ctx.lineWidth=1.85; ctx.strokeStyle=OUTLINE;
+  ctx.fillStyle=hair; ctx.lineWidth=1.65; ctx.strokeStyle=OUTLINE;
   ctx.beginPath();
   ctx.moveTo(33,50+bob); ctx.quadraticCurveTo(60,21+bob,87,50+bob);
   ctx.lineTo(79,55+bob); ctx.lineTo(72,46+bob); ctx.lineTo(65,57+bob); ctx.lineTo(55,57+bob); ctx.lineTo(48,46+bob); ctx.lineTo(41,55+bob);
   ctx.closePath(); ctx.fill(); ctx.stroke();
+  // 별 핀 포인트
+  ctx.font='10px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('⭐',77,42+bob);
 
   if(cfg.hat==='crown'){
     ctx.fillStyle='#facc15';
@@ -812,7 +801,7 @@ function drawDaeunCanvas(canvas, cfg, expr='happy', mode='idle', tick=0){
   }
 
   if(cfg.prop==='wand'){
-    ctx.strokeStyle=OUTLINE; ctx.lineWidth=2;
+    ctx.strokeStyle=OUTLINE; ctx.lineWidth=1.8;
     ctx.beginPath(); ctx.moveTo(94,95+bob); ctx.lineTo(104,68+bob); ctx.stroke();
     ctx.font='18px sans-serif'; ctx.textAlign='center'; ctx.fillText('⭐',106,66+bob);
   }
@@ -857,8 +846,7 @@ function updateHUD(){
   document.getElementById('jam-up-cost').textContent=S.jamCost;
   document.getElementById('hud-album-cnt').textContent=(S.photoAlbum||[]).length;
   document.getElementById('hud-ghost-cnt').textContent=S.caughtGhosts.length;
-  document.getElementById('hud-card-cnt').textContent=S.fridge.length;
-  document.getElementById('hud-dish-cnt').textContent=S.menuDishes.length;
+  document.getElementById('hud-card-cnt').textContent=getTotalFridgeCount();
   document.getElementById('ocean-fish-cnt').textContent=S.fishCnt;
   saveGame();
 }
@@ -900,7 +888,7 @@ function doJump(){
   S.stairs=Math.min(MAX_STAIRS, S.stairs+step);
   renderPlatforms(); updateHUD();
   if(S.stairs>=MAX_STAIRS){ SFX.win(); goStage('ocean'); return; }
-  if(!activeGhost && Math.random()<0.16 && canSpawnGhostNow()) spawnGhost();
+  if(!activeGhost && Math.random()<0.18 && canSpawnGhostNow()) spawnGhost();
   if(Math.random()<0.12){ const f=document.getElementById('flying-bonus'); f.style.left=(15+Math.random()*70)+'%'; f.style.top=(25+Math.random()*30)+'%'; f.classList.remove('hidden'); }
 }
 
@@ -912,29 +900,46 @@ function upgradeJam(){
 function hideToggle(){ S.hiding=!S.hiding; SFX.click(); document.getElementById('tower-player').style.opacity=S.hiding?'0.35':'1'; say(S.hiding?'쉿! 숨었어요!':'다시 나왔어요!','wink'); }
 function claimFlyingBonus(){ document.getElementById('flying-bonus').classList.add('hidden'); S.coins+=400; SFX.win(); updateHUD(); }
 
-// ===== 귀신 처치 → 랜덤 음식 드롭 (돈 벌이 아님) =====
+// ===== 유령 연타 전투 → 음식 랜덤 드롭 (돈 벌이 아님 · 최대 50개) =====
 function dropRandomIngredientFromGhost(){
+  if(getTotalFridgeCount() >= MAX_FRIDGE_TOTAL){
+    say('🧊 냉장고 50개 가득! 요리해서 비워요','wink');
+    return;
+  }
   const [name,emoji]=INGREDIENTS_50[Math.floor(Math.random()*INGREDIENTS_50.length)];
   const existing = S.fridge.find(x=>x.name===name);
-  if(existing){ existing.cnt=(existing.cnt||1)+1; say(`👻 퇴치! ${emoji} ${name} 획득!`,'love'); }
-  else if(S.fridge.length < MAX_FRIDGE_KINDS){ S.fridge.push({name, emoji, cnt:1}); say(`👻 퇴치! ${emoji} ${name} 냉장고 추가!`,'love'); }
-  else { say(`냉장고 20종 가득! 요리해서 비워요`,'wink'); }
+  if(existing) existing.cnt=(existing.cnt||1)+1;
+  else S.fridge.push({name, emoji, cnt:1});
+  say(`👻 격파! ${emoji} ${name} 획득!`,'love');
   updateHUD();
 }
 
-function spawnGhost(){
+function spawnGhost(anchorShopIdx=null){
   if(activeGhost || !canSpawnGhostNow()) return;
   const gIdx=Math.floor(Math.random()*GHOSTS.length), g=GHOSTS[gIdx];
-  const maxHp=Math.max(1,Math.min(4,1+Math.floor(S.stairs/350)));
-  activeGhost={idx:gIdx,name:g.n,emoji:g.e,hp:maxHp,maxHp};
+  const maxHp=3;
+  activeGhost={idx:gIdx,name:g.n,emoji:g.e,hp:maxHp,maxHp,shopIdx:anchorShopIdx};
   ghostTimeLeft=GHOST_TIME_LIMIT; syncGhostVisibility();
   document.getElementById('ghost-emoji').textContent=g.e;
   document.getElementById('ghost-name').textContent=g.n;
-  document.getElementById('ghost-hp').textContent=`(터치 ${maxHp}/${maxHp})`;
-  const gElId=currentStage==='tower'?'tower-ghost':(currentStage==='ocean'?'ocean-ghost':'travel-ghost');
-  const gEl=document.getElementById(gElId);
-  if(gEl){ gEl.textContent=g.e; gEl.style.left=(25+Math.random()*50)+'%'; gEl.style.top=(34+Math.random()*24)+'%'; }
-  SFX.alert(); say('귀신이다! 눌러서 재료 얻자!','surprised');
+  document.getElementById('ghost-hp').textContent=`(연타 ${maxHp}/${maxHp})`;
+
+  if(currentStage==='travel'){
+    const idx = anchorShopIdx!==null ? anchorShopIdx : Math.floor(Math.random()*20);
+    const shop=document.getElementById(`shop-${idx}`);
+    const gEl=document.getElementById('travel-ghost');
+    if(gEl){
+      gEl.textContent=g.e;
+      gEl.style.left=(shop ? shop.offsetLeft+28 : 80+idx*128)+'px';
+      gEl.style.bottom='236px';
+    }
+  } else {
+    const gElId=currentStage==='tower'?'tower-ghost':'ocean-ghost';
+    const gEl=document.getElementById(gElId);
+    if(gEl){ gEl.textContent=g.e; gEl.style.left=(25+Math.random()*50)+'%'; gEl.style.top=(34+Math.random()*24)+'%'; }
+  }
+
+  SFX.alert(); say('유령이다! 연타해서 음식 얻자!','surprised');
   clearInterval(ghostInterval);
   ghostInterval=setInterval(()=>{
     if(!canSpawnGhostNow()){ syncGhostVisibility(); return; }
@@ -959,7 +964,7 @@ function attackGhost(ev){
   SFX.hit(); activeGhost.hp -= 1;
   if(ev && ev.currentTarget){
     ev.currentTarget.classList.remove('anim-shake'); void ev.currentTarget.offsetWidth; ev.currentTarget.classList.add('anim-shake');
-    showDamagePopup(ev.currentTarget, '✨터치!');
+    showDamagePopup(ev.currentTarget, '💥연타!');
   }
   if(activeGhost.hp<=0){
     clearInterval(ghostInterval); SFX.win();
@@ -967,7 +972,7 @@ function attackGhost(ev){
     activeGhost=null; syncGhostVisibility();
     dropRandomIngredientFromGhost();
   } else {
-    document.getElementById('ghost-hp').textContent=`(터치 ${activeGhost.hp}/${activeGhost.maxHp})`;
+    document.getElementById('ghost-hp').textContent=`(연타 ${activeGhost.hp}/${activeGhost.maxHp})`;
   }
 }
 
@@ -976,14 +981,14 @@ function reviveGame(){
   activeGhost=null; syncGhostVisibility(); SFX.win();
   document.getElementById('modal-gameover').classList.add('hidden'); updateHUD();
 }
-function restartFromZero(){ localStorage.removeItem('jamTowerV18'); location.reload(); }
+function restartFromZero(){ localStorage.removeItem('jamTowerV19'); location.reload(); }
 
 function startOcean(){
   clearInterval(fishTimer);
   fishTimer=setInterval(()=>{
     if(currentStage!=='ocean' || !canSpawnGhostNow()) return;
     spawnFish();
-    if(!activeGhost && Math.random()<0.14) spawnGhost();
+    if(!activeGhost && Math.random()<0.16) spawnGhost();
   },1400);
 }
 function spawnFish(){
@@ -1027,10 +1032,20 @@ function renderCountry(){
   document.getElementById('travel-landmark-layer').innerHTML=Array.from({length:7}).map((_,i)=>`<div class="text-6xl select-none anim-float">${i%2===0?c.l:c.decor[i%c.decor.length]}</div>`).join('');
   document.getElementById('travel-shops-row').innerHTML=c.foods.map((food,i)=>{
     const price=1200+(i%5)*800, col=SHOP_COLORS[i%SHOP_COLORS.length];
-    return `<div id="shop-${i}" onclick="visitShop(${i},'${food}',${price})" class="shop-card"><div class="shop-awning shadow" style="background-color:${col}"></div><div class="bg-white rounded-b-xl p-2 text-center shadow-md"><div class="text-[11px] font-bold text-gray-800 truncate">${i+1}. ${food}</div><div class="my-1.5 h-10 rounded-lg bg-amber-50 flex items-center justify-center text-2xl">${getFoodEmoji(food)}</div><div class="text-[11px] text-amber-600 font-bold">💰 ${price.toLocaleString()}</div></div></div>`;
+    return `<div id="shop-${i}" class="shop-card">
+      <div onclick="visitShop(${i},'${food}',${price})" class="shop-card-btn">
+        <div class="shop-awning shadow" style="background-color:${col}"></div>
+        <div class="bg-white rounded-b-xl p-2 text-center shadow-md">
+          <div class="text-[11px] font-bold text-gray-800 truncate">${i+1}. ${food}</div>
+          <div class="my-1.5 h-10 rounded-lg bg-amber-50 flex items-center justify-center text-2xl">${getFoodEmoji(food)}</div>
+          <div class="text-[11px] text-amber-600 font-bold">💰 ${price.toLocaleString()}</div>
+        </div>
+      </div>
+    </div>`;
   }).join('');
   document.getElementById('travel-player').style.left='80px';
   document.getElementById('travel-street-scroll').scrollLeft=0;
+  if(!activeGhost) spawnGhost(2);
 }
 function visitShop(idx,food,price){
   const shop=document.getElementById(`shop-${idx}`), player=document.getElementById('travel-player');
@@ -1041,7 +1056,7 @@ function visitShop(idx,food,price){
   setTimeout(()=>{
     if(S.coins<price){ say('코인이 부족해요!','surprised'); return; }
     S.coins-=price; SFX.coin(); say(`${food} 맛있다!`,'love');
-    if(!activeGhost && Math.random()<0.15 && canSpawnGhostNow()) spawnGhost();
+    if(!activeGhost && Math.random()<0.35 && canSpawnGhostNow()) spawnGhost(idx);
     updateHUD();
   },450);
 }
@@ -1058,7 +1073,7 @@ function flyToCountry(idx){
   setTimeout(()=>{ overlay.classList.add('hidden'); isFlying=false; goStage('travel'); SFX.win(); },1350);
 }
 
-// ===== 요리 스테이지 & 사진첩 저장 =====
+// ===== 요리 스테이지 & 인앱 사진첩 전용 저장 =====
 function getAvailableCookCards(){
   const base=[{id:'base-cheese',name:'만능 치즈',emoji:'🧀',cnt:'∞',isBase:true},{id:'base-berry',name:'달콤 딸기',emoji:'🍓',cnt:'∞',isBase:true}];
   const fridgeCards=S.fridge.map((x,i)=>({id:`fridge-${i}`,name:x.name,emoji:x.emoji,cnt:x.cnt||1,isBase:false}));
@@ -1067,18 +1082,18 @@ function getAvailableCookCards(){
 function renderCookStage(){
   const cards=getAvailableCookCards();
   document.getElementById('cook-selected').textContent=`선택: ${selectedIngredients.map(x=>x.name).join(', ')||'없음'} (${selectedIngredients.length}/${MAX_COOK_INGREDIENTS})`;
-  document.getElementById('cook-fridge-cnt').textContent=`🧊냉장고 ${S.fridge.length}/${MAX_FRIDGE_KINDS}`;
+  document.getElementById('cook-fridge-cnt').textContent=`🧊냉장고 ${getTotalFridgeCount()}/${MAX_FRIDGE_TOTAL}`;
   const plateWrap=document.getElementById('cook-plate-wrap');
   const steamEl=document.getElementById('cook-steam');
   const dishNameEl=document.getElementById('cook-dish-name');
 
   if(dishReady && lastDishCard){
-    plateWrap.innerHTML=`<div class="w-44 h-24 rounded-full bg-white border-4 border-slate-200 shadow-lg flex flex-wrap items-center justify-center gap-1 px-4 text-3xl">${lastDishCard.emojis.map(e=>`<span>${e}</span>`).join('')}</div>`;
+    plateWrap.innerHTML=`<div class="w-48 h-28 rounded-full bg-white border-4 border-slate-200 shadow-lg flex flex-wrap items-center justify-center gap-1 px-4 text-3xl">${lastDishCard.emojis.map(e=>`<span>${e}</span>`).join('')}</div>`;
     steamEl.textContent='✨ 🍽️ ✨';
     dishNameEl.textContent=lastDishCard.title;
-    document.getElementById('cook-pan-status').textContent='흰 접시 완성! 사진첩 & 저장을 눌러보세요.';
+    document.getElementById('cook-pan-status').textContent='흰 접시 완성! 사진첩에 저장을 눌러보세요.';
   } else {
-    plateWrap.innerHTML=`<div id="cook-pan-base" class="text-[92px] leading-none select-none">🥘</div><div id="cook-pan-items" class="absolute inset-0 flex flex-wrap items-center justify-center gap-1 text-3xl pointer-events-none px-8"></div>`;
+    plateWrap.innerHTML=`<div id="cook-pan-base" class="text-[104px] leading-none select-none">🥘</div><div id="cook-pan-items" class="absolute inset-0 flex flex-wrap items-center justify-center gap-1 text-3xl pointer-events-none px-8"></div>`;
     steamEl.textContent=panStirCount>0?'🔥 '+'♨️'.repeat(Math.min(3,Math.ceil(panStirCount/2))):'';
     dishNameEl.textContent='';
     document.getElementById('cook-pan-items').innerHTML=selectedIngredients.map((x,i)=>`<span style="transform:rotate(${(i-3)*11}deg);display:inline-block;">${x.emoji}</span>`).join('');
@@ -1121,7 +1136,6 @@ function finishDish(){
   const reward=950+selectedIngredients.length*220+panStirCount*180;
   S.coins+=reward;
   lastDishCard={title,emojis,country:COUNTRIES[S.countryIdx].n,reward,date:new Date().toLocaleDateString()};
-  S.menuDishes.unshift({name:title,emoji:emojis[0]||'🍽️',emojis,reward,country:lastDishCard.country});
   selectedIngredients.forEach(sel=>{
     if(!sel.isBase){
       const f=S.fridge.find(x=>x.name===sel.name);
@@ -1136,7 +1150,7 @@ function buildDishCardDataUrl(card){
   const ctx=cv.getContext('2d');
   ctx.fillStyle='#fff8fa'; ctx.fillRect(0,0,480,600);
   ctx.strokeStyle='#f472b6'; ctx.lineWidth=12; ctx.strokeRect(18,18,444,564);
-  ctx.fillStyle='#db2777'; ctx.font='bold 30px sans-serif'; ctx.textAlign='center'; ctx.fillText('JAM TOWER RECIPE CARD',240,84);
+  ctx.fillStyle='#db2777'; ctx.font='bold 30px sans-serif'; ctx.textAlign='center'; ctx.fillText('JAM TOWER PHOTO',240,84);
   ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.arc(240,260,115,0,Math.PI*2); ctx.fill();
   ctx.strokeStyle='#e2e8f0'; ctx.lineWidth=6; ctx.stroke();
   ctx.font='44px sans-serif';
@@ -1145,17 +1159,16 @@ function buildDishCardDataUrl(card){
     ctx.fillText(em,240+Math.cos(ang)*48,274+Math.sin(ang)*48);
   });
   ctx.fillStyle='#1e293b'; ctx.font='bold 28px sans-serif'; ctx.fillText(card.title,240,432);
-  ctx.fillStyle='#64748b'; ctx.font='20px sans-serif'; ctx.fillText(`${card.country} · +${card.reward.toLocaleString()}코인 · ${card.date}`,240,484);
+  ctx.fillStyle='#64748b'; ctx.font='20px sans-serif'; ctx.fillText(`${card.country} · ${card.date}`,240,484);
   return cv.toDataURL('image/png');
 }
-function saveDishCardToAlbumAndDownload(){
+function saveDishCardToAlbum(){
   if(!lastDishCard){ say('먼저 흰 접시 요리를 완성해 주세요!','wink'); return; }
   const dataUrl=buildDishCardDataUrl(lastDishCard);
   S.photoAlbum=S.photoAlbum||[];
   S.photoAlbum.unshift({title:lastDishCard.title,emojis:lastDishCard.emojis,country:lastDishCard.country,date:lastDishCard.date,img:dataUrl});
   if(S.photoAlbum.length>40) S.photoAlbum.pop();
-  const a=document.createElement('a'); a.download='jamtower-recipe-card.png'; a.href=dataUrl; a.click();
-  SFX.coin(); say('사진첩 저장 & PNG 다운로드 완료!','love'); updateHUD();
+  SFX.coin(); say('인앱 사진첩에 저장 완료!','love'); updateHUD();
 }
 
 // ===== 방꾸미기 (🧸 고정 인형) & 펫 자율 산책 =====
@@ -1227,7 +1240,6 @@ function startRoomAutoWalk(){
   },1600);
 }
 
-// ===== 펫 상점 =====
 function buyOrTogglePet(petId){
   const pet=PET_SHOP.find(x=>x.id===petId); if(!pet) return;
   S.ownedPets=S.ownedPets||[]; S.activePets=S.activePets||[];
@@ -1253,7 +1265,7 @@ function openModal(id){
     renderAllPlayers();
   } else if(id==='modal-album'){
     const list=S.photoAlbum||[];
-    document.getElementById('list-album').innerHTML=list.length?list.map((p,i)=>`<div class="p-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-center"><img src="${p.img}" alt="${p.title}" class="w-full h-36 object-cover rounded-xl mb-1"/><div class="text-xs font-bold text-slate-800 truncate">${p.title}</div><div class="text-[10px] text-slate-500">${p.country} · ${p.date}</div></div>`).join(''):`<div class="col-span-2 text-center text-sm text-gray-400 py-10">요리 완성 후 📸 사진첩 & 저장을 누르면 카드가 모여요!</div>`;
+    document.getElementById('list-album').innerHTML=list.length?list.map(p=>`<div class="p-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-center"><img src="${p.img}" alt="${p.title}" class="w-full h-36 object-cover rounded-xl mb-1"/><div class="text-xs font-bold text-slate-800 truncate">${p.title}</div><div class="text-[10px] text-slate-500">${p.country} · ${p.date}</div></div>`).join(''):`<div class="col-span-2 text-center text-sm text-gray-400 py-10">요리 완성 후 📸 사진첩에 저장을 눌러보세요!</div>`;
   } else if(id==='modal-pets'){
     document.getElementById('list-pets').innerHTML=PET_SHOP.map(p=>{
       const owned=(S.ownedPets||[]).includes(p.id);
@@ -1263,9 +1275,7 @@ function openModal(id){
   } else if(id==='modal-ghosts'){
     document.getElementById('list-ghosts').innerHTML=GHOSTS.map((g,i)=>{ const got=S.caughtGhosts.includes(i); return `<div class="p-2 rounded-2xl text-center ${got?'bg-indigo-50':'bg-gray-100 opacity-50'}"><div class="text-2xl">${got?g.e:'❓'}</div><div class="text-[10px]">${got?g.n:'미발견'}</div></div>`; }).join('');
   } else if(id==='modal-cards'){
-    document.getElementById('list-cards').innerHTML=S.fridge.length?S.fridge.map(c=>`<div class="p-2.5 rounded-2xl bg-rose-50 text-xs text-rose-700 font-bold">${c.emoji} ${c.name} ×${c.cnt||1}</div>`).join(''):`<div class="col-span-2 text-center text-sm text-gray-400 py-8">귀신을 물리쳐 랜덤 음식 재료를 모아보세요!</div>`;
-  } else if(id==='modal-menu'){
-    document.getElementById('list-menu').innerHTML=S.menuDishes.length?S.menuDishes.map(d=>`<div class="p-2.5 rounded-2xl bg-orange-50 flex justify-between items-center text-xs"><span class="font-bold text-orange-800">🍽️ ${(d.emojis||[]).join('')} ${d.name}</span><span class="text-slate-500">${d.country} · +${d.reward.toLocaleString()}</span></div>`).join(''):`<div class="text-center text-sm text-gray-400 py-8">🍳 요리하기에서 흰 접시 메뉴를 만들어 보세요!</div>`;
+    document.getElementById('list-cards').innerHTML=S.fridge.length?S.fridge.map(c=>`<div class="p-2.5 rounded-2xl bg-rose-50 text-xs text-rose-700 font-bold">${c.emoji} ${c.name} ×${c.cnt||1}</div>`).join(''):`<div class="col-span-2 text-center text-sm text-gray-400 py-8">유령을 연타 격파해 음식 재료를 모아보세요!</div>`;
   } else if(id==='modal-market'){ updateMarketModal(); }
   else if(id==='modal-airport'){
     document.getElementById('list-countries').innerHTML=COUNTRIES.map((c,i)=>`<button type="button" onclick="flyToCountry(${i})" class="p-2.5 rounded-2xl bg-sky-50 text-left shadow-sm"><div class="text-base">${c.f} <b>${c.n}</b></div><div class="text-[11px] text-amber-700">✈️ ${c.t.toLocaleString()}코인</div></button>`).join('');
