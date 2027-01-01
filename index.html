@@ -2,159 +2,750 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>잼타워 플랫 SVG 캐릭터 샘플 5종</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>잼타워 (Jam Tower)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap');
+    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      padding: 20px;
-      font-family: 'Malgun Gothic', sans-serif;
+      margin: 0; padding: 0;
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      background: linear-gradient(180deg, #ffe4ec 0%, #e0f2fe 100%);
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100dvh; overflow: hidden;
+    }
+    #app {
+      width: 100%; max-width: 430px; height: 100dvh; max-height: 900px;
+      position: relative; overflow: hidden;
       background: #fff8fa;
-      min-height: 100vh;
+      box-shadow: 0 20px 60px rgba(255, 105, 180, 0.25);
+      display: flex; flex-direction: column;
     }
-    h1 {
-      text-align: center;
-      color: #be185d;
-      margin: 0 0 18px;
-      font-size: 22px;
+    @keyframes legSwingL { 0%,100% { transform: rotate(-16deg); } 50% { transform: rotate(18deg); } }
+    @keyframes legSwingR { 0%,100% { transform: rotate(18deg); } 50% { transform: rotate(-16deg); } }
+    @keyframes legSwimL  { 0%,100% { transform: rotate(-30deg); } 50% { transform: rotate(30deg); } }
+    @keyframes legSwimR  { 0%,100% { transform: rotate(30deg); } 50% { transform: rotate(-30deg); } }
+    @keyframes jumpBounce { 0% { transform: translateX(-50%) translateY(0) scale(1); } 40% { transform: translateX(-50%) translateY(-28px) scale(1.06); } 100% { transform: translateX(-50%) translateY(0) scale(1); } }
+    @keyframes floatSoft { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes popIn { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+
+    .leg-l { transform-origin: 42px 80px; animation: legSwingL 0.55s ease-in-out infinite; }
+    .leg-r { transform-origin: 58px 80px; animation: legSwingR 0.55s ease-in-out infinite; }
+    .is-swimming .leg-l { animation: legSwimL 0.34s ease-in-out infinite; }
+    .is-swimming .leg-r { animation: legSwimR 0.34s ease-in-out infinite; }
+    .is-walking .leg-l  { animation: legSwingL 0.3s ease-in-out infinite; }
+    .is-walking .leg-r  { animation: legSwingR 0.3s ease-in-out infinite; }
+    .anim-jump { animation: jumpBounce 0.28s ease-out; }
+    .anim-float { animation: floatSoft 2.8s ease-in-out infinite; }
+    .anim-pop { animation: popIn 0.25s ease-out forwards; }
+
+    .speech-bubble {
+      position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+      background: #ffffff; border: 2.5px solid #ff6b9d; color: #4a2c38;
+      padding: 5px 10px; border-radius: 16px; font-size: 12px; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(255,107,157,0.28); z-index: 40;
+      pointer-events: none;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 14px;
-      max-width: 960px;
-      margin: 0 auto;
+    .speech-bubble::after {
+      content: ''; position: absolute; top: 100%; left: 50%; margin-left: -6px;
+      border-width: 6px; border-style: solid;
+      border-color: #ff6b9d transparent transparent transparent;
     }
-    .card {
-      background: #ffffff;
-      border: 2px solid #fbcfe8;
-      border-radius: 20px;
-      padding: 12px 10px 14px;
-      text-align: center;
-    }
-    .card svg {
-      width: 100%;
-      height: 175px;
-      display: block;
-    }
-    .name {
-      margin-top: 6px;
-      font-weight: 800;
-      color: #1e293b;
-      font-size: 15px;
-    }
-    .desc {
-      color: #64748b;
-      font-size: 12px;
-      margin-top: 2px;
-    }
+    .btn-3d { transition: transform 0.08s ease, box-shadow 0.08s ease; }
+    .btn-3d:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.18) !important; }
+    .hide-scroll::-webkit-scrollbar { display: none; }
+    .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+    .safe-bottom { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
   </style>
 </head>
 <body>
-  <h1>잼타워 플랫 SVG 캐릭터 샘플 5종</h1>
-  <div class="grid">
+<div id="app">
 
-    <!-- 1. 양갈래 원피스 -->
-    <div class="card">
-      <svg viewBox="0 0 160 180">
-        <ellipse cx="36" cy="108" rx="17" ry="36" fill="#5c3a2e" transform="rotate(14 36 108)"/>
-        <ellipse cx="124" cy="108" rx="17" ry="36" fill="#5c3a2e" transform="rotate(-14 124 108)"/>
-        <rect x="64" y="138" width="12" height="24" rx="6" fill="#ffedd5"/>
-        <rect x="84" y="138" width="12" height="24" rx="6" fill="#ffedd5"/>
-        <ellipse cx="70" cy="164" rx="12" ry="7" fill="#f43f5e"/>
-        <ellipse cx="90" cy="164" rx="12" ry="7" fill="#f43f5e"/>
-        <path d="M58 104 L102 104 L120 144 Q80 152 40 144 Z" fill="#ec4899"/>
-        <circle cx="80" cy="74" r="35" fill="#ffedd5"/>
-        <path d="M45 72 Q80 26 115 72 Q96 58 80 67 Q64 58 45 72 Z" fill="#5c3a2e"/>
-        <circle cx="44" cy="56" r="8" fill="#fb7185"/><circle cx="116" cy="56" r="8" fill="#fb7185"/>
-        <circle cx="66" cy="80" r="6" fill="#1e293b"/>
-        <circle cx="94" cy="80" r="6" fill="#1e293b"/>
-        <ellipse cx="55" cy="90" rx="7" ry="4" fill="#fda4af"/>
-        <ellipse cx="105" cy="90" rx="7" ry="4" fill="#fda4af"/>
-        <path d="M72 95 Q80 103 88 95" stroke="#be123c" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </svg>
-      <div class="name">1. 루아</div>
-      <div class="desc">양갈래 · 원피스</div>
+  <!-- 1. 시작 + 캐릭터/옷입히기 원스톱 화면 -->
+  <div id="screen-start" class="absolute inset-0 z-50 flex flex-col p-4 overflow-y-auto safe-bottom" style="background: linear-gradient(180deg,#bae6fd 0%,#fce7f3 60%,#fef9c3 100%);">
+    <div class="w-full bg-white/95 rounded-[2rem] border-4 border-pink-300 p-4 text-center shadow-2xl my-auto">
+      <div class="flex items-center justify-center gap-2 text-3xl">🍓<span>🏰</span></div>
+      <h1 class="text-3xl text-pink-500 leading-tight">잼타워</h1>
+      <p class="text-xs text-sky-500 mb-3">1,000계단 · 하늘 바다 · 세계 20개국 여행!</p>
+
+      <input id="input-nickname" type="text" placeholder="닉네임 (예: 딸기공주)" maxlength="10"
+        class="w-full text-center text-base py-2 px-3 rounded-2xl border-2 border-pink-200 bg-pink-50/70 text-pink-700 focus:outline-none focus:border-pink-400 mb-3" />
+
+      <div class="bg-pink-50/80 border-2 border-pink-200 rounded-2xl p-3 mb-3 text-left">
+        <div class="flex items-center gap-3 mb-2">
+          <div id="start-preview" class="w-24 h-28 bg-white rounded-2xl border-2 border-pink-300 flex items-center justify-center shrink-0 shadow-inner"></div>
+          <div class="flex-1 min-w-0">
+            <div id="start-char-label" class="text-sm text-pink-600 font-bold truncate">1. 하윤</div>
+            <div id="start-outfit-label" class="text-xs text-purple-600 truncate">👗 딸기 프릴드레스</div>
+            <div id="start-acc-label" class="text-xs text-amber-600 truncate">🎀 핑크 리본</div>
+            <div class="flex gap-1 mt-2">
+              <button type="button" onclick="setStartTab('char')" id="stab-char" class="flex-1 py-1 rounded-lg bg-pink-500 text-white text-[11px]">캐릭터20</button>
+              <button type="button" onclick="setStartTab('outfit')" id="stab-outfit" class="flex-1 py-1 rounded-lg bg-white border border-pink-300 text-pink-600 text-[11px]">옷</button>
+              <button type="button" onclick="setStartTab('acc')" id="stab-acc" class="flex-1 py-1 rounded-lg bg-white border border-pink-300 text-pink-600 text-[11px]">소품</button>
+            </div>
+          </div>
+        </div>
+        <div id="start-picker" class="max-h-36 overflow-y-auto grid grid-cols-4 gap-1.5"></div>
+      </div>
+
+      <button id="btn-start-new" type="button" class="btn-3d w-full py-3 rounded-2xl bg-pink-500 text-white text-lg shadow-[0_5px_0_#db2777] mb-2">
+        ✨ 이 모습으로 출발하기!
+      </button>
+      <button id="btn-start-continue" type="button" class="btn-3d w-full py-2 rounded-2xl bg-sky-400 text-white text-sm shadow-[0_4px_0_#0284c7] hidden">
+        🎀 이어하기
+      </button>
     </div>
-
-    <!-- 2. 웨이브 요정 -->
-    <div class="card">
-      <svg viewBox="0 0 160 180">
-        <ellipse cx="42" cy="116" rx="26" ry="12" fill="#bae6fd" transform="rotate(-24 42 116)"/>
-        <ellipse cx="118" cy="116" rx="26" ry="12" fill="#bae6fd" transform="rotate(24 118 116)"/>
-        <path d="M46 66 Q80 126 114 66 L118 134 L42 134 Z" fill="#facc15"/>
-        <rect x="65" y="138" width="11" height="24" rx="5.5" fill="#ffedd5"/>
-        <rect x="84" y="138" width="11" height="24" rx="5.5" fill="#ffedd5"/>
-        <path d="M60 104 L100 104 L118 146 Q80 153 42 146 Z" fill="#a855f7"/>
-        <circle cx="80" cy="74" r="34" fill="#ffedd5"/>
-        <path d="M46 72 Q80 28 114 72 Q96 60 80 68 Q64 60 46 72 Z" fill="#facc15"/>
-        <polygon points="69,38 80,25 91,38 86,44 74,44" fill="#fde047"/>
-        <circle cx="66" cy="80" r="6" fill="#1e293b"/>
-        <circle cx="94" cy="80" r="6" fill="#1e293b"/>
-        <path d="M74 96 Q80 101 86 96" stroke="#7e22ce" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </svg>
-      <div class="name">2. 미오</div>
-      <div class="desc">웨이브 · 날개</div>
-    </div>
-
-    <!-- 3. 히메 세일러 -->
-    <div class="card">
-      <svg viewBox="0 0 160 180">
-        <rect x="44" y="54" width="72" height="72" rx="22" fill="#312e81"/>
-        <rect x="65" y="138" width="11" height="24" rx="5.5" fill="#ffedd5"/>
-        <rect x="84" y="138" width="11" height="24" rx="5.5" fill="#ffedd5"/>
-        <rect x="56" y="103" width="48" height="24" rx="8" fill="#38bdf8"/>
-        <polygon points="52,125 108,125 118,150 42,150" fill="#1e3a8a"/>
-        <circle cx="80" cy="74" r="34" fill="#ffedd5"/>
-        <path d="M46 75 L114 75 L112 56 Q80 30 48 56 Z" fill="#312e81"/>
-        <polygon points="62,104 98,104 80,121" fill="#ffffff"/>
-        <circle cx="80" cy="117" r="5" fill="#fb7185"/>
-        <ellipse cx="66" cy="80" rx="6" ry="6.8" fill="#0f172a"/>
-        <ellipse cx="94" cy="80" rx="6" ry="6.8" fill="#0f172a"/>
-        <line x1="74" y1="96" x2="86" y2="96" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-      <div class="name">3. 로아</div>
-      <div class="desc">단발 · 세일러복</div>
-    </div>
-
-    <!-- 4. 뿌까 멜빵 -->
-    <div class="card">
-      <svg viewBox="0 0 160 180">
-        <circle cx="44" cy="40" r="18" fill="#14b8a6"/>
-        <circle cx="116" cy="40" r="18" fill="#14b8a6"/>
-        <rect x="65" y="138" width="11" height="24" rx="5.5" fill="#ffedd5"/>
-        <rect x="84" y="138" width="11" height="24" rx="5.5" fill="#ffedd5"/>
-        <path d="M56 105 L104 105 L112 146 L48 146 Z" fill="#fb923c"/>
-        <circle cx="80" cy="75" r="34" fill="#ffedd5"/>
-        <path d="M46 73 Q80 30 114 73 Q96 60 80 68 Q64 60 46 73 Z" fill="#14b8a6"/>
-        <rect x="67" y="114" width="26" height="22" rx="6" fill="#fff7ed"/>
-        <circle cx="66" cy="81" r="6" fill="#0f172a"/>
-        <circle cx="94" cy="81" r="6" fill="#0f172a"/>
-        <ellipse cx="80" cy="97" rx="5.5" ry="4.5" fill="#f43f5e"/>
-      </svg>
-      <div class="name">4. 티나</div>
-      <div class="desc">뿌까 · 멜빵</div>
-    </div>
-
-    <!-- 5. 포니 한복 -->
-    <div class="card">
-      <svg viewBox="0 0 160 180">
-        <path d="M104 42 Q142 46 132 108 Q114 96 106 72 Z" fill="#9a5b32"/>
-        <rect x="65" y="140" width="11" height="22" rx="5.5" fill="#ffedd5"/>
-        <rect x="84" y="140" width="11" height="22" rx="5.5" fill="#ffedd5"/>
-        <path d="M56 103 L104 103 L124 150 L36 150 Z" fill="#f472b6"/>
-        <rect x="55" y="102" width="50" height="17" rx="7" fill="#fef08a"/>
-        <circle cx="80" cy="74" r="34" fill="#ffedd5"/>
-        <path d="M46 72 Q80 28 114 72 Q96 60 80 68 Q64 60 46 72 Z" fill="#9a5b32"/>
-        <path d="M80 112 L74 128 M80 112 L86 128" stroke="#db2777" stroke-width="3.5" stroke-linecap="round"/>
-        <circle cx="66" cy="80" r="6" fill="#1e293b"/>
-        <circle cx="94" cy="80" r="6" fill="#1e293b"/>
-        <path d="M74 96 Q80 102 86 96" stroke="#db2777" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </svg>
-      <div class="name">5. 하린</div>
-      <div class="desc">포니 · 한복</div>
-    </div>
-
   </div>
+
+  <!-- 2. 상단 HUD -->
+  <div id="hud" class="hidden relative z-30 bg-white/95 border-b-2 border-pink-200 px-3 py-2 flex flex-col gap-1.5 shrink-0">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div id="hud-avatar" class="w-10 h-10 rounded-2xl bg-pink-100 border-2 border-pink-300 flex items-center justify-center overflow-hidden shrink-0"></div>
+        <div class="min-w-0 leading-tight">
+          <div class="flex items-center gap-1">
+            <span id="hud-name" class="text-sm text-pink-600 truncate">딸기공주</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-600">☀️맑음</span>
+          </div>
+          <div id="hud-progress" class="text-xs text-purple-600">🗼 0 / 1,000계단</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="bg-amber-100 border-2 border-amber-300 rounded-full px-2.5 py-1 text-sm text-amber-700 flex items-center gap-1">
+          <span>💰</span><span id="hud-coins">500</span>
+        </div>
+        <button id="btn-tts" type="button" class="w-8 h-8 rounded-full bg-purple-100 border-2 border-purple-300 text-sm flex items-center justify-center">🔊</button>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1 overflow-x-auto hide-scroll pb-0.5">
+      <button onclick="openModal('modal-chars')" class="shrink-0 px-2.5 py-1 rounded-full bg-pink-100 border border-pink-300 text-[11px] text-pink-700">👧 캐릭터(20)</button>
+      <button onclick="openModal('modal-closet')" class="shrink-0 px-2.5 py-1 rounded-full bg-purple-100 border border-purple-300 text-[11px] text-purple-700">👗 옷장(300)</button>
+      <button onclick="openModal('modal-weapons')" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-[11px] text-amber-700">🪄 무기</button>
+      <button onclick="openModal('modal-pets')" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-[11px] text-emerald-700">🐱 펫</button>
+      <button onclick="openModal('modal-ghosts')" class="shrink-0 px-2.5 py-1 rounded-full bg-indigo-100 border border-indigo-300 text-[11px] text-indigo-700">👻 도감(<span id="hud-ghost-cnt">0</span>/20)</button>
+      <button onclick="openModal('modal-cards')" class="shrink-0 px-2.5 py-1 rounded-full bg-rose-100 border border-rose-300 text-[11px] text-rose-700">🃏 카드(<span id="hud-card-cnt">0</span>/20)</button>
+      <button onclick="goStage('ocean')" class="shrink-0 px-2.5 py-1 rounded-full bg-sky-500 text-white text-[11px] shadow">🌊 바다</button>
+    </div>
+  </div>
+
+  <!-- 3. 귀신 7초 경고 바 -->
+  <div id="ghost-bar" class="hidden absolute top-[104px] left-2 right-2 z-40 bg-purple-900/95 text-white rounded-2xl border-2 border-yellow-300 p-2 shadow-xl">
+    <div class="flex items-center justify-between text-xs mb-1">
+      <div class="flex items-center gap-1.5">
+        <span id="ghost-emoji" class="text-xl">👻</span>
+        <span id="ghost-name" class="text-yellow-300">장난 귀신</span>
+        <span id="ghost-hp" class="text-[11px] text-pink-200">(HP 1/1)</span>
+      </div>
+      <span id="ghost-timer-text" class="text-sm text-yellow-300 font-bold">⏰ 7.0초</span>
+    </div>
+    <div class="w-full h-2.5 bg-purple-950 rounded-full overflow-hidden">
+      <div id="ghost-timer-fill" class="h-full bg-gradient-to-r from-red-500 via-yellow-400 to-emerald-400 transition-all duration-100" style="width:100%"></div>
+    </div>
+  </div>
+
+  <!-- 4. 메인 스테이지 -->
+  <div id="stage-area" class="relative flex-1 overflow-hidden min-h-0">
+
+    <!-- 타워 -->
+    <div id="stage-tower" class="absolute inset-0 flex flex-col justify-end" style="background: linear-gradient(180deg,#bae6fd 0%,#fce7f3 55%,#fef3c7 100%);">
+      <div class="absolute top-2 left-1/2 -translate-x-1/2 z-20 bg-white/90 px-3 py-1 rounded-full text-xs text-pink-600 shadow whitespace-nowrap">
+        🍓 점프해서 1,000계단 하늘 바다로 가요!
+      </div>
+      <div id="tower-platforms" class="absolute inset-0 pointer-events-none"></div>
+      <div id="flying-bonus" class="hidden absolute z-30 text-3xl cursor-pointer animate-bounce" onclick="claimFlyingBonus()">🌟</div>
+      <div id="tower-ghost" class="hidden absolute z-30 text-5xl cursor-pointer" onclick="attackGhost()">👻</div>
+
+      <div id="tower-player" class="absolute z-20 transition-all duration-200" style="left:50%; bottom:126px; transform:translateX(-50%);">
+        <div id="bubble-tower" class="speech-bubble hidden">와아~ 올라간다!</div>
+        <div id="tower-player-svg" class="w-24 h-28"></div>
+      </div>
+      <div id="tower-pet" class="absolute z-10 text-3xl anim-float" style="left:18%; bottom:148px;">🐱</div>
+
+      <div class="relative z-30 bg-white/95 border-t-2 border-pink-200 p-2.5 safe-bottom flex flex-col gap-2 shrink-0">
+        <button id="btn-jump" onclick="doJump()" class="btn-3d w-full py-3 rounded-2xl bg-emerald-500 text-white text-xl shadow-[0_5px_0_#059669]">
+          🦘 점프! (위로 이동)
+        </button>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button onclick="sellJam()" class="btn-3d py-2 rounded-xl bg-pink-500 text-white text-xs shadow-[0_3px_0_#db2777]">🍓 +<span id="jam-val">50</span></button>
+          <button onclick="upgradeJam()" class="btn-3d py-2 rounded-xl bg-amber-400 text-amber-950 text-xs shadow-[0_3px_0_#d97706]">업(<span id="jam-up-cost">300</span>)</button>
+          <button onclick="openModal('modal-airport')" class="btn-3d py-2 rounded-xl bg-indigo-500 text-white text-xs shadow-[0_3px_0_#4338ca]">✈️ 공항</button>
+          <button onclick="attackGhost()" class="btn-3d py-2 rounded-xl bg-purple-500 text-white text-xs shadow-[0_3px_0_#7e22ce]">⚔️ 공격</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 바다 -->
+    <div id="stage-ocean" class="hidden absolute inset-0" style="background: linear-gradient(180deg,#38bdf8 0%,#0ea5e9 40%,#0284c7 100%);">
+      <div class="absolute top-2 left-2 right-2 z-20 flex items-center justify-between bg-white/85 rounded-2xl px-3 py-1.5 text-xs text-sky-700 shadow">
+        <span>🐟 물고기를 누르면 헤엄쳐 가서 잡아요!</span>
+        <span class="text-amber-600 font-bold">어획: <span id="ocean-fish-cnt">0</span></span>
+      </div>
+
+      <div id="ocean-fishes" class="absolute inset-0"></div>
+      <div id="ocean-ghost" class="hidden absolute z-30 text-5xl cursor-pointer" onclick="attackGhost()">👻</div>
+
+      <div id="ocean-player" class="absolute z-20 is-swimming pointer-events-none" style="left:50%; top:55%; transform:translate(-50%,-50%); transition: left 0.45s cubic-bezier(.22,1,.36,1), top 0.45s cubic-bezier(.22,1,.36,1);">
+        <div id="bubble-ocean" class="speech-bubble hidden">어푸어푸~ 잡으러 간다!</div>
+        <div id="ocean-player-svg" class="w-24 h-28"></div>
+      </div>
+
+      <div class="absolute bottom-2 left-2 right-2 z-30 safe-bottom grid grid-cols-4 gap-1.5">
+        <button onclick="goStage('tower')" class="btn-3d py-2.5 rounded-xl bg-pink-500 text-white text-xs shadow-[0_3px_0_#db2777]">🗼 타워</button>
+        <button onclick="openModal('modal-market')" class="btn-3d py-2.5 rounded-xl bg-amber-400 text-amber-950 text-xs shadow-[0_3px_0_#d97706]">🏪 시장</button>
+        <button onclick="openModal('modal-airport')" class="btn-3d py-2.5 rounded-xl bg-indigo-500 text-white text-xs shadow-[0_3px_0_#4338ca]">✈️ 공항</button>
+        <button onclick="attackGhost()" class="btn-3d py-2.5 rounded-xl bg-purple-600 text-white text-xs shadow-[0_3px_0_#6b21a8]">⚔️ 공격</button>
+      </div>
+    </div>
+
+    <!-- 해외 20개국 여행 -->
+    <div id="stage-travel" class="hidden absolute inset-0 flex flex-col">
+      <div id="travel-scenery" class="relative flex-1 overflow-hidden min-h-0">
+        <div class="absolute top-2 left-2 right-2 z-20 flex items-center justify-between bg-white/90 rounded-2xl px-3 py-1.5 text-xs shadow">
+          <span id="travel-country-title" class="text-pink-600 font-bold">🇯🇵 일본 여행 중</span>
+          <div class="flex gap-1">
+            <button onclick="goStage('tower')" class="px-2 py-0.5 rounded-full bg-pink-500 text-white text-[11px]">🗼 타워</button>
+            <button onclick="openModal('modal-airport')" class="px-2 py-0.5 rounded-full bg-indigo-500 text-white text-[11px]">✈️ 공항</button>
+          </div>
+        </div>
+        <div id="travel-landmark" class="absolute top-14 left-1/2 -translate-x-1/2 text-7xl opacity-80 pointer-events-none">🗻</div>
+        <div id="travel-ghost" class="hidden absolute z-30 text-5xl cursor-pointer" onclick="attackGhost()">👻</div>
+        <div id="travel-player" class="absolute z-20 is-walking bottom-4 transition-all duration-300" style="left:50%; transform:translateX(-50%);">
+          <div id="bubble-travel" class="speech-bubble hidden">와~ 맛있는 냄새!</div>
+          <div id="travel-player-svg" class="w-20 h-24"></div>
+        </div>
+      </div>
+      <div class="h-[46%] bg-white border-t-4 border-pink-300 flex flex-col safe-bottom shrink-0">
+        <div class="px-3 py-1.5 bg-pink-50 flex items-center justify-between text-xs text-pink-700 border-b border-pink-200">
+          <span>🍽️ 유명 식당 20곳 (클릭해서 식사)</span>
+          <button onclick="attackGhost()" class="px-2.5 py-0.5 rounded-full bg-purple-500 text-white text-[11px]">⚔️ 귀신공격</button>
+        </div>
+        <div id="travel-restaurants" class="flex-1 overflow-y-auto p-2 grid grid-cols-2 gap-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 모달들 ========== -->
+  <div id="modal-chars" class="hidden absolute inset-0 z-50 bg-black/50 flex items-center justify-center p-3">
+    <div class="bg-white w-full max-h-[85%] rounded-3xl border-4 border-pink-300 flex flex-col overflow-hidden">
+      <div class="p-3 bg-pink-100 flex justify-between items-center">
+        <span class="text-lg text-pink-600">👧 캐릭터 20명</span>
+        <button onclick="closeModal('modal-chars')" class="text-xl px-2">✖</button>
+      </div>
+      <div id="list-chars" class="p-3 overflow-y-auto grid grid-cols-4 gap-2"></div>
+    </div>
+  </div>
+
+  <div id="modal-closet" class="hidden absolute inset-0 z-50 bg-black/50 flex items-center justify-center p-3">
+    <div class="bg-white w-full h-[88%] rounded-3xl border-4 border-purple-300 flex flex-col overflow-hidden">
+      <div class="p-3 bg-purple-100 flex justify-between items-center">
+        <span class="text-lg text-purple-700">👗 옷장 (총 300종)</span>
+        <button onclick="closeModal('modal-closet')" class="text-xl px-2">✖</button>
+      </div>
+      <div class="flex items-center gap-3 p-2.5 bg-purple-50 border-b border-purple-200">
+        <div id="closet-preview" class="w-20 h-24 bg-white rounded-2xl border-2 border-purple-200 flex items-center justify-center shrink-0"></div>
+        <div class="flex-1 flex flex-col gap-1.5">
+          <div class="flex gap-1">
+            <button id="tab-outfit" onclick="setClosetTab('outfit')" class="flex-1 py-1.5 rounded-xl bg-purple-500 text-white text-xs">의상(150)</button>
+            <button id="tab-acc" onclick="setClosetTab('acc')" class="flex-1 py-1.5 rounded-xl bg-white border border-purple-300 text-purple-700 text-xs">소품(150)</button>
+          </div>
+          <input id="closet-search" oninput="renderCloset()" type="text" placeholder="이름 검색 (예: 프릴, 한복)"
+            class="w-full px-2.5 py-1 rounded-xl border border-purple-200 text-xs focus:outline-none" />
+        </div>
+      </div>
+      <div id="list-closet" class="flex-1 p-2 overflow-y-auto grid grid-cols-3 gap-1.5"></div>
+    </div>
+  </div>
+
+  <div id="modal-weapons" class="hidden absolute inset-0 z-50 bg-black/50 flex items-center justify-center p-3">
+    <div class="bg-white w-full max-h-[80%] rounded-3xl border-4 border-amber-300 flex flex-col overflow-hidden">
+      <div class="p-3 bg-amber-100 flex justify-between items-center"><span class="text-lg text-amber-800">🪄 무기 상점</span><button onclick="closeModal('modal-weapons')" class="text-xl px-2">✖</button></div>
+      <div id="list-weapons" class="p-3 overflow-y-auto flex flex-col gap-2"></div>
+    </div>
+  </div>
+
+  <div id="modal-pets" class="hidden absolute inset-0 z-50 bg-black/50 flex items-center justify-center p-3">
+    <div class="bg-white w-full max-h-[80%] rounded-3xl border-4 border-emerald-300 flex flex-col overflow-hidden">
+      <div class="p-3 bg-emerald-100 flex justify-between items-center"><span class="text-lg text-emerald-700">🐱 반려친구(펫)</span><button onclick="closeModal('modal-pets')" class="text-xl px-2">✖</button></div>
+      <div id="list-pets" class="p-3 overflow-y-auto flex flex-col gap-2"></div>
+    </div>
+  </div>
+
+  <div id="modal-ghosts" class="hidden absolute inset-0 z-50 bg-black/50 flex items-center justify-center p-3">
+    <div class="bg-white w-full max-h-[82%] rounded-3xl border-4 border-indigo-300 flex flex-col overflow-hidden">
+      <div class="p-3 bg-indigo-100 flex justify-between items-center"><span class="text-lg text-indigo-700">👻 귀신 도감 (20종)</span><button onclick="closeModal('modal-ghosts')" class="text-xl px-2">✖</button></div>
+      <div id="list-ghosts" class="p-3 overflow-y-auto grid grid-cols-4 gap-2"></div>
+    </div>
+  </div>
+
+  <div id="modal-cards" class="hidden absolute inset-0 z-50 bg-black/50 flex items-center justify-center p-3">
+    <div class="bg-white w-full max-h-[82%] rounded-3xl border-4 border-rose-300 flex flex-col overflow-hidden">
+      <div class="p-3 bg-rose-100 flex justify-between items-center"><span class="text-lg text-rose-700">🃏 랜덤 카드 (최대 20장)</span><button onclick="closeModal('modal-cards')" class="text-xl px-2">✖</button></div>
+      <div id="list-cards" class="p-3 overflow-y-auto grid grid-cols-2 gap-2"></div>
+    </div>
+  </div>
+
+  <div id="modal-market" class="hidden absolute inset-0 z-50 bg-black/50 flex items-center justify-center p-3">
+    <div class="bg-white w-full rounded-3xl border-4 border-amber-300 p-4 text-center">
+      <div class="text-4xl mb-1">🏪🐟</div>
+      <h3 class="text-xl text-amber-700 mb-2">해안가 물고기 시장</h3>
+      <p class="text-sm text-gray-600 mb-3">잡은 물고기 <b id="market-cnt" class="text-sky-600">0</b>마리 (가치: <b id="market-val" class="text-amber-600">0</b> 코인)</p>
+      <button onclick="sellAllFish()" class="btn-3d w-full py-3 rounded-2xl bg-amber-400 text-amber-950 text-lg shadow-[0_4px_0_#d97706] mb-2">💰 모두 팔기</button>
+      <button onclick="closeModal('modal-market')" class="w-full py-2 rounded-2xl bg-gray-100 text-gray-600 text-sm">닫기</button>
+    </div>
+  </div>
+
+  <div id="modal-airport" class="hidden absolute inset-0 z-50 bg-black/50 flex items-center justify-center p-3">
+    <div class="bg-white w-full h-[85%] rounded-3xl border-4 border-sky-400 flex flex-col overflow-hidden">
+      <div class="p-3 bg-sky-100 flex justify-between items-center"><span class="text-lg text-sky-700">✈️ 해외 공항 (20개국)</span><button onclick="closeModal('modal-airport')" class="text-xl px-2">✖</button></div>
+      <div id="list-countries" class="flex-1 p-2.5 overflow-y-auto grid grid-cols-2 gap-2"></div>
+    </div>
+  </div>
+
+  <div id="modal-gameover" class="hidden absolute inset-0 z-[60] bg-black/70 flex items-center justify-center p-5">
+    <div class="bg-white w-full rounded-3xl border-4 border-red-400 p-6 text-center anim-pop">
+      <div class="text-6xl mb-2">👻😭</div>
+      <h2 class="text-3xl text-red-500 mb-1">게임 오버!</h2>
+      <p class="text-sm text-gray-600 mb-4">7초 안에 귀신을 무찌르지 못했어요!</p>
+      <button onclick="reviveGame()" class="btn-3d w-full py-3 rounded-2xl bg-emerald-500 text-white text-lg shadow-[0_4px_0_#059669] mb-2">💖 1,000코인으로 부활하기</button>
+      <button onclick="restartFromZero()" class="btn-3d w-full py-2.5 rounded-2xl bg-pink-500 text-white text-base shadow-[0_4px_0_#db2777]">🔄 처음부터 다시 도전</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MAX_STAIRS = 1000, GHOST_TIME_LIMIT = 7.0, MAX_CARDS_PER_SESSION = 20;
+
+const CHARS = [
+  {n:'하윤',h:'#2b1e16',s:'#ffe5d4',eye:'#3b82f6',hair:'twintail'},
+  {n:'서아',h:'#6d3b2e',s:'#fff0e5',eye:'#10b981',hair:'wave'},
+  {n:'지우',h:'#18181b',s:'#ffd7ba',eye:'#8b5cf6',hair:'bob'},
+  {n:'민서',h:'#a855f7',s:'#fff2e8',eye:'#ec4899',hair:'pony'},
+  {n:'유나',h:'#eab308',s:'#ffebd9',eye:'#0ea5e9',hair:'braid'},
+  {n:'채원',h:'#451a03',s:'#ffd9c0',eye:'#f43f5e',hair:'bun'},
+  {n:'다은',h:'#f472b6',s:'#fff1e6',eye:'#6366f1',hair:'half'},
+  {n:'소율',h:'#334155',s:'#ffd4b8',eye:'#14b8a6',hair:'curl'},
+  {n:'나연',h:'#92400e',s:'#ffe4cf',eye:'#d97706',hair:'twintail'},
+  {n:'아린',h:'#38bdf8',s:'#fff3ea',eye:'#2563eb',hair:'wave'},
+  {n:'연우',h:'#1e293b',s:'#ffe8d6',eye:'#e11d48',hair:'bob'},
+  {n:'시은',h:'#be185d',s:'#ffd9c4',eye:'#7c3aed',hair:'pony'},
+  {n:'예린',h:'#f59e0b',s:'#ffefe0',eye:'#059669',hair:'braid'},
+  {n:'수아',h:'#0d9488',s:'#ffe3cf',eye:'#db2777',hair:'bun'},
+  {n:'지민',h:'#4c1d95',s:'#fff0e5',eye:'#f59e0b',hair:'half'},
+  {n:'혜원',h:'#e11d48',s:'#ffd6bd',eye:'#0284c7',hair:'curl'},
+  {n:'보민',h:'#15803d',s:'#ffebd9',eye:'#c026d3',hair:'twintail'},
+  {n:'가은',h:'#7c2d12',s:'#ffd8c2',eye:'#4f46e5',hair:'wave'},
+  {n:'서현',h:'#0369a1',s:'#fff2e8',eye:'#e11d48',hair:'bob'},
+  {n:'주아',h:'#ea580c',s:'#ffe2ce',eye:'#0891b2',hair:'pony'}
+];
+
+const OUTFIT_STYLES = ['frill','sailor','hood','overall','hanbok','fairy','apron','skirt','cape','knit'];
+const OUTFIT_COLORS = ['#ff5c93','#a855f7','#38bdf8','#34d399','#fbbf24','#fb7185','#818cf8','#2dd4bf','#f472b6','#fb923c'];
+const OUTFIT_ADJS = ['딸기','별빛','무지개','사탕','구름','마법','하늘','솜사탕','요정','달빛','꽃잎','리본','하트','꿀벌','체리'];
+const OUTFIT_TYPES = ['프릴드레스','세일러복','후드티','멜빵치마','한복','요정옷','앞치마','치마','망토','니트'];
+const OUTFITS = [];
+for (let i=0, id=0; i<OUTFIT_ADJS.length; i++) {
+  for (let j=0; j<OUTFIT_TYPES.length; j++, id++) {
+    OUTFITS.push({ id, name:`${OUTFIT_ADJS[i]} ${OUTFIT_TYPES[j]}`, color:OUTFIT_COLORS[(i+j)%OUTFIT_COLORS.length], sub:OUTFIT_COLORS[(i*3+j+2)%OUTFIT_COLORS.length], style:OUTFIT_STYLES[j] });
+  }
+}
+const ACC_EMOJIS = ['🎀','👑','🌸','🐱','🦋','⭐','🎩','🧢','💎','🍓','🍭','🌈','🎧','🦄','🍀'];
+const ACC_TYPES = ['리본','왕관','꽃핀','머리띠','날개','별핀','모자','선글라스','목걸이','가방'];
+const ACCS = [];
+for (let i=0, id=0; i<15; i++) {
+  for (let j=0; j<10; j++, id++) ACCS.push({ id, name:`${OUTFIT_ADJS[i]} ${ACC_TYPES[j]}`, emoji:ACC_EMOJIS[i] });
+}
+
+const GHOSTS = [
+  {n:'꼬마 유령',e:'👻'},{n:'수박 귀신',e:'🍉'},{n:'졸린 유령',e:'😪'},{n:'사탕 도깨비',e:'👹'},{n:'구름 귀신',e:'☁️'},
+  {n:'보라 박쥐',e:'🦇'},{n:'거미 요괴',e:'🕷️'},{n:'호박 귀신',e:'🎃'},{n:'안경 유령',e:'🤓'},{n:'얼음 귀신',e:'🥶'},
+  {n:'불꽃 도깨비',e:'🔥'},{n:'달밤 유령',e:'🌙'},{n:'버섯 요괴',e:'🍄'},{n:'해골 친구',e:'💀'},{n:'문어 귀신',e:'🐙'},
+  {n:'초콜릿 괴물',e:'🍫'},{n:'번개 유령',e:'⚡'},{n:'왕관 귀신',e:'👑'},{n:'무지개 요괴',e:'🌈'},{n:'대장 마왕',e:'😈'}
+];
+const WEAPONS = [
+  {id:0,n:'장난감 물총',e:'🔫',pow:1,cost:0},{id:1,n:'딸기 요술봉',e:'🪄',pow:2,cost:1200},
+  {id:2,n:'별빛 해머',e:'🔨',pow:3,cost:4000},{id:3,n:'무지개 검',e:'🗡️',pow:5,cost:10000},{id:4,n:'우주 광선총',e:'⚡',pow:8,cost:25000}
+];
+const PETS = [
+  {id:0,n:'치즈 고양이',e:'🐱',cost:0},{id:1,n:'하얀 토끼',e:'🐰',cost:1500},
+  {id:2,n:'아기 시바',e:'🐶',cost:3500},{id:3,n:'작은 요정',e:'🧚',cost:8000},{id:4,n:'아기 드래곤',e:'🐉',cost:18000}
+];
+const COUNTRIES = [
+  {n:'일본',f:'🇯🇵',l:'🗻',bg:'#ffe4e6',t:12000,foods:['스시','라멘','타코야끼','우동','돈카츠','오코노미야끼','텐동','소바','규동','야키토리','말차아이스크림','당고','모찌','크레페','카레라이스','교자','가라아게','붕어빵','오니기리','푸딩']},
+  {n:'프랑스',f:'🇫🇷',l:'🗼',bg:'#fef3c7',t:25000,foods:['크루아상','마카롱','크레페','바게트','에스카르고','라따뚜이','양파수프','부야베스','뵈프부르기뇽','키슈','몽블랑','에클레어','까눌레','밀푀유','그라탱','갈레트','타르트','프렌치토스트','스테이크','치즈퐁듀']},
+  {n:'이탈리아',f:'🇮🇹',l:'🏛️',bg:'#dcfce7',t:24000,foods:['마르게리타 피자','까르보나라','젤라또','티라미수','라자냐','리조또','뇨끼','아란치니','브루스케타','파니니','페투치네','봉골레','칼조네','카프리제','포카치아','판나코타','카놀리','에스프레소','프로슈토','티본스테이크']},
+  {n:'미국',f:'🇺🇸',l:'🗽',bg:'#dbeafe',t:28000,foods:['치즈버거','핫도그','뉴욕피자','BBQ립','팬케이크','도넛','애플파이','클램차우더','맥앤치즈','버팔로윙','스테이크','브라우니','컵케이크','베이글','타코','칠리치즈프라이','랍스터롤','밀크셰이크','와플','시저샐러드']},
+  {n:'태국',f:'🇹🇭',l:'🛕',bg:'#fef9c3',t:15000,foods:['팟타이','똠얌꿍','망고밥','그린커리','솜땀','쌀국수','푸팟퐁커리','무삥','로띠','코코넛아이스크림','모닝글로리','카우팟','팟씨유','사떼','카오소이','돼지갈비국수','춘권','파인애플밥','차옌','바나나로띠']},
+  {n:'스위스',f:'🇨🇭',l:'🏔️',bg:'#e0f2fe',t:32000,foods:['치즈퐁듀','라클렛','뢰스티','스위스초콜릿','취리히송아지','비르허뮤즐리','알플러마그로넨','미트파이','프레첼','소시지','애플슈트루델','호두타르트','머랭','브라트부르스트','치즈토스트','감자그라탱','송어구이','허브티','밀크초코','생크림케이크']},
+  {n:'한국',f:'🇰🇷',l:'🏯',bg:'#fce7f3',t:10000,foods:['떡볶이','비빔밥','불고기','삼겹살','김치찌개','잡채','냉면','치킨','호떡','붕어빵','김밥','순두부찌개','갈비탕','파전','칼국수','수제비','팥빙수','달고나','닭강정','약과']},
+  {n:'영국',f:'🇬🇧',l:'🎡',bg:'#e2e8f0',t:26000,foods:['피시앤칩스','애프터눈티','스콘','선데이로스트','미트파이','셰퍼드파이','풀브렉퍼스트','요크셔푸딩','뱅거스앤매시','토드인더홀','크럼펫','쇼트브레드','트라이플','스티키토피푸딩','로스트비프','커리','소시지롤','버터쿠키','레몬커드','홍차']},
+  {n:'스페인',f:'🇪🇸',l:'🏰',bg:'#ffedd5',t:25000,foods:['파에야','츄러스','감바스','하몽','타파스','가스파초','또르띠야','크로켓','빠따따스브라바스','상그리아주스','칼라마리','엠파나다','플랑','뚜론','판콘토마테','알본디가스','문어구이','아로스네그로','엔사이마다','레몬케이크']},
+  {n:'독일',f:'🇩🇪',l:'🍺',bg:'#f3f4f6',t:23000,foods:['슈니첼','학센','소시지','프레첼','커리부르스트','감자샐러드','자우어크라우트','블랙포레스트케이크','애플슈트루델','마울타셴','슈페츨레','팬케이크','글뤼바인','리버케제','뢰베르','롤라덴','브레첼샌드','감자전','바움쿠헨','치즈케이크']},
+  {n:'중국',f:'🇨🇳',l:'🐉',bg:'#fee2e2',t:14000,foods:['딤섬','샤오롱바오','마라탕','베이징덕','짜장면','짬뽕','탕수육','마파두부','깐풍기','볶음밥','훠궈','만두','탕후루','월병','에그타르트','우육면','동파육','양꼬치','꿔바로우','유린기']},
+  {n:'베트남',f:'🇻🇳',l:'🏮',bg:'#dcfce7',t:13000,foods:['쌀국수','반미','분짜','월남쌈','반쎄오','분보후에','짜조','까오러우','미꽝','콤땀','에그커피','연유커피','망고스무디','모닝글로리','해산물볶음밥','닭고기죽','반꾸온','껌승','째','코코넛커피']},
+  {n:'호주',f:'🇦🇺',l:'🦘',bg:'#fef3c7',t:29000,foods:['미트파이','파블로바','래밍턴','스테이크','피시앤칩스','브런치토스트','아보카도토스트','버거','플랫화이트','치킨파르미','소시지시즐','팀탐','베지마이트','새우바베큐','피시타코','치즈플래터','과일볼','아이싱도넛','망고타르트','머핀']},
+  {n:'캐나다',f:'🇨🇦',l:'🍁',bg:'#fee2e2',t:27000,foods:['푸틴','메이플팬케이크','비버테일','나나이모바','랍스터롤','훈제연어','몬트리올베이글','버터타르트','스플릿피수프','스테이크','피자','시저음료','사과파이','치즈케이크','아이스와인젤리','감자튀김','치킨윙','브라우니','핫초코','머핀']},
+  {n:'멕시코',f:'🇲🇽',l:'🌵',bg:'#fef9c3',t:26000,foods:['타코','부리또','퀘사디아','나초','과카몰리','엔칠라다','파히타','츄러스','엘로떼','타말레','치미창가','포졸레','세비체','플랑','토르타','살사칩','트레스레체스','아구아프레스카','케소','초코무스']},
+  {n:'브라질',f:'🇧🇷',l:'🌴',bg:'#dcfce7',t:30000,foods:['슈하스코','페이조아다','아사이볼','파우지케이주','코시냐','브리가데이루','파스텔','무케카','타피오카','피카냐','아카라제','바타파','푸징','망고주스','코코넛워터','치즈빵','소고기꼬치','튀김만두','바나나구이','커피']},
+  {n:'이집트',f:'🇪🇬',l:'🔺',bg:'#fef3c7',t:22000,foods:['코샤리','팔라펠','샤와르마','케밥','후무스','피타빵','바클라바','쿠나파','몰로키아','타메이아','하맘마흐시','풀메다메스','움알리','망고주스','사탕수수주스','렌틸수프','구운가지','야채구이','히비스커스티','대추야자']},
+  {n:'튀르키예',f:'🇹🇷',l:'🎈',bg:'#ffedd5',t:23000,foods:['케밥','바클라바','카이막','로쿰','돈두르마','피데','시미트','메네멘','라흐마준','쾨프테','돌마','만트','뵈렉','렌틸수프','차이홍차','석류주스','아르얀','피스타치오','수틀라츠','터키쉬커피']},
+  {n:'인도',f:'🇮🇳',l:'🕌',bg:'#fef9c3',t:19000,foods:['버터치킨','난','탄두리치킨','비리야니','사모사','팔락파니르','치킨티카','달마크니','도사','이드리','라씨','짜이','굴랍자문','차나마살라','알루고비','파니푸리','케바브','망고라씨','카레밥','코르마']},
+  {n:'그리스',f:'🇬🇷',l:'🏛️',bg:'#e0f2fe',t:26000,foods:['수블라키','기로스','무사카','그릭샐러드','그릭요거트','차지키','바클라바','스파나코피타','돌마데스','칼라마리','문어구이','레몬치킨','치즈파이','피타빵','올리브','꿀도넛','갈락토부레코','프레페','오렌지파이','그릴새우']}
+];
+
+const defaultState = {
+  name:'딸기공주', coins:500, stairs:0, jamVal:50, jamCost:300,
+  charIdx:0, outfitIdx:0, accIdx:0, weaponIdx:0, petIdx:0,
+  ownedWeapons:[0], ownedPets:[0], caughtGhosts:[],
+  fishCnt:0, sessionCards:[], countryIdx:0, hiding:false
+};
+let S = { ...defaultState };
+let currentStage='tower', ttsEnabled=true, activeGhost=null, ghostTimeLeft=0, ghostInterval=null, fishTimer=null, currentExpr='happy';
+
+function saveGame(){ try{ localStorage.setItem('jamTowerV2', JSON.stringify(S)); }catch(e){} }
+function loadGame(){ try{ const r=localStorage.getItem('jamTowerV2'); return r?JSON.parse(r):null; }catch(e){ return null; } }
+
+function speak(text, expr='happy'){
+  currentExpr=expr; renderAllPlayers();
+  const bId = currentStage==='tower'?'bubble-tower':(currentStage==='ocean'?'bubble-ocean':'bubble-travel');
+  const b = document.getElementById(bId);
+  if(b){ b.textContent=text; b.classList.remove('hidden'); clearTimeout(b._t); b._t=setTimeout(()=>b.classList.add('hidden'),2500); }
+  if(ttsEnabled && 'speechSynthesis' in window){
+    try{ window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='ko-KR'; u.rate=1.15; u.pitch=1.35; window.speechSynthesis.speak(u); }catch(e){}
+  }
+}
+
+function getOutfitMiniSVG(o){
+  return `<svg viewBox="0 0 60 50" class="w-9 h-8 mx-auto">
+    <path d="M14 14 L24 8 L36 8 L46 14 L52 44 L8 44 Z" fill="${o.color}" stroke="#fff" stroke-width="2"/>
+    <path d="M22 14 L30 24 L38 14" fill="${o.sub}"/>
+  </svg>`;
+}
+
+function getCharSVG(charIdx, outfitIdx, accIdx, expr='happy'){
+  const c = CHARS[charIdx] || CHARS[0];
+  const o = OUTFITS[outfitIdx] || OUTFITS[0];
+  const a = ACCS[accIdx] || ACCS[0];
+
+  let backHair = `<circle cx="50" cy="36" r="23" fill="${c.h}"/>`;
+  if(c.hair==='twintail') backHair += `<circle cx="24" cy="40" r="12" fill="${c.h}"/><circle cx="76" cy="40" r="12" fill="${c.h}"/>`;
+  else if(c.hair==='wave') backHair += `<path d="M26 34 Q18 65 30 92 L70 92 Q82 65 74 34 Z" fill="${c.h}"/>`;
+  else if(c.hair==='bob') backHair += `<path d="M29 36 Q29 70 50 70 Q71 70 71 36 Z" fill="${c.h}"/>`;
+  else if(c.hair==='pony') backHair += `<path d="M64 26 Q88 22 84 56 Q72 46 64 38 Z" fill="${c.h}"/>`;
+  else if(c.hair==='braid') backHair += `<rect x="23" y="42" width="10" height="36" rx="5" fill="${c.h}"/><rect x="67" y="42" width="10" height="36" rx="5" fill="${c.h}"/>`;
+  else if(c.hair==='bun') backHair += `<circle cx="50" cy="14" r="11" fill="${c.h}"/>`;
+  else if(c.hair==='half') backHair += `<path d="M28 36 L25 84 L75 84 L72 36 Z" fill="${c.h}"/>`;
+  else backHair += `<circle cx="26" cy="44" r="10" fill="${c.h}"/><circle cx="74" cy="44" r="10" fill="${c.h}"/><circle cx="30" cy="64" r="9" fill="${c.h}"/><circle cx="70" cy="64" r="9" fill="${c.h}"/>`;
+
+  let outfitSVG = `<path d="M33 57 L67 57 L76 88 L24 88 Z" fill="${o.color}" stroke="#fff" stroke-width="2"/>`;
+  if(o.style==='sailor') outfitSVG = `<path d="M33 57 L67 57 L73 86 L27 86 Z" fill="#fff" stroke="${o.color}" stroke-width="3"/><polygon points="36,57 64,57 50,74" fill="${o.color}"/>`;
+  else if(o.style==='hood') outfitSVG = `<rect x="31" y="57" width="38" height="30" rx="12" fill="${o.color}" stroke="#fff" stroke-width="2"/><circle cx="50" cy="73" r="6" fill="${o.sub}"/>`;
+  else if(o.style==='overall') outfitSVG = `<path d="M32 64 L68 64 L75 89 L25 89 Z" fill="${o.color}" stroke="#fff" stroke-width="2"/><rect x="37" y="55" width="6" height="14" fill="${o.color}"/><rect x="57" y="55" width="6" height="14" fill="${o.color}"/>`;
+  else if(o.style==='hanbok') outfitSVG = `<path d="M34 57 L66 57 L84 94 L16 94 Z" fill="${o.sub}" stroke="#fff" stroke-width="2"/><rect x="33" y="57" width="34" height="13" rx="4" fill="${o.color}"/>`;
+  else if(o.style==='fairy') outfitSVG = `<ellipse cx="22" cy="68" rx="13" ry="7" transform="rotate(-20 22 68)" fill="#e0f2fe" opacity="0.85"/><ellipse cx="78" cy="68" rx="13" ry="7" transform="rotate(20 78 68)" fill="#e0f2fe" opacity="0.85"/><path d="M34 57 L66 57 L79 88 L21 88 Z" fill="${o.color}"/>`;
+  else if(o.style==='apron') outfitSVG = `<path d="M33 57 L67 57 L71 86 L29 86 Z" fill="#fff" stroke="${o.color}" stroke-width="2"/><path d="M38 66 L62 66 L66 88 L34 88 Z" fill="${o.color}"/>`;
+  else if(o.style==='cape') outfitSVG = `<path d="M30 57 L70 57 L86 92 L14 92 Z" fill="${o.color}" stroke="${o.sub}" stroke-width="2"/>`;
+
+  let eyes = `<circle cx="42" cy="41" r="3.4" fill="${c.eye}"/><circle cx="58" cy="41" r="3.4" fill="${c.eye}"/><circle cx="41" cy="40" r="1.2" fill="#fff"/><circle cx="57" cy="40" r="1.2" fill="#fff"/>`;
+  let mouth = `<path d="M45 49 Q50 54 55 49" stroke="#e11d48" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  if(expr==='surprised'){ eyes=`<circle cx="42" cy="41" r="4.3" fill="${c.eye}"/><circle cx="58" cy="41" r="4.3" fill="${c.eye}"/>`; mouth=`<circle cx="50" cy="50" r="3.8" fill="#e11d48"/>`; }
+  else if(expr==='angry'){ eyes=`<path d="M37 36 L46 40" stroke="#222" stroke-width="2.2"/><path d="M63 36 L54 40" stroke="#222" stroke-width="2.2"/><circle cx="42" cy="42" r="3" fill="${c.eye}"/><circle cx="58" cy="42" r="3" fill="${c.eye}"/>`; mouth=`<path d="M45 51 Q50 47 55 51" stroke="#e11d48" stroke-width="2" fill="none"/>`; }
+  else if(expr==='love'){ eyes=`<text x="35" y="44" font-size="11">💖</text><text x="53" y="44" font-size="11">💖</text>`; }
+  else if(expr==='wink'){ eyes=`<path d="M37 41 Q42 37 47 41" stroke="#222" stroke-width="2.2" fill="none"/><circle cx="58" cy="41" r="3.4" fill="${c.eye}"/>`; }
+
+  return `<svg viewBox="0 0 100 115" class="w-full h-full overflow-visible">
+    <g class="leg-l"><rect x="38" y="80" width="9" height="22" rx="4.5" fill="${c.s}"/><rect x="35" y="97" width="13" height="7" rx="3.5" fill="${o.color}"/></g>
+    <g class="leg-r"><rect x="53" y="80" width="9" height="22" rx="4.5" fill="${c.s}"/><rect x="52" y="97" width="13" height="7" rx="3.5" fill="${o.color}"/></g>
+    ${backHair}
+    ${outfitSVG}
+    <circle cx="50" cy="41" r="19" fill="${c.s}"/>
+    <path d="M31 37 Q50 15 69 37 Q57 28 50 34 Q43 28 31 37 Z" fill="${c.h}"/>
+    <circle cx="36" cy="46" r="3.5" fill="#fda4af" opacity="0.7"/><circle cx="64" cy="46" r="3.5" fill="#fda4af" opacity="0.7"/>
+    ${eyes}${mouth}
+    <text x="50" y="17" font-size="21" text-anchor="middle">${a.emoji}</text>
+  </svg>`;
+}
+
+function renderAllPlayers(){
+  const svg = getCharSVG(S.charIdx, S.outfitIdx, S.accIdx, currentExpr);
+  ['start-preview','hud-avatar','tower-player-svg','ocean-player-svg','travel-player-svg','closet-preview'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.innerHTML=svg;
+  });
+  document.getElementById('start-char-label').textContent = `${S.charIdx+1}. ${CHARS[S.charIdx].n}`;
+  document.getElementById('start-outfit-label').textContent = `👗 ${OUTFITS[S.outfitIdx].name}`;
+  document.getElementById('start-acc-label').textContent = `${ACCS[S.accIdx].emoji} ${ACCS[S.accIdx].name}`;
+}
+
+let startTab='char';
+function setStartTab(t){
+  startTab=t;
+  ['char','outfit','acc'].forEach(k=>{
+    const b=document.getElementById(`stab-${k}`);
+    b.className = k===t ? 'flex-1 py-1 rounded-lg bg-pink-500 text-white text-[11px]' : 'flex-1 py-1 rounded-lg bg-white border border-pink-300 text-pink-600 text-[11px]';
+  });
+  const box=document.getElementById('start-picker');
+  if(t==='char'){
+    box.innerHTML = CHARS.map((c,i)=>`<button type="button" onclick="S.charIdx=${i};renderAllPlayers();setStartTab('char')" class="p-1 rounded-xl border ${S.charIdx===i?'border-pink-500 bg-pink-100':'border-pink-200 bg-white'} text-center"><div class="w-10 h-11 mx-auto">${getCharSVG(i,S.outfitIdx,S.accIdx,'happy')}</div><div class="text-[10px] truncate">${c.n}</div></button>`).join('');
+  } else if(t==='outfit'){
+    box.innerHTML = OUTFITS.slice(0,40).map(o=>`<button type="button" onclick="S.outfitIdx=${o.id};renderAllPlayers();setStartTab('outfit')" class="p-1.5 rounded-xl border ${S.outfitIdx===o.id?'border-purple-500 bg-purple-100':'border-gray-200 bg-white'} text-center">${getOutfitMiniSVG(o)}<div class="text-[9px] truncate">${o.name}</div></button>`).join('');
+  } else {
+    box.innerHTML = ACCS.slice(0,40).map(a=>`<button type="button" onclick="S.accIdx=${a.id};renderAllPlayers();setStartTab('acc')" class="p-1.5 rounded-xl border ${S.accIdx===a.id?'border-amber-500 bg-amber-100':'border-gray-200 bg-white'} text-center"><div class="text-base">${a.emoji}</div><div class="text-[9px] truncate">${a.name}</div></button>`).join('');
+  }
+}
+
+function updateHUD(){
+  document.getElementById('hud-name').textContent=S.name;
+  document.getElementById('hud-coins').textContent=S.coins.toLocaleString();
+  document.getElementById('hud-progress').textContent = currentStage==='tower' ? `🗼 ${S.stairs.toLocaleString()} / 1,000계단` : (currentStage==='ocean' ? `🌊 하늘 바다 · 물고기 ${S.fishCnt}마리` : `${COUNTRIES[S.countryIdx].f} ${COUNTRIES[S.countryIdx].n} 여행 중`);
+  document.getElementById('jam-val').textContent=S.jamVal;
+  document.getElementById('jam-up-cost').textContent=S.jamCost;
+  document.getElementById('hud-ghost-cnt').textContent=S.caughtGhosts.length;
+  document.getElementById('hud-card-cnt').textContent=S.sessionCards.length;
+  document.getElementById('ocean-fish-cnt').textContent=S.fishCnt;
+  document.getElementById('tower-pet').textContent=PETS[S.petIdx].e;
+  saveGame();
+}
+
+function goStage(stage){
+  currentStage=stage;
+  ['stage-tower','stage-ocean','stage-travel'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.getElementById(`stage-${stage}`).classList.remove('hidden');
+  if(stage==='ocean'){ startOcean(); speak('물고기를 누르면 헤엄쳐 가서 잡아요!','love'); }
+  else if(stage==='travel'){ renderCountry(); }
+  else { renderPlatforms(); }
+  updateHUD();
+}
+
+function renderPlatforms(){
+  const box=document.getElementById('tower-platforms');
+  let html='';
+  for(let i=0;i<6;i++){
+    const fl=S.stairs+i; if(fl>MAX_STAIRS) break;
+    const left=i%2===0?18:54, bottom=112+i*70;
+    const sp=(fl>0&&fl%13===0)?'🌈피버':(fl>0&&fl%7===0?'🦘스프링':'');
+    html+=`<div class="absolute px-3 py-1.5 rounded-2xl bg-white/95 border-2 border-pink-300 shadow text-xs text-purple-700" style="left:${left}%; bottom:${bottom}px;">${fl}층 ${sp}</div>`;
+  }
+  box.innerHTML=html;
+  document.getElementById('tower-player').style.left=(S.stairs%2===0?32:68)+'%';
+}
+
+function doJump(){
+  const p=document.getElementById('tower-player');
+  p.classList.remove('anim-jump'); void p.offsetWidth; p.classList.add('anim-jump');
+  let step = 1 + (Math.random()<0.15?4:0);
+  if(S.stairs>0 && S.stairs%7===0){ step=15; speak('띠용~! 스프링 점프!','excited'); }
+  else if(Math.random()<0.18){ speak(['와아~ 올라간다!','영차영차!','하늘에 가까워져요!'][Math.floor(Math.random()*3)],'happy'); }
+  S.stairs=Math.min(MAX_STAIRS, S.stairs+step);
+  renderPlatforms(); updateHUD();
+  if(S.stairs>=MAX_STAIRS){ giveCard('정상 정복 카드!'); goStage('ocean'); return; }
+  if(Math.random()<0.08) spawnGhost();
+  if(Math.random()<0.12){
+    const f=document.getElementById('flying-bonus');
+    f.style.left=(15+Math.random()*70)+'%'; f.style.top=(25+Math.random()*30)+'%'; f.classList.remove('hidden');
+  }
+  if(S.stairs%55===0) giveCard(`타워 ${S.stairs}층 카드`);
+}
+
+function sellJam(){ S.coins+=S.jamVal; speak(`맛있는 잼 +${S.jamVal}코인!`,'happy'); updateHUD(); }
+function upgradeJam(){
+  if(S.coins<S.jamCost){ speak('코인이 부족해요!','surprised'); return; }
+  S.coins-=S.jamCost; S.jamVal=Math.floor(S.jamVal*1.45); S.jamCost=Math.floor(S.jamCost*1.65);
+  speak('잼이 더 맛있어졌어요!','love'); updateHUD();
+}
+function hideToggle(){
+  S.hiding=!S.hiding;
+  document.getElementById('tower-player').style.opacity=S.hiding?'0.35':'1';
+  speak(S.hiding?'쉿! 숨었어요!':'다시 나왔어요!','wink');
+}
+function claimFlyingBonus(){
+  document.getElementById('flying-bonus').classList.add('hidden');
+  S.coins+=400; speak('황금 별똥별! +400코인!','love'); giveCard('별똥별 행운 카드'); updateHUD();
+}
+
+function spawnGhost(){
+  if(activeGhost) return;
+  const gIdx=Math.floor(Math.random()*GHOSTS.length), g=GHOSTS[gIdx];
+  const maxHp=Math.max(1,Math.min(8,1+Math.floor(S.stairs/300)));
+  activeGhost={idx:gIdx,name:g.n,emoji:g.e,hp:maxHp,maxHp};
+  ghostTimeLeft=GHOST_TIME_LIMIT;
+  document.getElementById('ghost-bar').classList.remove('hidden');
+  document.getElementById('ghost-emoji').textContent=g.e;
+  document.getElementById('ghost-name').textContent=g.n;
+  document.getElementById('ghost-hp').textContent=`(HP ${maxHp}/${maxHp})`;
+  const gElId=currentStage==='tower'?'tower-ghost':(currentStage==='ocean'?'ocean-ghost':'travel-ghost');
+  const gEl=document.getElementById(gElId);
+  gEl.textContent=g.e; gEl.style.left=(25+Math.random()*50)+'%'; gEl.style.top=(34+Math.random()*26)+'%'; gEl.classList.remove('hidden');
+  speak('으악! 귀신이다! 7초 안에 공격!','surprised');
+  clearInterval(ghostInterval);
+  ghostInterval=setInterval(()=>{
+    ghostTimeLeft-=0.1;
+    if(ghostTimeLeft<=0){
+      clearInterval(ghostInterval);
+      document.getElementById('ghost-bar').classList.add('hidden');
+      document.getElementById('modal-gameover').classList.remove('hidden');
+      speak('으앙~ 게임 오버예요!','surprised'); return;
+    }
+    document.getElementById('ghost-timer-text').textContent=`⏰ ${ghostTimeLeft.toFixed(1)}초`;
+    document.getElementById('ghost-timer-fill').style.width=`${(ghostTimeLeft/GHOST_TIME_LIMIT)*100}%`;
+  },100);
+}
+
+function attackGhost(){
+  if(!activeGhost){ speak('지금은 귀신이 없어요!','wink'); return; }
+  activeGhost.hp-=WEAPONS[S.weaponIdx].pow;
+  if(activeGhost.hp<=0){
+    clearInterval(ghostInterval);
+    if(!S.caughtGhosts.includes(activeGhost.idx)) S.caughtGhosts.push(activeGhost.idx);
+    S.coins+=500;
+    document.getElementById('ghost-bar').classList.add('hidden');
+    ['tower-ghost','ocean-ghost','travel-ghost'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+    const gName=activeGhost.name; activeGhost=null;
+    speak(`야호! ${gName} 격파! +500코인!`,'angry'); giveCard(`${gName} 처치 카드`); updateHUD();
+  } else {
+    document.getElementById('ghost-hp').textContent=`(HP ${activeGhost.hp}/${activeGhost.maxHp})`;
+    speak('얍! 조금만 더!','angry');
+  }
+}
+
+function reviveGame(){
+  if(S.coins>=1000) S.coins-=1000;
+  activeGhost=null;
+  ['tower-ghost','ocean-ghost','travel-ghost'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.getElementById('modal-gameover').classList.add('hidden');
+  speak('부활 완료! 조심조심 가요!','happy'); updateHUD();
+}
+function restartFromZero(){ localStorage.removeItem('jamTowerV2'); location.reload(); }
+
+function startOcean(){
+  clearInterval(fishTimer);
+  fishTimer=setInterval(()=>{
+    if(currentStage!=='ocean') return;
+    spawnFish();
+    if(Math.random()<0.12) spawnGhost();
+  },1400);
+}
+function spawnFish(){
+  const box=document.getElementById('ocean-fishes');
+  const emojis=['🐟','🐠','🐡','🦑','🦐','🦀'];
+  const leftPct=12+Math.random()*74, topPct=18+Math.random()*52;
+  const el=document.createElement('div');
+  el.className='absolute z-20 cursor-pointer flex flex-col items-center';
+  el.style.left=leftPct+'%'; el.style.top=topPct+'%';
+  el.innerHTML=`<div class="text-4xl">${emojis[Math.floor(Math.random()*emojis.length)]}</div><div class="w-10 h-1 bg-white/80 rounded-full overflow-hidden"><div class="h-full bg-amber-400 transition-all duration-[2000ms] ease-linear" style="width:100%"></div></div>`;
+  el.onclick=()=>{
+    const player=document.getElementById('ocean-player');
+    player.style.left=leftPct+'%'; player.style.top=topPct+'%';
+    speak('어푸어푸~ 잡으러 간다!','excited');
+    setTimeout(()=>{
+      if(!el.isConnected) return;
+      S.fishCnt++; el.remove();
+      speak('잡았다! 싱싱한 물고기!','love'); updateHUD();
+    },320);
+  };
+  box.appendChild(el);
+  requestAnimationFrame(()=>{ const bar=el.querySelector('div div'); if(bar) bar.style.width='0%'; });
+  setTimeout(()=>el.remove(),2000);
+}
+
+function sellAllFish(){
+  const val=S.fishCnt*650;
+  if(S.fishCnt===0){ speak('팔 물고기가 없어요!','surprised'); return; }
+  S.coins+=val; S.fishCnt=0; closeModal('modal-market');
+  speak(`물고기 판매! +${val.toLocaleString()}코인!`,'love'); giveCard('만선 대박 카드'); updateHUD();
+}
+
+function renderCountry(){
+  const c=COUNTRIES[S.countryIdx];
+  document.getElementById('travel-scenery').style.background=`linear-gradient(180deg, ${c.bg} 0%, #ffffff 100%)`;
+  document.getElementById('travel-country-title').textContent=`${c.f} ${c.n} 여행 중`;
+  document.getElementById('travel-landmark').textContent=c.l;
+  document.getElementById('travel-restaurants').innerHTML=c.foods.map((food,i)=>{
+    const price=1200+(i%5)*800;
+    return `<button onclick="eatFood('${food}',${price})" class="text-left p-2 rounded-xl bg-pink-50 border border-pink-200 hover:bg-pink-100"><div class="text-xs text-pink-700 font-bold truncate">🍽️ ${i+1}. ${food}</div><div class="text-[11px] text-amber-600">💰 ${price.toLocaleString()}</div></button>`;
+  }).join('');
+}
+function eatFood(food,price){
+  if(S.coins<price){ speak('코인이 부족해요!','surprised'); return; }
+  S.coins-=price;
+  document.getElementById('travel-player').style.left=(20+Math.random()*60)+'%';
+  speak(`우와! ${food} 정말 맛있다!`,'love');
+  if(Math.random()<0.16) spawnGhost();
+  if(Math.random()<0.25) giveCard(`${COUNTRIES[S.countryIdx].n} ${food} 카드`);
+  updateHUD();
+}
+function flyToCountry(idx){
+  const c=COUNTRIES[idx];
+  if(S.coins<c.t){ speak(`비행기표 ${c.t.toLocaleString()}코인이 필요해요!`,'surprised'); return; }
+  S.coins-=c.t; S.countryIdx=idx; closeModal('modal-airport'); goStage('travel');
+  speak(`${c.n} 도착! 맛집 20곳 다 가볼래요!`,'love'); giveCard(`${c.n} 여행 티켓 카드`);
+}
+function giveCard(title){
+  if(S.sessionCards.length>=MAX_CARDS_PER_SESSION || S.sessionCards.includes(title)) return;
+  S.sessionCards.push(title); updateHUD();
+}
+
+let closetTab='outfit';
+function setClosetTab(tab){
+  closetTab=tab;
+  document.getElementById('tab-outfit').className=tab==='outfit'?'flex-1 py-1.5 rounded-xl bg-purple-500 text-white text-xs':'flex-1 py-1.5 rounded-xl bg-white border border-purple-300 text-purple-700 text-xs';
+  document.getElementById('tab-acc').className=tab==='acc'?'flex-1 py-1.5 rounded-xl bg-purple-500 text-white text-xs':'flex-1 py-1.5 rounded-xl bg-white border border-purple-300 text-purple-700 text-xs';
+  renderCloset();
+}
+function renderCloset(){
+  const q=(document.getElementById('closet-search').value||'').trim();
+  const src=closetTab==='outfit'?OUTFITS:ACCS;
+  const list=q?src.filter(x=>x.name.includes(q)):src;
+  document.getElementById('list-closet').innerHTML=list.map(item=>{
+    const active=closetTab==='outfit'?S.outfitIdx===item.id:S.accIdx===item.id;
+    return `<button onclick="${closetTab==='outfit'?`S.outfitIdx=${item.id}`:`S.accIdx=${item.id}`};renderAllPlayers();renderCloset();updateHUD();" class="p-1.5 rounded-xl border-2 text-center ${active?'border-purple-500 bg-purple-100':'border-gray-200 bg-gray-50'}">${closetTab==='outfit'?getOutfitMiniSVG(item):`<div class="text-xl">${item.emoji}</div>`}<div class="text-[10px] truncate">${item.name}</div></button>`;
+  }).join('');
+}
+function openModal(id){
+  document.getElementById(id).classList.remove('hidden');
+  if(id==='modal-chars'){
+    document.getElementById('list-chars').innerHTML=CHARS.map((c,i)=>`<button onclick="S.charIdx=${i};renderAllPlayers();updateHUD();closeModal('modal-chars');speak('안녕! 나는 ${c.n}이야!','happy');" class="p-1.5 rounded-2xl border-2 ${S.charIdx===i?'border-pink-500 bg-pink-50':'border-gray-200'}"><div class="w-12 h-14 mx-auto">${getCharSVG(i,S.outfitIdx,S.accIdx,'happy')}</div><div class="text-xs text-pink-700">${c.n}</div></button>`).join('');
+  } else if(id==='modal-closet'){ renderCloset(); renderAllPlayers(); }
+  else if(id==='modal-weapons'){
+    document.getElementById('list-weapons').innerHTML=WEAPONS.map(w=>{ const own=S.ownedWeapons.includes(w.id); return `<button onclick="${own?`S.weaponIdx=${w.id}`:`buyWeapon(${w.id})`};openModal('modal-weapons');updateHUD();" class="p-3 rounded-2xl border-2 flex justify-between ${S.weaponIdx===w.id?'border-amber-500 bg-amber-50':'border-gray-200'}"><span>${w.e} <b>${w.n}</b> (공격력 ${w.pow})</span><span class="text-xs">${own?(S.weaponIdx===w.id?'착용중':'장착하기'):`💰${w.cost.toLocaleString()}`}</span></button>`; }).join('');
+  } else if(id==='modal-pets'){
+    document.getElementById('list-pets').innerHTML=PETS.map(p=>{ const own=S.ownedPets.includes(p.id); return `<button onclick="${own?`S.petIdx=${p.id}`:`buyPet(${p.id})`};openModal('modal-pets');updateHUD();" class="p-3 rounded-2xl border-2 flex justify-between ${S.petIdx===p.id?'border-emerald-500 bg-emerald-50':'border-gray-200'}"><span>${p.e} <b>${p.n}</b></span><span class="text-xs">${own?(S.petIdx===p.id?'동행중':'데려가기'):`💰${p.cost.toLocaleString()}`}</span></button>`; }).join('');
+  } else if(id==='modal-ghosts'){
+    document.getElementById('list-ghosts').innerHTML=GHOSTS.map((g,i)=>{ const got=S.caughtGhosts.includes(i); return `<div class="p-2 rounded-2xl border text-center ${got?'bg-indigo-50 border-indigo-300':'bg-gray-100 opacity-50'}"><div class="text-2xl">${got?g.e:'❓'}</div><div class="text-[10px]">${got?g.n:'미발견'}</div></div>`; }).join('');
+  } else if(id==='modal-cards'){
+    document.getElementById('list-cards').innerHTML=S.sessionCards.length?S.sessionCards.map((c,i)=>`<div class="p-2.5 rounded-2xl bg-rose-50 border-2 border-rose-200 text-xs text-rose-700">🃏 #${i+1} ${c}</div>`).join(''):`<div class="col-span-2 text-center text-sm text-gray-400 py-8">게임을 하며 최대 20장의 카드를 모아보세요!</div>`;
+  } else if(id==='modal-market'){
+    document.getElementById('market-cnt').textContent=S.fishCnt;
+    document.getElementById('market-val').textContent=(S.fishCnt*650).toLocaleString();
+  } else if(id==='modal-airport'){
+    document.getElementById('list-countries').innerHTML=COUNTRIES.map((c,i)=>`<button onclick="flyToCountry(${i})" class="p-2.5 rounded-2xl border-2 border-sky-200 bg-sky-50 text-left"><div class="text-base">${c.f} <b>${c.n}</b></div><div class="text-[11px] text-amber-700">✈️ ${c.t.toLocaleString()}코인</div></button>`).join('');
+  }
+}
+function closeModal(id){ document.getElementById(id).classList.add('hidden'); }
+function buyWeapon(id){ const w=WEAPONS[id]; if(S.coins<w.cost) return speak('코인이 부족해요!','surprised'); S.coins-=w.cost; S.ownedWeapons.push(id); S.weaponIdx=id; speak(`${w.n} 획득!`,'love'); }
+function buyPet(id){ const p=PETS[id]; if(S.coins<p.cost) return speak('코인이 부족해요!','surprised'); S.coins-=p.cost; S.ownedPets.push(id); S.petIdx=id; speak(`${p.n} 친구가 생겼어요!`,'love'); }
+
+document.getElementById('btn-tts').addEventListener('click',()=>{ ttsEnabled=!ttsEnabled; document.getElementById('btn-tts').textContent=ttsEnabled?'🔊':'🔇'; });
+const saved=loadGame();
+if(saved) document.getElementById('btn-start-continue').classList.remove('hidden');
+renderAllPlayers(); setStartTab('char');
+
+function enterGame(isContinue){
+  const inp=(document.getElementById('input-nickname').value||'').trim();
+  const chosenChar=S.charIdx, chosenOutfit=S.outfitIdx, chosenAcc=S.accIdx;
+  if(isContinue && saved){
+    S={...defaultState,...saved, charIdx:chosenChar, outfitIdx:chosenOutfit, accIdx:chosenAcc};
+    if(inp) S.name=inp;
+  } else {
+    S={...defaultState, name:inp||'딸기공주', charIdx:chosenChar, outfitIdx:chosenOutfit, accIdx:chosenAcc};
+  }
+  document.getElementById('screen-start').classList.add('hidden');
+  document.getElementById('hud').classList.remove('hidden');
+  renderAllPlayers(); goStage('tower');
+  speak(`${S.name}님! 잼타워 출발!`,'love');
+}
+document.getElementById('btn-start-new').addEventListener('click',()=>enterGame(false));
+document.getElementById('btn-start-continue').addEventListener('click',()=>enterGame(true));
+</script>
 </body>
 </html>
