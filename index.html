@@ -144,7 +144,8 @@
       <input id="input-nickname" type="text" placeholder="예: 다은공주" maxlength="10"
         class="w-full text-center text-lg py-3 px-4 rounded-2xl border-2 border-pink-200 bg-pink-50/70 text-pink-700 focus:outline-none focus:border-pink-400 mb-4" />
       <button id="btn-to-select" type="button" class="btn-3d w-full py-3.5 rounded-2xl bg-pink-500 text-white text-xl shadow-[0_5px_0_#db2777] mb-2.5">👧 다은 꾸미기 열기</button>
-      <button id="btn-start-continue" type="button" class="btn-3d w-full py-2.5 rounded-2xl bg-sky-400 text-white text-base shadow-[0_4px_0_#0284c7] hidden">🎀 저장된 게임 이어하기</button>
+      <button id="btn-start-continue" type="button" class="btn-3d w-full py-2.5 rounded-2xl bg-sky-400 text-white text-base shadow-[0_4px_0_#0284c7] hidden mb-2">🎀 저장된 게임 이어하기</button>
+      <button id="btn-fresh-reset" type="button" onclick="freshResetGame()" class="btn-3d w-full py-2.5 rounded-2xl bg-rose-100 text-rose-700 border-2 border-rose-300 text-sm font-bold">🔄 새로시작 (완전 리셋)</button>
     </div>
   </div>
 
@@ -273,7 +274,7 @@
       </div>
     </div>
 
-    <!-- 농장 (다은 + 방문 친구 캐릭터 동시 표시 · 펫 자율 산책) -->
+    <!-- 농장 -->
     <div id="stage-farm" class="hidden absolute inset-0 farm-bg flex flex-col p-2.5 safe-bottom">
       <div class="flex items-center justify-between bg-white/90 rounded-2xl px-3 py-1.5 text-xs text-emerald-800 shadow mb-2 shrink-0">
         <span id="farm-boost-label">🌱 다은의 농장 (작물 수확)</span>
@@ -282,12 +283,10 @@
       <div id="farm-plots" class="grid grid-cols-3 gap-2 content-start relative shrink-0"></div>
       <div class="relative flex-1 min-h-[108px] mt-1">
         <div id="farm-pets-layer" class="pointer-events-none absolute inset-0"></div>
-        <!-- 농장 다은 -->
         <div id="farm-player-char" class="absolute z-10 text-center" style="left:62%; bottom:4px; transform:translateX(-50%);">
           <div id="bubble-farm" class="speech-bubble hidden">같이 키우니 금방이네.</div>
           <div class="char-canvas-wrap w-20 h-24 mx-auto"></div>
         </div>
-        <!-- 농장 방문 친구 -->
         <div id="farm-visitor-char" class="hidden absolute z-10 text-center" style="left:36%; bottom:4px; transform:translateX(-50%);">
           <div id="bubble-farm-friend" class="speech-bubble speech-bubble-friend hidden">잘 자라고 있네.</div>
           <div id="farm-visitor-canvas" class="char-canvas-wrap w-20 h-24 mx-auto"></div>
@@ -300,37 +299,31 @@
       </div>
     </div>
 
-    <!-- 여행 (중앙 길거리 + 좌우 식당 배치 · 유령 없음 · 길가 돈 줍기 집중) -->
+    <!-- 여행 -->
     <div id="stage-travel" class="hidden absolute inset-0 flex flex-col">
       <div class="relative z-30 flex items-center justify-between gap-1 bg-white/95 border-b border-pink-200 px-2.5 py-1.5 text-xs shadow-sm shrink-0">
         <span id="travel-country-title" class="text-pink-600 font-bold truncate">🇯🇵 일본 여행 중</span>
         <div class="flex items-center gap-1 shrink-0">
           <button type="button" onclick="openModal('modal-friends')" class="px-2 py-1 rounded-full bg-amber-500 text-white text-[10px]">🫶친구</button>
-          <button type="button" onclick="openModal('modal-cook')" class="px-2 py-1 rounded-full bg-orange-500 text-white text-[10px]">🍳요리</button>
+          <button type="button" onclick="openCook()" class="px-2 py-1 rounded-full bg-orange-500 text-white text-[10px]">🍳요리</button>
         </div>
       </div>
       <div id="travel-street-scroll" class="relative flex-1 overflow-x-auto overflow-y-hidden hide-scroll min-h-0">
         <div id="travel-street-inner" class="relative h-full flex flex-col" style="width: 1450px;">
           <div id="travel-shops-top" class="flex items-end gap-3 px-5 pt-3 pb-2 z-10 shrink-0"></div>
-
           <div id="travel-road" onclick="tapRoadWalk(event)" class="relative flex-1 min-h-[155px] bg-gradient-to-b from-amber-100 via-stone-200 to-stone-300 border-y-4 border-stone-400 cursor-pointer overflow-hidden">
             <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 border-t-4 border-dashed border-white/75 pointer-events-none"></div>
             <div id="travel-coins-layer" class="absolute inset-0 z-10"></div>
-
-            <!-- 현지 친구 캐릭터 -->
             <div id="travel-friend" onclick="event.stopPropagation();tapLocalFriend()" class="absolute z-20 cursor-pointer text-center" style="left:165px; top:38%; transform:translate(-50%,-50%); transition: left 0.65s ease, top 0.65s ease;">
               <div id="bubble-friend" class="speech-bubble speech-bubble-friend hidden">여기 맛집이야! 같이 가자.</div>
               <div id="travel-friend-canvas" class="char-canvas-wrap w-20 h-24 mx-auto"></div>
               <div id="travel-friend-name" class="text-[10px] font-bold bg-white/90 px-2 py-0.5 rounded-full border border-amber-300 text-amber-800 shadow -mt-1">사쿠라</div>
             </div>
-
-            <!-- 다은 -->
             <div id="travel-player" class="absolute z-20" style="left:80px; top:48%; transform:translate(-50%,-50%); transition: left 0.65s ease, top 0.65s ease;">
               <div id="bubble-travel" class="speech-bubble hidden">길거리 맛집이다!</div>
               <div id="travel-player-svg" class="char-canvas-wrap w-24 h-28"></div>
             </div>
           </div>
-
           <div id="travel-shops-bottom" class="flex items-start gap-3 px-5 pt-2 pb-3 z-10 shrink-0"></div>
         </div>
       </div>
@@ -340,7 +333,7 @@
       </div>
     </div>
 
-    <!-- 방꾸미기 (다은 + 방문 친구 캐릭터 동시 표시) -->
+    <!-- 방꾸미기 -->
     <div id="stage-room" class="hidden absolute inset-0 flex flex-col p-2 safe-bottom" style="background: linear-gradient(180deg,#fdf2f8 0%,#f3e8ff 55%,#fef9c3 100%);">
       <div class="bg-white/95 rounded-3xl border-4 border-purple-300 p-2.5 shadow-xl flex-1 flex flex-col min-h-0">
         <div class="flex items-center justify-between gap-1 mb-1 shrink-0">
@@ -363,13 +356,11 @@
           <div id="room-props" class="absolute inset-0"></div>
           <div id="room-pets" class="absolute inset-0 pointer-events-none"></div>
           <div id="room-visitor" class="hidden absolute top-2 right-2 z-20 px-2 py-0.5 rounded-full bg-white/90 border border-amber-300 text-[10px] font-bold text-amber-800 shadow"></div>
-          <!-- 방 방문 친구 캐릭터 -->
           <div id="room-visitor-char" class="hidden absolute z-20 text-center" style="left:26%; bottom:10%; transform:translateX(-50%);">
             <div id="bubble-room-friend" class="speech-bubble speech-bubble-friend hidden">방이 참 포근하다.</div>
             <div id="room-visitor-canvas" class="char-canvas-wrap w-20 h-24 mx-auto"></div>
             <div id="room-visitor-name" class="text-[10px] font-bold bg-white/90 px-2 py-0.5 rounded-full border border-amber-300 text-amber-800 shadow -mt-1"></div>
           </div>
-          <!-- 방 다은 -->
           <div id="room-player" class="absolute z-20" style="left:58%; bottom:10%; transform:translateX(-50%); transition: left 0.65s ease, bottom 0.65s ease;">
             <div id="bubble-room" class="speech-bubble hidden">내 방 최고야!</div>
             <div id="room-player-svg" class="char-canvas-wrap w-24 h-28"></div>
@@ -394,7 +385,7 @@
     </div>
   </div>
 
-  <!-- 별도 요리 팝업창 -->
+  <!-- 별도 요리 팝업창 (5회 클릭 완성 + 즉시 사진첩 저장 · 하단 접시 버튼 제거) -->
   <div id="modal-cook" class="hidden absolute inset-0 z-50 bg-black/55 flex items-center justify-center p-2.5">
     <div class="bg-white w-full max-h-[92%] rounded-3xl border-4 border-orange-300 p-2.5 shadow-2xl flex flex-col min-h-0">
       <div class="flex items-center justify-between mb-1 shrink-0">
@@ -409,14 +400,11 @@
         <div id="cook-steam" class="text-lg h-5 tracking-widest"></div>
         <div id="cook-plate-wrap" class="relative flex items-center justify-center w-full h-36"></div>
         <div id="cook-dish-name" class="text-sm font-bold text-amber-300 mt-0.5"></div>
-        <div id="cook-pan-status" class="text-[11px] text-amber-100">재료 선택 후 큰 냄비를 눌러 휘저으세요! (0/5)</div>
+        <div id="cook-pan-status" class="text-[11px] text-amber-100">재료 선택 후 냄비를 5번 클릭하세요! (0/5)</div>
       </div>
       <div class="text-[10px] text-rose-700 font-bold mb-1 shrink-0">🧊 내 재료 (동일 재료 복수 선택 · 최대 10개)</div>
       <div id="cook-card-list" class="grid grid-cols-4 gap-1 overflow-y-auto max-h-32 mb-2 min-h-0"></div>
-      <div class="grid grid-cols-2 gap-1.5 shrink-0">
-        <button type="button" onclick="finishDish()" class="btn-3d py-2.5 rounded-2xl bg-orange-500 text-white text-sm shadow-[0_3px_0_#c2410c]">🍽️ 흰 접시 완성</button>
-        <button type="button" onclick="saveDishCardToAlbum()" class="btn-3d py-2.5 rounded-2xl bg-emerald-500 text-white text-sm shadow-[0_3px_0_#059669]">📸 사진첩 저장</button>
-      </div>
+      <button type="button" onclick="saveDishCardToAlbum()" class="btn-3d w-full py-2.5 rounded-2xl bg-emerald-500 text-white text-sm shadow-[0_3px_0_#059669] shrink-0">📸 사진첩 저장</button>
     </div>
   </div>
 
@@ -458,7 +446,6 @@
     </div>
   </div>
 
-  <!-- 친구 창: 현재 나라 친구 + 사귄 친구 선택 초대 -->
   <div id="modal-friends" class="hidden absolute inset-0 z-50 bg-black/50 flex items-center justify-center p-3">
     <div class="bg-white w-full max-h-[85%] rounded-3xl border-4 border-amber-400 flex flex-col overflow-hidden">
       <div class="p-3 bg-amber-100 flex justify-between items-center"><span class="text-lg text-amber-800">🫶 친구 & 선택 초대</span><button type="button" onclick="closeModal('modal-friends')" class="text-xl px-2">✖</button></div>
@@ -494,12 +481,13 @@
       <h2 class="text-3xl text-red-500 mb-1">게임 오버!</h2>
       <p class="text-sm text-gray-600 mb-4">7초 안에 유령 5번 터치를 못 했어요!</p>
       <button type="button" onclick="reviveGame()" class="btn-3d w-full py-3 rounded-2xl bg-emerald-500 text-white text-lg shadow-[0_4px_0_#059669] mb-2">💖 1,000코인으로 부활하기</button>
-      <button type="button" onclick="restartFromZero()" class="btn-3d w-full py-2.5 rounded-2xl bg-pink-500 text-white text-base shadow-[0_4px_0_#db2777]">🔄 처음부터 다시 도전</button>
+      <button type="button" onclick="freshResetGame()" class="btn-3d w-full py-2.5 rounded-2xl bg-pink-500 text-white text-base shadow-[0_4px_0_#db2777]">🔄 새로시작 (완전 리셋)</button>
     </div>
   </div>
 </div>
 
 <script>
+const STORAGE_KEY = 'jamTowerV25';
 const MAX_STAIRS = 1000, GHOST_TIME_LIMIT = 7.0, GHOST_MAX_TAPS = 5, MAX_COOK_INGREDIENTS = 10, BFF_MEALS_REQUIRED = 3;
 const OUTLINE = '#7a5248';
 const WATER_FX_EMOJIS = ['🚿', '💧', '💦', '🫧'];
@@ -656,11 +644,29 @@ const defaultState = {
 let S = JSON.parse(JSON.stringify(defaultState));
 let displayOrder = OUTFIT_SETS_20.map((_,i)=>i);
 let currentStage='tower', activeGhost=null, ghostTimeLeft=0, ghostInterval=null, fishTimer=null, roomWalkTimer=null, travelAutoTimer=null, streetCoinTimer=null;
-let currentExpr='happy', selectedIngredients=[], panStirCount=0, dishReady=false, lastDishCard=null;
+let currentExpr='happy', selectedIngredients=[], panStirCount=0, dishReady=false, lastDishCard=null, dishSavedToAlbum=false;
 let pendingMeal=null, selectedSeedIdx=0, marketSellQty=0, openModalCount=0, isFlying=false, roomNextScale=1.0, selectedRoomItemIdx=-1, draggingRoomItemIdx=-1;
 
-function saveGame(){ try{ localStorage.setItem('jamTowerV24', JSON.stringify(S)); }catch(e){} }
-function loadGame(){ try{ const r=localStorage.getItem('jamTowerV24'); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function saveGame(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); }catch(e){} }
+function loadGame(){ try{ const r=localStorage.getItem(STORAGE_KEY); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function freshResetGame(){
+  try{
+    localStorage.removeItem(STORAGE_KEY);
+    ['jamTowerV22','jamTowerV23','jamTowerV24'].forEach(k=>localStorage.removeItem(k));
+  }catch(e){}
+  clearInterval(ghostInterval); clearInterval(fishTimer); clearInterval(roomWalkTimer); clearInterval(travelAutoTimer); clearInterval(streetCoinTimer);
+  activeGhost=null; openModalCount=0; isFlying=false; selectedIngredients=[]; panStirCount=0; dishReady=false; lastDishCard=null; dishSavedToAlbum=false;
+  S=JSON.parse(JSON.stringify(defaultState));
+  document.getElementById('modal-gameover').classList.add('hidden');
+  document.getElementById('hud').classList.add('hidden');
+  document.getElementById('screen-select').classList.add('hidden');
+  document.getElementById('screen-start').classList.remove('hidden');
+  document.getElementById('btn-start-continue').classList.add('hidden');
+  document.getElementById('input-nickname').value='';
+  SFX.click();
+  showTopNotice('완전 리셋 완료! 새로 시작해 보세요.');
+}
+
 function getTotalFridgeCount(){ return (S.fridge||[]).reduce((sum,x)=>sum+(x.cnt||1),0); }
 function canSpawnGhostNow(){ return openModalCount===0 && !isFlying && currentStage!=='room' && currentStage!=='farm' && currentStage!=='travel'; }
 
@@ -809,7 +815,7 @@ function updateHUD(){
   saveGame();
 }
 
-function openCook(){ selectedIngredients=[]; panStirCount=0; dishReady=false; openModal('modal-cook'); renderCookStage(); }
+function openCook(){ selectedIngredients=[]; panStirCount=0; dishReady=false; lastDishCard=null; dishSavedToAlbum=false; openModal('modal-cook'); renderCookStage(); }
 
 function goStage(stage){
   currentStage=stage; SFX.click();
@@ -909,7 +915,6 @@ function attackGhost(ev){
   }
 }
 function reviveGame(){ if(S.coins>=1000) S.coins-=1000; activeGhost=null; syncGhostVisibility(); document.getElementById('modal-gameover').classList.add('hidden'); updateHUD(); }
-function restartFromZero(){ localStorage.removeItem('jamTowerV24'); location.reload(); }
 
 // ===== 바다 =====
 function startOcean(){
@@ -968,7 +973,7 @@ function tapFarmPlot(i){
   }
 }
 
-// ===== 해외여행: 중앙 길거리 + 좌우 식당 + 길가 돈 줍기 (유령 없음) =====
+// ===== 해외여행 =====
 function moveTravelPair(targetX, targetY=46, smoothScroll=true){
   const player=document.getElementById('travel-player');
   const friend=document.getElementById('travel-friend');
@@ -1106,7 +1111,7 @@ function inviteFriendToFarm(idx){
   showTopNotice(`${c.f} ${c.friend}가 농장에 놀러 왔어요!`);
 }
 
-// ===== 요리 팝업창 =====
+// ===== 요리 팝업창 (5회 클릭 완성 + 즉시 사진첩 저장) =====
 function getCookSlots(){
   const base=[{key:'cheese',name:'만능 치즈',emoji:'🧀',cnt:'∞',isBase:true},{key:'berry',name:'달콤 딸기',emoji:'🍓',cnt:'∞',isBase:true}];
   const fridge=(S.fridge||[]).map(x=>({key:x.name,name:x.name,emoji:x.emoji,cnt:x.cnt||1,isBase:false}));
@@ -1119,7 +1124,7 @@ function renderCookStage(){
   if(dishReady && lastDishCard){
     wrap.innerHTML=`<div class="w-56 h-28 rounded-full bg-white border-4 border-slate-200 shadow-lg flex flex-wrap items-center justify-center gap-1 px-4 text-2xl">${lastDishCard.emojis.map(e=>`<span>${e}</span>`).join('')}</div>`;
     document.getElementById('cook-dish-name').textContent=lastDishCard.title;
-    document.getElementById('cook-pan-status').textContent='흰 접시 완성! 사진첩 저장 후 닫기(✖)하면 그대로 복귀!';
+    document.getElementById('cook-pan-status').textContent='접시 완성 & 사진첩 저장 완료! 닫기(✖)하면 그대로 복귀!';
   } else {
     wrap.innerHTML=`<svg viewBox="0 0 240 130" class="w-60 h-32 overflow-visible">
       <rect x="8" y="54" width="24" height="14" rx="6" fill="#d97706" stroke="#78350f" stroke-width="3"/>
@@ -1128,7 +1133,7 @@ function renderCookStage(){
       <ellipse cx="120" cy="42" rx="94" ry="18" fill="#fef3c7" stroke="#78350f" stroke-width="4"/>
     </svg><div class="absolute inset-0 flex flex-wrap items-center justify-center gap-0.5 text-2xl pointer-events-none px-12 pb-2">${selectedIngredients.map(x=>`<span>${x.emoji}</span>`).join('')}</div>`;
     document.getElementById('cook-dish-name').textContent='';
-    document.getElementById('cook-pan-status').textContent=`재료 선택 후 큰 냄비를 눌러 휘저으세요! (${panStirCount}/5)`;
+    document.getElementById('cook-pan-status').textContent=`재료 선택 후 냄비를 5번 클릭하세요! (${panStirCount}/5)`;
   }
   document.getElementById('cook-card-list').innerHTML=getCookSlots().map(item=>{
     const selCnt=getSelectedCountForKey(item.key);
@@ -1139,7 +1144,7 @@ function renderCookStage(){
   }).join('');
 }
 function addCookIngredient(key){
-  dishReady=false;
+  dishReady=false; lastDishCard=null; dishSavedToAlbum=false;
   const slot=getCookSlots().find(x=>x.key===key); if(!slot) return;
   const curSel=getSelectedCountForKey(key);
   if(!slot.isBase && curSel>=slot.cnt) selectedIngredients=selectedIngredients.filter(x=>x.key!==key);
@@ -1148,13 +1153,17 @@ function addCookIngredient(key){
   panStirCount=0; SFX.click(); renderCookStage();
 }
 function stirPan(){
-  if(selectedIngredients.length<1) return;
+  if(dishReady) return;
+  if(selectedIngredients.length<1){ showTopNotice('재료를 먼저 선택해 주세요!'); return; }
   panStirCount=Math.min(5,panStirCount+1);
   const pan=document.getElementById('cook-pan'); pan.classList.remove('anim-shake'); void pan.offsetWidth; pan.classList.add('anim-shake');
+  if(panStirCount>=5){
+    completeDishAndSaveToAlbum();
+    return;
+  }
   SFX.jump(); renderCookStage();
 }
-function finishDish(){
-  if(selectedIngredients.length<1||panStirCount<2){ showTopNotice('재료 선택 후 2번 이상 휘저어요!'); return; }
+function completeDishAndSaveToAlbum(){
   const emojis=selectedIngredients.map(x=>x.emoji);
   const randStyle=RANDOM_DISH_STYLES[Math.floor(Math.random()*RANDOM_DISH_STYLES.length)];
   const mainItem=selectedIngredients[Math.floor(Math.random()*selectedIngredients.length)].name;
@@ -1167,12 +1176,20 @@ function finishDish(){
       if(f){ f.cnt=(f.cnt||1)-1; if(f.cnt<=0) S.fridge=S.fridge.filter(x=>x!==f); }
     }
   });
-  selectedIngredients=[]; panStirCount=0; dishReady=true; SFX.win(); renderCookStage(); updateHUD();
+  selectedIngredients=[]; panStirCount=5; dishReady=true;
+  S.photoAlbum=S.photoAlbum||[];
+  S.photoAlbum.unshift({...lastDishCard});
+  dishSavedToAlbum=true;
+  SFX.win(); renderCookStage(); updateHUD();
+  showTopNotice(`${title} 완성 & 사진첩 저장!`);
 }
 function saveDishCardToAlbum(){
-  if(!lastDishCard){ showTopNotice('먼저 흰 접시 요리를 완성해 주세요!'); return; }
+  if(!lastDishCard){ showTopNotice('냄비를 5번 눌러 요리를 완성해 주세요!'); return; }
   S.photoAlbum=S.photoAlbum||[];
-  if(!S.photoAlbum.some(x=>x.id===lastDishCard.id)) S.photoAlbum.unshift({...lastDishCard});
+  if(!dishSavedToAlbum && !S.photoAlbum.some(x=>x.id===lastDishCard.id)){
+    S.photoAlbum.unshift({...lastDishCard});
+    dishSavedToAlbum=true;
+  }
   SFX.win(); showTopNotice('인앱 사진첩에 저장 완료!'); updateHUD();
 }
 function resellPhotoCard(id){
@@ -1250,7 +1267,7 @@ function openModal(id){
     renderAllPlayers();
   } else if(id==='modal-album'){
     const list=S.photoAlbum||[];
-    document.getElementById('list-album').innerHTML=list.length?list.map(p=>`<div class="p-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-center"><div class="w-full h-24 rounded-xl bg-white border flex flex-wrap items-center justify-center text-xl px-1 mb-1">${(p.emojis||['🍱']).join('')}</div><div class="text-xs font-bold truncate">${p.title}</div><button type="button" onclick="resellPhotoCard('${p.id}')" class="mt-1.5 w-full py-1 rounded-lg bg-amber-400 text-amber-950 text-[11px] font-bold">💰 되팔기 +${(p.sellPrice||2000).toLocaleString()}</button></div>`).join(''):`<div class="col-span-2 text-center text-sm text-gray-400 py-8">요리 완성 후 📸 사진첩 저장을 눌러보세요!</div>`;
+    document.getElementById('list-album').innerHTML=list.length?list.map(p=>`<div class="p-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-center"><div class="w-full h-24 rounded-xl bg-white border flex flex-wrap items-center justify-center text-xl px-1 mb-1">${(p.emojis||['🍱']).join('')}</div><div class="text-xs font-bold truncate">${p.title}</div><button type="button" onclick="resellPhotoCard('${p.id}')" class="mt-1.5 w-full py-1 rounded-lg bg-amber-400 text-amber-950 text-[11px] font-bold">💰 되팔기 +${(p.sellPrice||2000).toLocaleString()}</button></div>`).join(''):`<div class="col-span-2 text-center text-sm text-gray-400 py-8">냄비 5번 클릭으로 요리를 완성하면 사진첩에 저장돼요!</div>`;
   } else if(id==='modal-cards'){
     document.getElementById('list-cards').innerHTML=S.fridge.length?S.fridge.map(c=>`<div class="p-2.5 rounded-2xl bg-rose-50 text-xs text-rose-700 font-bold">${c.emoji} ${c.name} ×${c.cnt||1} ${FARM_NAMES.has(c.name)?'(농장)':'(유령)'}</div>`).join(''):`<div class="col-span-2 text-center text-sm text-gray-400 py-8">농장이나 유령 전투로 재료를 모아보세요!</div>`;
   } else if(id==='modal-pets'){
@@ -1299,14 +1316,21 @@ document.getElementById('btn-sfx').addEventListener('click',()=>{ sfxEnabled=!sf
 const saved=loadGame(); if(saved)document.getElementById('btn-start-continue').classList.remove('hidden');
 document.getElementById('btn-to-select').addEventListener('click',()=>{
   const inp=(document.getElementById('input-nickname').value||'').trim();
-  S=JSON.parse(JSON.stringify(defaultState)); S.name=inp||'다은';
+  const prevSaved=loadGame();
+  if(prevSaved){
+    S={...JSON.parse(JSON.stringify(defaultState)),...prevSaved};
+    if(inp) S.name=inp;
+  } else {
+    S=JSON.parse(JSON.stringify(defaultState));
+    S.name=inp||'다은';
+  }
   document.getElementById('select-nickname').textContent=S.name;
   document.getElementById('screen-start').classList.add('hidden'); document.getElementById('screen-select').classList.remove('hidden');
   reshuffleSets(); syncCustomInputs(); renderAllPlayers();
 });
 function backToStart(){ document.getElementById('screen-select').classList.add('hidden'); document.getElementById('screen-start').classList.remove('hidden'); }
 document.getElementById('btn-launch-game').addEventListener('click',()=>{ SFX.win(); document.getElementById('screen-select').classList.add('hidden'); document.getElementById('hud').classList.remove('hidden'); renderAllPlayers(); goStage('tower'); });
-document.getElementById('btn-start-continue').addEventListener('click',()=>{ if(!saved)return; S={...JSON.parse(JSON.stringify(defaultState)),...saved}; SFX.win(); document.getElementById('screen-start').classList.add('hidden'); document.getElementById('hud').classList.remove('hidden'); renderAllPlayers(); goStage('tower'); });
+document.getElementById('btn-start-continue').addEventListener('click',()=>{ const curSaved=loadGame(); if(!curSaved)return; S={...JSON.parse(JSON.stringify(defaultState)),...curSaved}; SFX.win(); document.getElementById('screen-start').classList.add('hidden'); document.getElementById('hud').classList.remove('hidden'); renderAllPlayers(); goStage('tower'); });
 </script>
 </body>
 </html>
