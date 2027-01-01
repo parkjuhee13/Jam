@@ -84,11 +84,11 @@
     .btn-3d:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,0.18) !important; }
     .hide-scroll::-webkit-scrollbar { display: none; }
     .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
-    .shop-card { width: 114px; flex-shrink: 0; position: relative; }
+    .shop-card { width: 112px; flex-shrink: 0; position: relative; }
     .shop-card-btn { cursor: pointer; transition: transform 0.15s ease; }
     .shop-card-btn:active { transform: scale(0.95); }
     .shop-awning {
-      height: 14px; border-radius: 10px 10px 4px 4px;
+      height: 12px; border-radius: 10px 10px 3px 3px;
       background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.65) 0 12px, transparent 12px 24px);
     }
     .char-canvas-wrap canvas {
@@ -193,7 +193,7 @@
     </div>
   </div>
 
-  <!-- 3. 상단 HUD -->
+  <!-- 3. 상단 HUD (거슬리는 유령 상단 게이지 바 완전 삭제됨) -->
   <div id="hud" class="hidden relative z-30 bg-white/95 border-b-2 border-pink-200 px-2.5 py-1.5 flex flex-col gap-1 shrink-0">
     <div class="flex items-center justify-between gap-1.5">
       <div class="flex items-center gap-1.5 min-w-0">
@@ -226,21 +226,6 @@
       <button type="button" onclick="goStage('farm')" class="py-0.5 rounded-lg bg-emerald-500 text-white text-[10px] font-bold truncate">🌱농장</button>
       <button type="button" onclick="openCook()" class="py-0.5 rounded-lg bg-orange-500 text-white text-[10px] font-bold truncate">🍳요리</button>
       <button type="button" onclick="goStage('room')" class="py-0.5 rounded-lg bg-purple-500 text-white text-[10px] font-bold truncate">🏠방</button>
-    </div>
-  </div>
-
-  <!-- 7초 유령 연타 경고 바 (최대 5회 터치 고정) -->
-  <div id="ghost-bar" class="hidden absolute top-[116px] left-2 right-2 z-40 bg-purple-900/95 text-white rounded-2xl border-2 border-yellow-300 p-2 shadow-xl">
-    <div class="flex items-center justify-between text-xs mb-1">
-      <div class="flex items-center gap-1.5">
-        <span id="ghost-emoji" class="text-xl">👻</span>
-        <span id="ghost-name" class="text-yellow-300">꼬마 유령</span>
-        <span id="ghost-hp" class="text-[11px] text-pink-200">(5번 터치!)</span>
-      </div>
-      <span id="ghost-timer-text" class="text-sm text-yellow-300 font-bold">⏰ 7.0초</span>
-    </div>
-    <div class="w-full h-2.5 bg-purple-950 rounded-full overflow-hidden">
-      <div id="ghost-timer-fill" class="h-full bg-gradient-to-r from-red-500 via-yellow-400 to-emerald-400 transition-all duration-100" style="width:100%"></div>
     </div>
   </div>
 
@@ -302,7 +287,7 @@
       </div>
     </div>
 
-    <!-- 여행 (캐릭터 자동 동행 이동 · 음식 이모지 복구 · 친구와 식사 확인) -->
+    <!-- 여행 (중앙 길거리 + 좌우 식당 배치 · 유령 길가 전용 · 길가 돈 줍기) -->
     <div id="stage-travel" class="hidden absolute inset-0 flex flex-col">
       <div class="relative z-30 flex items-center justify-between gap-1 bg-white/95 border-b border-pink-200 px-2.5 py-1.5 text-xs shadow-sm shrink-0">
         <span id="travel-country-title" class="text-pink-600 font-bold truncate">🇯🇵 일본 여행 중</span>
@@ -312,27 +297,36 @@
         </div>
       </div>
       <div id="travel-street-scroll" class="relative flex-1 overflow-x-auto overflow-y-hidden hide-scroll min-h-0">
-        <div id="travel-street-inner" class="relative h-full" style="width: 2800px;">
-          <div id="travel-landmark-layer" class="absolute inset-x-0 top-0 h-[44%] flex items-end justify-around pb-4 pointer-events-none opacity-85"></div>
-          <div id="travel-shops-row" class="absolute inset-x-0 bottom-[78px] flex items-end gap-3.5 px-6 z-10"></div>
-          <div class="absolute inset-x-0 bottom-0 h-[78px] bg-gradient-to-b from-amber-100 to-stone-300 border-t-4 border-stone-400"></div>
-          <div id="travel-ghost" class="hidden absolute z-30 text-4xl cursor-pointer bg-white/90 rounded-full px-1.5 py-0.5 border-2 border-purple-400 shadow" style="bottom:238px;" onclick="attackGhost(event)">👻</div>
+        <div id="travel-street-inner" class="relative h-full flex flex-col" style="width: 1450px;">
+          <!-- 위쪽 식당 줄 (좌우/상단) -->
+          <div id="travel-shops-top" class="flex items-end gap-3 px-5 pt-3 pb-2 z-10 shrink-0"></div>
 
-          <!-- 현지 친구 캐릭터 (다은 따라 자동 동행) -->
-          <div id="travel-friend" onclick="tapLocalFriend()" class="absolute z-20 cursor-pointer text-center" style="left:165px; bottom:26px; transition: left 0.65s ease;">
-            <div id="bubble-friend" class="speech-bubble speech-bubble-friend hidden">여기 맛집이야! 같이 가자.</div>
-            <div id="travel-friend-canvas" class="char-canvas-wrap w-20 h-24 mx-auto"></div>
-            <div id="travel-friend-name" class="text-[10px] font-bold bg-white/90 px-2 py-0.5 rounded-full border border-amber-300 text-amber-800 shadow -mt-1">사쿠라</div>
+          <!-- 중앙 길거리 보행로 (캐릭터 자유 동행 · 유령 길가 스폰 · 코인 줍기) -->
+          <div id="travel-road" onclick="tapRoadWalk(event)" class="relative flex-1 min-h-[155px] bg-gradient-to-b from-amber-100 via-stone-200 to-stone-300 border-y-4 border-stone-400 cursor-pointer overflow-hidden">
+            <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 border-t-4 border-dashed border-white/75 pointer-events-none"></div>
+            <div id="travel-coins-layer" class="absolute inset-0 z-10"></div>
+            <div id="travel-ghost" class="hidden absolute z-30 text-5xl cursor-pointer -translate-x-1/2 -translate-y-1/2" style="top:50%;" onclick="event.stopPropagation();attackGhost(event)">👻</div>
+
+            <!-- 현지 친구 캐릭터 (다은 따라 자유 동행) -->
+            <div id="travel-friend" onclick="event.stopPropagation();tapLocalFriend()" class="absolute z-20 cursor-pointer text-center" style="left:165px; top:38%; transform:translate(-50%,-50%); transition: left 0.65s ease, top 0.65s ease;">
+              <div id="bubble-friend" class="speech-bubble speech-bubble-friend hidden">여기 맛집이야! 같이 가자.</div>
+              <div id="travel-friend-canvas" class="char-canvas-wrap w-20 h-24 mx-auto"></div>
+              <div id="travel-friend-name" class="text-[10px] font-bold bg-white/90 px-2 py-0.5 rounded-full border border-amber-300 text-amber-800 shadow -mt-1">사쿠라</div>
+            </div>
+
+            <!-- 다은 -->
+            <div id="travel-player" class="absolute z-20" style="left:80px; top:48%; transform:translate(-50%,-50%); transition: left 0.65s ease, top 0.65s ease;">
+              <div id="bubble-travel" class="speech-bubble hidden">길거리 맛집이다!</div>
+              <div id="travel-player-svg" class="char-canvas-wrap w-24 h-28"></div>
+            </div>
           </div>
 
-          <div id="travel-player" class="absolute z-20" style="left:80px; bottom:26px; transition: left 0.65s ease;">
-            <div id="bubble-travel" class="speech-bubble hidden">길거리 맛집이다!</div>
-            <div id="travel-player-svg" class="char-canvas-wrap w-24 h-28"></div>
-          </div>
+          <!-- 아래쪽 식당 줄 -->
+          <div id="travel-shops-bottom" class="flex items-start gap-3 px-5 pt-2 pb-3 z-10 shrink-0"></div>
         </div>
       </div>
       <div class="bg-white/95 border-t-2 border-pink-200 px-2.5 py-1.5 safe-bottom flex items-center justify-between gap-2 text-[11px] text-pink-700 shrink-0">
-        <span class="truncate">👈👉 음식 클릭 → 친구와 식사 확인!</span>
+        <span class="truncate">🪙 길가 돈 줍기 · 👻 길가 유령 5번 터치!</span>
         <button type="button" onclick="openModal('modal-album')" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-500 text-white text-[11px]">📸음식 되팔기</button>
       </div>
     </div>
@@ -448,9 +442,10 @@
     </div>
   </div>
 
+  <!-- 현재 체류 중인 국가 친구만 열리도록 수정 -->
   <div id="modal-friends" class="hidden absolute inset-0 z-50 bg-black/50 flex items-center justify-center p-3">
     <div class="bg-white w-full max-h-[85%] rounded-3xl border-4 border-amber-400 flex flex-col overflow-hidden">
-      <div class="p-3 bg-amber-100 flex justify-between items-center"><span class="text-lg text-amber-800">🫶 해외 친구 & 초대</span><button type="button" onclick="closeModal('modal-friends')" class="text-xl px-2">✖</button></div>
+      <div class="p-3 bg-amber-100 flex justify-between items-center"><span class="text-lg text-amber-800">🫶 지금 만나는 친구</span><button type="button" onclick="closeModal('modal-friends')" class="text-xl px-2">✖</button></div>
       <div id="list-friends" class="p-3 overflow-y-auto flex flex-col gap-2.5"></div>
     </div>
   </div>
@@ -493,6 +488,7 @@ const MAX_STAIRS = 1000, GHOST_TIME_LIMIT = 7.0, GHOST_MAX_TAPS = 5, MAX_COOK_IN
 const OUTLINE = '#7a5248';
 const WATER_FX_EMOJIS = ['🚿', '💧', '💦', '🫧'];
 const HARVEST_FX_EMOJIS = ['⭐', '🌟', '✨', '💫'];
+const RANDOM_DISH_STYLES = ['달콤풍', '크리미풍', '바삭풍', '고소풍', '로열풍', '포근풍', '별빛풍', '잼타워풍', '오븐풍', '브런치풍'];
 
 const DIALOGUES = {
   inviteFood_f: ['여기 맛집이야! 같이 가자.', '금방 찰지도 몰라, 가자!'],
@@ -640,21 +636,19 @@ const defaultState = {
 };
 let S = JSON.parse(JSON.stringify(defaultState));
 let displayOrder = OUTFIT_SETS_20.map((_,i)=>i);
-let currentStage='tower', activeGhost=null, ghostTimeLeft=0, ghostInterval=null, fishTimer=null, roomWalkTimer=null, travelAutoTimer=null;
+let currentStage='tower', activeGhost=null, ghostTimeLeft=0, ghostInterval=null, fishTimer=null, roomWalkTimer=null, travelAutoTimer=null, streetCoinTimer=null;
 let currentExpr='happy', selectedIngredients=[], panStirCount=0, dishReady=false, lastDishCard=null;
 let pendingMeal=null, selectedSeedIdx=0, marketSellQty=0, openModalCount=0, isFlying=false, roomNextScale=1.0, selectedRoomItemIdx=-1, draggingRoomItemIdx=-1;
 
-function saveGame(){ try{ localStorage.setItem('jamTowerV22', JSON.stringify(S)); }catch(e){} }
-function loadGame(){ try{ const r=localStorage.getItem('jamTowerV22'); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function saveGame(){ try{ localStorage.setItem('jamTowerV23', JSON.stringify(S)); }catch(e){} }
+function loadGame(){ try{ const r=localStorage.getItem('jamTowerV23'); return r?JSON.parse(r):null; }catch(e){ return null; } }
 function getTotalFridgeCount(){ return (S.fridge||[]).reduce((sum,x)=>sum+(x.cnt||1),0); }
 function canSpawnGhostNow(){ return openModalCount===0 && !isFlying && currentStage!=='room' && currentStage!=='farm'; }
 
 function syncGhostVisibility(){
   if(!canSpawnGhostNow()){
-    document.getElementById('ghost-bar').classList.add('hidden');
-    ['tower-ghost','ocean-ghost','travel-ghost'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+    ['tower-ghost','ocean-ghost','travel-ghost'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); });
   } else if(activeGhost){
-    document.getElementById('ghost-bar').classList.remove('hidden');
     const gElId = currentStage==='tower'?'tower-ghost':(currentStage==='ocean'?'ocean-ghost':'travel-ghost');
     const gEl = document.getElementById(gElId);
     if(gEl){ gEl.textContent=activeGhost.emoji; gEl.classList.remove('hidden'); }
@@ -787,9 +781,10 @@ function goStage(stage){
   document.getElementById(`stage-${stage}`).classList.remove('hidden');
   clearInterval(roomWalkTimer);
   clearInterval(travelAutoTimer);
+  clearInterval(streetCoinTimer);
   if(stage==='ocean') startOcean();
   else if(stage==='farm'){ renderFarmStage(); startPetAutoWalk('farm'); }
-  else if(stage==='travel'){ renderCountry(); startTravelAutoWalk(); }
+  else if(stage==='travel'){ renderCountry(); startTravelAutoWalk(); startStreetCoinDrops(); }
   else if(stage==='room'){ renderRoomStage(); startPetAutoWalk('room'); say(pickLine('room_p'),'love'); }
   else renderPlatforms();
   syncGhostVisibility(); updateHUD();
@@ -817,25 +812,20 @@ function doJump(){
 function sellJam(){ S.coins+=S.jamVal; updateHUD(); }
 function upgradeJam(){ if(S.coins<S.jamCost){ showTopNotice(); return; } S.coins-=S.jamCost; S.jamVal=Math.floor(S.jamVal*1.45); S.jamCost=Math.floor(S.jamCost*1.65); updateHUD(); }
 
-// ===== 유령 7초 제한 & 최대 5번 터치 고정 → 즉시 음식 변환 =====
+// ===== 유령 7초 제한 & 최대 5번 터치 (상단 게이지 바 삭제됨) =====
 function addIngredientToFridge(name, emoji){
   const f=S.fridge.find(x=>x.name===name);
   if(f) f.cnt=(f.cnt||1)+1; else S.fridge.push({name,emoji,cnt:1});
   updateHUD();
 }
-function spawnGhost(anchorShopIdx=null){
+function spawnGhost(){
   if(activeGhost || !canSpawnGhostNow()) return;
   const g=GHOSTS[Math.floor(Math.random()*GHOSTS.length)];
   activeGhost={name:g.n,emoji:g.e,tapsLeft:GHOST_MAX_TAPS,maxTaps:GHOST_MAX_TAPS};
   ghostTimeLeft=GHOST_TIME_LIMIT; syncGhostVisibility();
-  document.getElementById('ghost-emoji').textContent=g.e;
-  document.getElementById('ghost-name').textContent=g.n;
-  document.getElementById('ghost-hp').textContent=`(${GHOST_MAX_TAPS}번 터치!)`;
   if(currentStage==='travel'){
-    const idx=anchorShopIdx!==null?anchorShopIdx:Math.floor(Math.random()*20);
-    const shop=document.getElementById(`shop-${idx}`);
     const gEl=document.getElementById('travel-ghost');
-    if(gEl){ gEl.textContent=g.e; gEl.style.left=(shop?shop.offsetLeft+28:80+idx*128)+'px'; gEl.style.bottom='238px'; }
+    if(gEl){ gEl.textContent=g.e; gEl.style.left=(120+Math.random()*1150)+'px'; gEl.style.top=(30+Math.random()*40)+'%'; }
   } else {
     const gEl=document.getElementById(currentStage==='tower'?'tower-ghost':'ocean-ghost');
     if(gEl){ gEl.textContent=g.e; gEl.style.left=(25+Math.random()*50)+'%'; gEl.style.top=(34+Math.random()*24)+'%'; }
@@ -846,8 +836,6 @@ function spawnGhost(anchorShopIdx=null){
     if(!canSpawnGhostNow()){ syncGhostVisibility(); return; }
     ghostTimeLeft-=0.1;
     if(ghostTimeLeft<=0){ clearInterval(ghostInterval); activeGhost=null; syncGhostVisibility(); SFX.fail(); document.getElementById('modal-gameover').classList.remove('hidden'); return; }
-    document.getElementById('ghost-timer-text').textContent=`⏰ ${ghostTimeLeft.toFixed(1)}초`;
-    document.getElementById('ghost-timer-fill').style.width=`${(ghostTimeLeft/GHOST_TIME_LIMIT)*100}%`;
   },100);
 }
 function attackGhost(ev){
@@ -856,10 +844,10 @@ function attackGhost(ev){
   activeGhost.tapsLeft=Math.max(0, activeGhost.tapsLeft-1);
   if(ev && ev.currentTarget){
     ev.currentTarget.classList.remove('anim-shake'); void ev.currentTarget.offsetWidth; ev.currentTarget.classList.add('anim-shake');
-    const pop=document.createElement('div'); pop.className='anim-dmg absolute -top-2 left-1/2 text-base font-black text-emerald-600 pointer-events-none'; pop.textContent='💥터치!';
+    const pop=document.createElement('div'); pop.className='anim-dmg absolute -top-2 left-1/2 text-sm font-black text-emerald-600 pointer-events-none whitespace-nowrap bg-white/85 px-1.5 rounded-full shadow';
+    pop.textContent=`💥남은 ${activeGhost.tapsLeft}`;
     ev.currentTarget.appendChild(pop); setTimeout(()=>pop.remove(),650);
   }
-  document.getElementById('ghost-hp').textContent=`(남은 ${activeGhost.tapsLeft}번)`;
   if(activeGhost.tapsLeft<=0){
     clearInterval(ghostInterval); activeGhost=null; syncGhostVisibility(); SFX.win();
     const [name,emoji]=GHOST_INGREDIENTS[Math.floor(Math.random()*GHOST_INGREDIENTS.length)];
@@ -868,7 +856,7 @@ function attackGhost(ev){
   }
 }
 function reviveGame(){ if(S.coins>=1000) S.coins-=1000; activeGhost=null; syncGhostVisibility(); document.getElementById('modal-gameover').classList.add('hidden'); updateHUD(); }
-function restartFromZero(){ localStorage.removeItem('jamTowerV22'); location.reload(); }
+function restartFromZero(){ localStorage.removeItem('jamTowerV23'); location.reload(); }
 
 // ===== 바다 =====
 function startOcean(){
@@ -920,16 +908,24 @@ function tapFarmPlot(i){
   }
 }
 
-// ===== 해외여행: 자동 동행 이동 + 음식 이모지 복구 + 친구와 식사 확인 + 친구집 전환 모션 =====
-function moveTravelPair(targetX, smoothScroll=true){
+// ===== 해외여행: 중앙 길거리 + 좌우 식당 + 길가 돈 줍기 + 자동 동행 이동 =====
+function moveTravelPair(targetX, targetY=46, smoothScroll=true){
   const player=document.getElementById('travel-player');
   const friend=document.getElementById('travel-friend');
-  if(player) player.style.left=targetX+'px';
-  if(friend) friend.style.left=(targetX+84)+'px';
+  const cx=Math.max(40,Math.min(1360,targetX));
+  const cy=Math.max(28,Math.min(72,targetY));
+  if(player){ player.style.left=cx+'px'; player.style.top=cy+'%'; }
+  if(friend){ friend.style.left=(cx+78)+'px'; friend.style.top=Math.max(26,cy-6)+'%'; }
   if(smoothScroll){
     const sc=document.getElementById('travel-street-scroll');
-    if(sc) sc.scrollTo({left:Math.max(0,targetX-130),behavior:'smooth'});
+    if(sc) sc.scrollTo({left:Math.max(0,cx-150),behavior:'smooth'});
   }
+}
+function tapRoadWalk(e){
+  const r=e.currentTarget.getBoundingClientRect();
+  const x=e.clientX-r.left;
+  const yPct=((e.clientY-r.top)/r.height)*100;
+  moveTravelPair(x,yPct,false);
 }
 function startTravelAutoWalk(){
   clearInterval(travelAutoTimer);
@@ -937,34 +933,57 @@ function startTravelAutoWalk(){
     if(currentStage!=='travel'||openModalCount>0||isFlying) return;
     const player=document.getElementById('travel-player');
     const cur=parseInt(player?.style.left||'80',10)||80;
-    const step=(Math.random()<0.55?1:-1)*(110+Math.floor(Math.random()*90));
-    const nextX=Math.max(40,Math.min(2300,cur+step));
-    moveTravelPair(nextX,false);
+    const step=(Math.random()<0.55?1:-1)*(100+Math.floor(Math.random()*90));
+    moveTravelPair(cur+step,32+Math.random()*36,false);
   },2200);
+}
+function startStreetCoinDrops(){
+  clearInterval(streetCoinTimer);
+  const spawnOne=()=>{
+    if(currentStage!=='travel'||openModalCount>0||isFlying) return;
+    const layer=document.getElementById('travel-coins-layer'); if(!layer||layer.children.length>=6) return;
+    const isBag=Math.random()<0.25;
+    const val=isBag?800:250;
+    const el=document.createElement('button');
+    el.type='button';
+    el.className='absolute text-2xl anim-fish cursor-pointer -translate-x-1/2 -translate-y-1/2 drop-shadow';
+    el.style.left=(80+Math.random()*1260)+'px';
+    el.style.top=(26+Math.random()*54)+'%';
+    el.textContent=isBag?'💰':'🪙';
+    el.onclick=(ev)=>{
+      ev.stopPropagation(); SFX.win(); S.coins+=val; updateHUD();
+      const pop=document.createElement('div'); pop.className='anim-fx absolute text-xs font-black text-amber-800 bg-white/90 px-1.5 rounded-full pointer-events-none';
+      pop.style.left=el.style.left; pop.style.top=el.style.top; pop.textContent=`+${val}💰`;
+      layer.appendChild(pop); setTimeout(()=>pop.remove(),720);
+      el.remove();
+    };
+    layer.appendChild(el);
+    setTimeout(()=>el.remove(),12000);
+  };
+  spawnOne(); spawnOne();
+  streetCoinTimer=setInterval(spawnOne,2400);
+}
+function shopCardHtml(food,i){
+  const price=1200+(i%5)*800;
+  const fEmoji=getFoodEmoji(food);
+  return `<div class="shop-card"><div onclick="visitShop(${i},'${food}',${price},'${fEmoji}')" class="shop-card-btn"><div class="shop-awning" style="background-color:#ff6b9d"></div><div class="bg-white rounded-b-xl p-1.5 text-center shadow-md"><div class="text-[10px] font-bold truncate">${i+1}. ${food}</div><div class="my-1 h-9 rounded-lg bg-amber-50 flex items-center justify-center text-2xl">${fEmoji}</div><div class="text-[10px] text-amber-600 font-bold">💰 ${price.toLocaleString()}</div></div></div></div>`;
 }
 function renderCountry(){
   const c=COUNTRIES[S.countryIdx];
-  document.getElementById('travel-street-inner').style.background=`linear-gradient(180deg, ${c.bg} 0%, #fffaf5 72%)`;
+  document.getElementById('travel-street-inner').style.background=`linear-gradient(180deg, ${c.bg} 0%, #fffaf5 100%)`;
   document.getElementById('travel-country-title').textContent=`${c.f} ${c.n} · ${c.fe} ${c.friend}`;
   document.getElementById('travel-friend-name').textContent=c.friend;
-  document.getElementById('travel-landmark-layer').innerHTML=Array.from({length:7}).map((_,i)=>`<div class="text-6xl anim-float">${i%2===0?c.l:c.decor[i%c.decor.length]}</div>`).join('');
-  document.getElementById('travel-shops-row').innerHTML=c.foods.map((food,i)=>{
-    const price=1200+(i%5)*800;
-    const fEmoji=getFoodEmoji(food);
-    return `<div id="shop-${i}" class="shop-card"><div onclick="visitShop(${i},'${food}',${price},'${fEmoji}')" class="shop-card-btn"><div class="shop-awning" style="background-color:#ff6b9d"></div><div class="bg-white rounded-b-xl p-2 text-center shadow-md"><div class="text-[11px] font-bold truncate">${i+1}. ${food}</div><div class="my-1 h-10 rounded-lg bg-amber-50 flex items-center justify-center text-2xl">${fEmoji}</div><div class="text-[11px] text-amber-600 font-bold">💰 ${price.toLocaleString()}</div></div></div></div>`;
-  }).join('');
-  moveTravelPair(80,true);
+  document.getElementById('travel-shops-top').innerHTML=c.foods.slice(0,10).map((f,i)=>shopCardHtml(f,i)).join('');
+  document.getElementById('travel-shops-bottom').innerHTML=c.foods.slice(10,20).map((f,i)=>shopCardHtml(f,i+10)).join('');
+  moveTravelPair(80,46,true);
   renderAllPlayers();
-  if(!activeGhost) spawnGhost(2);
+  if(!activeGhost) spawnGhost();
 }
 function tapLocalFriend(){
   friendSay(pickLine('inviteFood_f'));
   setTimeout(()=>say(pickLine('inviteFood_p'),'love'),600);
 }
 function visitShop(idx,food,price,emoji){
-  const shop=document.getElementById(`shop-${idx}`);
-  const targetX=shop?shop.offsetLeft+12:80+idx*128;
-  moveTravelPair(targetX,true);
   pendingMeal={idx,food,price,emoji:emoji||getFoodEmoji(food)};
   document.getElementById('meal-confirm-emoji').textContent=pendingMeal.emoji;
   document.getElementById('meal-confirm-title').textContent=food;
@@ -982,7 +1001,7 @@ function confirmMealWithFriend(yes){
   SFX.win(); updateHUD();
   friendSay(pickLine('meal_f'));
   setTimeout(()=>say(`${meal.emoji} ${meal.food} 사줬어!`,'love'),550);
-  if(!activeGhost && Math.random()<0.35 && canSpawnGhostNow()) spawnGhost(meal.idx);
+  if(!activeGhost && Math.random()<0.35 && canSpawnGhostNow()) spawnGhost();
 }
 function flyToCountry(idx){
   const c=COUNTRIES[idx];
@@ -995,8 +1014,9 @@ function flyToCountry(idx){
   setTimeout(()=>{ overlay.classList.add('hidden'); isFlying=false; goStage('travel'); friendSay(pickLine('inviteFood_f')); setTimeout(()=>say(pickLine('inviteFood_p'),'love'),600); },1350);
 }
 function visitFriendHome(idx){
-  const c=COUNTRIES[idx];
-  S.countryIdx=idx; S.friendHomeVisited[c.n]=true; saveGame();
+  if(idx!==S.countryIdx){ showTopNotice('다른 나라는 공항에서 비행기표를 사서 가야 해요!'); return; }
+  const c=COUNTRIES[S.countryIdx];
+  S.friendHomeVisited[c.n]=true; saveGame();
   closeModal('modal-friends');
   const ov=document.getElementById('friend-home-overlay');
   ov.style.background=c.homeBg||'linear-gradient(180deg,#fef3c7 0%,#fce7f3 100%)';
@@ -1013,7 +1033,7 @@ function inviteFriendToRoomAndFarm(idx){
   const v=document.getElementById('room-visitor'); v.textContent=`${c.fe} 베프 ${c.friend} 방문 중!`; v.classList.remove('hidden');
 }
 
-// ===== 요리 팝업창 =====
+// ===== 요리 팝업창 (나라 상관없이 랜덤 이름) =====
 function getCookSlots(){
   const base=[{key:'cheese',name:'만능 치즈',emoji:'🧀',cnt:'∞',isBase:true},{key:'berry',name:'달콤 딸기',emoji:'🍓',cnt:'∞',isBase:true}];
   const fridge=(S.fridge||[]).map(x=>({key:x.name,name:x.name,emoji:x.emoji,cnt:x.cnt||1,isBase:false}));
@@ -1026,7 +1046,7 @@ function renderCookStage(){
   if(dishReady && lastDishCard){
     wrap.innerHTML=`<div class="w-56 h-28 rounded-full bg-white border-4 border-slate-200 shadow-lg flex flex-wrap items-center justify-center gap-1 px-4 text-2xl">${lastDishCard.emojis.map(e=>`<span>${e}</span>`).join('')}</div>`;
     document.getElementById('cook-dish-name').textContent=lastDishCard.title;
-    document.getElementById('cook-pan-status').textContent='흰 접시 완성! 사진첩 저장 후 닫기(✖)하면 그 나라 그대로!';
+    document.getElementById('cook-pan-status').textContent='흰 접시 완성! 사진첩 저장 후 닫기(✖)하면 그대로 복귀!';
   } else {
     wrap.innerHTML=`<svg viewBox="0 0 240 130" class="w-60 h-32 overflow-visible">
       <rect x="8" y="54" width="24" height="14" rx="6" fill="#d97706" stroke="#78350f" stroke-width="3"/>
@@ -1063,9 +1083,11 @@ function stirPan(){
 function finishDish(){
   if(selectedIngredients.length<1||panStirCount<2){ showTopNotice('재료 선택 후 2번 이상 휘저어요!'); return; }
   const emojis=selectedIngredients.map(x=>x.emoji);
-  const title=`${COUNTRIES[S.countryIdx].n}풍 ${selectedIngredients[0].name} 플레이트`;
+  const randStyle=RANDOM_DISH_STYLES[Math.floor(Math.random()*RANDOM_DISH_STYLES.length)];
+  const mainItem=selectedIngredients[Math.floor(Math.random()*selectedIngredients.length)].name;
+  const title=`${randStyle} ${mainItem} 플레이트`;
   const sellPrice=1800+selectedIngredients.length*450;
-  lastDishCard={id:'card-'+Date.now(),title,emojis,country:COUNTRIES[S.countryIdx].n,sellPrice,date:new Date().toLocaleDateString()};
+  lastDishCard={id:'card-'+Date.now(),title,emojis,sellPrice,date:new Date().toLocaleDateString()};
   selectedIngredients.forEach(sel=>{
     if(!sel.isBase){
       const f=S.fridge.find(x=>x.name===sel.name);
@@ -1148,16 +1170,16 @@ function openModal(id){
   } else if(id==='modal-pets'){
     document.getElementById('list-pets').innerHTML=PET_SHOP.map(p=>{ const own=S.ownedPets.includes(p.id), act=S.activePets.some(x=>x.id===p.id); return `<button type="button" onclick="buyOrTogglePet('${p.id}')" class="p-2.5 rounded-2xl border-2 text-left ${act?'border-amber-500 bg-amber-50':'border-gray-200'}"><div class="text-2xl">${p.e} <b>${p.n}</b></div><div class="text-[11px] text-amber-700">${own?(act?'방·농장 산책 중':'입양됨'):`💰${p.cost}`}</div></button>`; }).join('');
   } else if(id==='modal-friends'){
-    document.getElementById('list-friends').innerHTML=COUNTRIES.slice(0,10).map((c,i)=>{
-      const meals=S.friendMeals[c.n]||0, isBff=meals>=BFF_MEALS_REQUIRED;
-      return `<div class="p-2.5 rounded-2xl border-2 border-amber-200 bg-amber-50/50 space-y-1.5">
-        <div class="flex justify-between items-center text-xs"><b>${c.f} ${c.fe} ${c.friend} (${c.n})</b><span class="px-2 py-0.5 rounded-full ${isBff?'bg-pink-500 text-white':'bg-white text-amber-700'}">${isBff?'💖베프':`식당 밥 ${meals}/${BFF_MEALS_REQUIRED}`}</span></div>
-        <div class="grid grid-cols-2 gap-1">
-          <button type="button" onclick="visitFriendHome(${i})" class="py-1 rounded-lg bg-sky-500 text-white text-[10px] font-bold">🏡친구집 방문</button>
-          <button type="button" onclick="inviteFriendToRoomAndFarm(${i})" class="py-1 rounded-lg ${isBff?'bg-pink-500 text-white':'bg-gray-200 text-gray-500'} text-[10px] font-bold">🏠우리집·농장 초대</button>
-        </div>
-      </div>`;
-    }).join('');
+    const c=COUNTRIES[S.countryIdx];
+    const meals=S.friendMeals[c.n]||0, isBff=meals>=BFF_MEALS_REQUIRED;
+    document.getElementById('list-friends').innerHTML=`<div class="p-3 rounded-2xl border-2 border-amber-200 bg-amber-50/50 space-y-2">
+      <div class="flex justify-between items-center text-sm"><b>${c.f} ${c.fe} ${c.friend} (${c.n})</b><span class="px-2 py-0.5 rounded-full text-xs ${isBff?'bg-pink-500 text-white':'bg-white text-amber-700'}">${isBff?'💖베프':`식당 밥 ${meals}/${BFF_MEALS_REQUIRED}`}</span></div>
+      <div class="grid grid-cols-2 gap-1.5">
+        <button type="button" onclick="visitFriendHome(${S.countryIdx})" class="py-1.5 rounded-lg bg-sky-500 text-white text-xs font-bold">🏡친구집 방문</button>
+        <button type="button" onclick="inviteFriendToRoomAndFarm(${S.countryIdx})" class="py-1.5 rounded-lg ${isBff?'bg-pink-500 text-white':'bg-gray-200 text-gray-500'} text-xs font-bold">🏠우리집·농장 초대</button>
+      </div>
+      <p class="text-[11px] text-slate-500 text-center pt-1">다른 나라 친구는 ✈️공항에서 이동 후 만날 수 있어요!</p>
+    </div>`;
   } else if(id==='modal-market') updateMarketModal();
   else if(id==='modal-airport'){
     document.getElementById('list-countries').innerHTML=COUNTRIES.map((c,i)=>`<button type="button" onclick="flyToCountry(${i})" class="p-2.5 rounded-2xl bg-sky-50 text-left shadow-sm"><div class="text-sm">${c.f} <b>${c.n}</b> · ${c.fe}</div><div class="text-[11px] text-amber-700">✈️ ${c.t.toLocaleString()}코인</div></button>`).join('');
